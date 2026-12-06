@@ -17,6 +17,12 @@
 
 ![](docs/readme_images/introduction.png)
 
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+## 安装
+
 ## 一、快速开始
 
 1. 下载 `Orisu` 。 [Latest Releases](https://github.com/honoka-ishikawa-9/orisu/releases/latest)
@@ -142,7 +148,7 @@ links = ["https://musicbrainz.org/release/3e3dba60-2f97-4bdf-ae4f-7377a1fcef11",
 
 ```
 
-**B. 强烈建议使用 Git 管理元数据文件目录。**
+**B. 强烈建议使用 `Git` 管理元数据文件目录。**
 1. 云端备份。不会丢失个人的听歌标记。
 2. 跟踪听歌标记变更。
 ![](/docs/readme_images/git_track_mdf.png)
@@ -179,8 +185,8 @@ my_mdf_repo:.
 
 举例说明  
 假设你在 `kanban.exe` 中进行这样的配置  
-元数据文件目录： `E:\music\my_mdf_repo`  
-专辑音频文件目录： `E:\music\resource`  
+`元数据文件目录` : `E:\music\my_mdf_repo`  
+`专辑音频文件目录` : `E:\music\resource`  
 
 假设你在元数据文件目录中这样组织文件  
 ```log
@@ -201,22 +207,25 @@ E:\music\resource:.
   │  ├─ぴたテン [迷糊天使] [Pita-Ten]
   │  │  │
   │  │  ├─[LACM-4062] [2002-06-26] TVアニメーション『ぴたテン』キャラクターCDシリーズVol.2 Sigh, Sigh. 小星  釘宮理恵 [5]
-  │  │  │      1. Sigh, Sigh..flac
-  │  │  │      2. 小さな願い.flac
-  │  │  │      3. 「マイネーム イズ 小星・植松！」.flac
-  │  │  │      4. Sigh, Sigh. (off vocal).flac
-  │  │  │      5. 小さな願い (off vocal).flac
-  │  │   
+  │  │  │     1. Sigh, Sigh..flac
+  │  │  │     2. 小さな願い.flac
+  │  │  │     3. 「マイネーム イズ 小星・植松！」.flac
+  │  │  │     4. Sigh, Sigh. (off vocal).flac
+  │  │  │     5. 小さな願い (off vocal).flac
+  │  │  │  
 ```
 
 ### 3.2 获取主题元数据文件
 
-1. `kanban.exe` -> 菜单 -> 搜索社区
-在仓库中搜索社区维护的主题元数据文件 [orisu-metadata](https://github.com/honoka-ishikawa-9/orisu-metadata)  
+有许多种方法获取主题元数据文件  
+
+1. `kanban.exe` -> 菜单 -> 搜索社区  
+[orisu-metadata](https://github.com/honoka-ishikawa-9/orisu-metadata)  
+在仓库中搜索社区维护的主题元数据文件   
 2. 使用 `workbench.exe` 制作元数据文件
 3. 手工编辑
 
-|当前支持的元数据网站||
+|`workbench.exe` 支持的元数据网站||
 |:-:|:-:|
 |[MusicBrainz](https://musicbrainz.org/)|开放内容音乐数据库|
 |[VGMdb](https://vgmdb.net/)|电子游戏音乐及动漫原声带的综合性数据库|
@@ -229,7 +238,15 @@ E:\music\resource:.
 |[Apple Music](https://music.apple.com/cn/new)|流媒体音乐平台|
 |[Spotify](https://open.spotify.com/)|流媒体音乐平台|
 
-### 3.x 归档专辑文件夹
+### 3.3 上架音频
+
+**A. 预处理**
+
+**B. 批量上架**
+
+### 3.4 导出喜欢的歌曲
+
+### 3.5 归档专辑文件夹
 
 支持 三种 `.zip`、`.rar` 或 `.7z`
 
@@ -278,8 +295,6 @@ mklink /D %project_dir%\pyinstaller\dist\orisu\database   %project_dir%\database
 mklink /D %project_dir%\pyinstaller\dist\orisu\log   %project_dir%\log
 mklink /D %project_dir%\pyinstaller\dist\orisu\tmp   %project_dir%\tmp
 mklink %project_dir%\pyinstaller\dist\orisu\settings.json   %project_dir%\settings.json
-
-
 
 ```
 
