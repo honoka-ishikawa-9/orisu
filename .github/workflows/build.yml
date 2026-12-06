@@ -1,4 +1,4 @@
-name: orisu build
+name: Build Orisu
 
 on:
   # trigger by "Run Workflow"

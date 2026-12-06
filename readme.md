@@ -17,17 +17,6 @@
 
 ![](docs/readme_images/introduction.png)
 
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**
-
-- [安装](#%E5%AE%89%E8%A3%85)
-- [一、快速开始](#%E4%B8%80%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)
-- [二、 `Kanban` 的使用](#%E4%BA%8C-kanban-%E7%9A%84%E4%BD%BF%E7%94%A8)
-- [三、进阶使用](#%E4%B8%89%E8%BF%9B%E9%98%B6%E4%BD%BF%E7%94%A8)
-- [四、开发者](#%E5%9B%9B%E5%BC%80%E5%8F%91%E8%80%85)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ## 安装
 
