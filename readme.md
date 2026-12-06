@@ -34,13 +34,13 @@
 
 ### 2.1 标记听歌历史
 
-**在 `主题页面`**
+**A. 在 `主题页面`**
 1. 点击第一列，选中主题
 2. 点击翻页按钮，切换至 `专辑页面`
 
 ![](docs/readme_images/step_theme_page.png)
 
-**在 `专辑页面`**
+**B. 在 `专辑页面`**
 ![](docs/readme_images/step_album_page.png)
 
 ![](docs/readme_images/lossless.png)  资源状态：无损（`.flac`）  
@@ -52,12 +52,12 @@
 
 ![](docs/readme_images/click_here_to_pin_2.png)
 
-**切换至 `播放页面`**
+**C. 切换至 `播放页面`**
 1. 点击第一列，播放歌曲
 2. 右键点击，标记歌曲
 ![](docs/readme_images/step_play_page.png)
 
-**回到 `播放页面`**  
+**D. 回到 `播放页面`**  
 
 你可以看到每个主题的收集进度、标记进度。
 ![](docs/readme_images/theme_mark_progress.png)
@@ -65,14 +65,14 @@
 
 ### 2.2 上架专辑
 
-**准备步骤**
+**A. 准备步骤**
 1. 作为样例，下载两张专辑  
 [劇場版 星降る学園のクロニクル ～永遠のプラネタリウム～ 主題歌＆ボーカル集.zip](https://github.com/honoka-ishikawa-9/orisu/releases/download/qucik-start-example/Hoshifuru-Gakuen-Moive-Theme-Song.zip)  
 [Shooting Star Chronicle.zip](https://github.com/honoka-ishikawa-9/orisu/releases/download/qucik-start-example/Hoshifuru-Gakuen-Shooting-Star-Chronicle.zip)
 2. 在`主题界面`，选中主题：`星降る学園のクロニクル [星降学园编年史] [Hoshifuru Gakuen no Chronicle]`
 3. 切换至 `专辑界面`
 
-**上架 《Shooting Star Chronicle》**
+**B. 上架 《Shooting Star Chronicle》**
 1. 点击窗口按钮，调整窗口大小。会更方便。
 2. 选择专辑 `Shooting Star Chronicle`
 3. 选择 3 个音轨。长按 `Ctrl` 键以多选。
@@ -80,7 +80,7 @@
 
 ![](docs/readme_images/kanban_shelve_album.png)
 
-**上架 《劇場版 星降る学園のクロニクル ～永遠のプラネタリウム～ 主題歌＆ボーカル集》**
+**C. 上架 《劇場版 星降る学園のクロニクル ～永遠のプラネタリウム～ 主題歌＆ボーカル集》**
 1. 选择专辑 `劇場版 星降る学園のクロニクル ～永遠のプラネタリウム～ 主題歌＆ボーカル集`
 2. 资源管理器选中专辑文件夹文件，拖入界面中。
 
@@ -109,15 +109,111 @@
 |程序|功能|
 |:-:|-|
 |`kanban.exe`|GUI 界面|
-|`workbench.exe`|CLI 工作台|
+|`workbench.exe`|CLI 工作台<br>1. 制作元数据文件<br>2. 合并元数据文件中重复专辑<br>3. 上架音频<br>4. 导出喜欢的歌曲<br>5. 归档专辑文件夹|
 |`update.exe`|更新|
-|`hardlink_copy.exe`|额外工具|
-|`health_check.exe`|额外工具|
-|`recode_text.exe`|额外工具|
-|`download_qqmusic.exe`|额外工具|
+|`hardlink_copy.exe`|额外工具，硬链接克隆|
+|`health_check.exe`|额外工具，健康检查|
+|`recode_text.exe`|额外工具，重新编码文本文件|
 
-### 3.1 制作主题元数据文件
+### 3.1 关于主题元数据文件
 
+**A. 元数据文件是 `TOML` 格式的文本文件。**
+易于阅读，易于编辑。  
+一个样例是， [このはな綺譚 [此花亭奇谭] [Konohana Kitan].toml](https://raw.githubusercontent.com/honoka-ishikawa-9/orisu-metadata/refs/heads/main/metadata_file/%E3%81%93%E3%81%AE%E3%81%AF%E3%81%AA%E7%B6%BA%E8%AD%9A%20%5B%E6%AD%A4%E8%8A%B1%E4%BA%AD%E5%A5%87%E8%B0%AD%5D%20%5BKonohana%20Kitan%5D.toml)  
+
+`7ab27212646985d282dddc6c70aecebf`  
+专辑信息的哈希值，仅作为标识，可以随意修改，不能重复。
+`[1, "ココロニツボミ", "eufonius", 0]`   
+曲目信息 `[音轨号, 标题, 艺术家, 标记]`  
+标记  `0 = 未知, 1 = 已听, 2 = 喜欢`
+
+```toml
+[7ab27212646985d282dddc6c70aecebf]
+catalognumber = "LACM-14667"
+date = "2017-10-25"
+album = "ココロニツボミ / eufonius"
+tracks = [
+    [1, "ココロニツボミ", "eufonius", 0],
+    [2, "はじめて", "eufonius", 0],
+    [3, "ココロニツボミ (Instrumental)", "eufonius", 0],
+    [4, "はじめて (Instrumental)", "eufonius", 0],
+]
+links = ["https://musicbrainz.org/release/3e3dba60-2f97-4bdf-ae4f-7377a1fcef11", "https://vgmdb.net/album/70620"]
+
+```
+
+**B. 强烈建议使用 Git 管理元数据文件目录。**
+1. 云端备份。不会丢失个人的听歌标记。
+2. 跟踪听歌标记变更。
+![](/docs/readme_images/git_track_mdf.png)
+
+**C. 按你自己喜欢的方式组织元数据文件。**
+元数据的命名没有固定的格式。
+元数据的目录结构没有固定的格式。
+每个人喜欢的主题不一样，没有一种万能的分类方法，没有标准的目录结构。
+一个样例是
+
+```log
+my_mdf_repo:.
+  │
+  ├─Anison
+  │      ぴたテン [迷糊天使] [Pita-Ten].toml
+  │      アイドルマスター [偶像大师] [THE IDOLM@STER].toml
+  │      ...
+  ├─Dojin
+  │      おでんぱ☆スタジオ [Odenpa Studio].toml
+  │      twinkle.toml
+  │      ...
+  ├─Artist
+  │      HAPPY BIRTHDAY.toml
+  │      鎖那 [锁那] [Sana].toml
+  │      ...
+  └─Vocaloid
+          19's Sound Factory.toml
+          DECO 27.toml
+          ...
+```
+
+**D. 元数据文件的路径决定了专辑音频文件的存放路径**
+
+举例说明  
+假设你在 `kanban.exe` 中进行这样的配置  
+元数据文件目录： `E:\music\my_mdf_repo`  
+专辑音频文件目录： `E:\music\resource`  
+
+假设你在元数据文件目录中这样组织文件  
+```log
+E:\music\my_mdf_repo\my_mdf_repo:.
+  │
+  ├─Anison
+  │      ぴたテン [迷糊天使] [Pita-Ten].toml
+         ...
+```
+
+那么据此，Orisu 会这样帮你组织专辑音频文件  
+
+```log
+E:\music\resource:.
+  │
+  ├─Anison
+  │  │
+  │  ├─ぴたテン [迷糊天使] [Pita-Ten]
+  │  │  │
+  │  │  ├─[LACM-4062] [2002-06-26] TVアニメーション『ぴたテン』キャラクターCDシリーズVol.2 Sigh, Sigh. 小星  釘宮理恵 [5]
+  │  │  │      1. Sigh, Sigh..flac
+  │  │  │      2. 小さな願い.flac
+  │  │  │      3. 「マイネーム イズ 小星・植松！」.flac
+  │  │  │      4. Sigh, Sigh. (off vocal).flac
+  │  │  │      5. 小さな願い (off vocal).flac
+  │  │   
+```
+
+### 3.2 获取主题元数据文件
+
+1. `kanban.exe` -> 菜单 -> 搜索社区
+在仓库中搜索社区维护的主题元数据文件 [orisu-metadata](https://github.com/honoka-ishikawa-9/orisu-metadata)  
+2. 使用 `workbench.exe` 制作元数据文件
+3. 手工编辑
 
 |当前支持的元数据网站||
 |:-:|:-:|
@@ -132,6 +228,9 @@
 |[Apple Music](https://music.apple.com/cn/new)|流媒体音乐平台|
 |[Spotify](https://open.spotify.com/)|流媒体音乐平台|
 
+### 3.x 归档专辑文件夹
+
+支持 三种 `.zip`、`.rar` 或 `.7z`
 
 
 ## 四、开发者
@@ -147,8 +246,6 @@ conda create -n ongaku python==3.15
 conda activate ongaku
 
 pip install -r requirements.txt
-
-set PYTHONPATH=.
 
 python src\workbench\main.py
 
@@ -169,10 +266,12 @@ set PYTHONDONTWRITEBYTECODE=1
 # pyinstaller
 pyinstaller %project_dir%\orisu.spec --distpath %project_dir%\pyinstaller\dist --workpath %project_dir%\pyinstaller\build
 
-# mklink to use historical data
+# mklink of assets
 mklink /D %project_dir%\pyinstaller\dist\orisu\_internal\_assets %project_dir%\assets
 mklink /D %project_dir%\pyinstaller\dist\orisu\_internal\_locales   %project_dir%\locales
 mklink /D %project_dir%\pyinstaller\dist\orisu\_internal\_bin   %project_dir%\bin
+
+# mklink of user historical data
 mklink /D %project_dir%\pyinstaller\dist\orisu\caches   %project_dir%\caches
 mklink /D %project_dir%\pyinstaller\dist\orisu\database   %project_dir%\database
 mklink /D %project_dir%\pyinstaller\dist\orisu\log   %project_dir%\log
