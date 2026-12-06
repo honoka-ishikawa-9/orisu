@@ -86,7 +86,7 @@
 
 ![](docs/readme_images/kanban_shelve_album_2.png)
 
-### 2.3 快捷键
+### 2.3 `Kanban` 快捷键
 
 ![](docs/readme_images/kanban_shortcut.png)
 
@@ -108,8 +108,8 @@
 
 |程序|功能|
 |:-:|-|
-|`kanban.exe`|GUI 界面|
-|`workbench.exe`|CLI 工作台<br>1. 制作元数据文件<br>2. 合并元数据文件中重复专辑<br>3. 上架音频<br>4. 导出喜欢的歌曲<br>5. 归档专辑文件夹|
+|`kanban.exe`|`GUI` 界面|
+|`workbench.exe`|`CLI` 工作台<br>1. 制作元数据文件<br>2. 合并元数据文件中重复专辑<br>3. 上架音频<br>4. 导出喜欢的歌曲<br>5. 归档专辑文件夹|
 |`update.exe`|更新|
 |`hardlink_copy.exe`|额外工具，硬链接克隆|
 |`health_check.exe`|额外工具，健康检查|
@@ -117,15 +117,15 @@
 
 ### 3.1 关于主题元数据文件
 
-**A. 元数据文件是 `TOML` 格式的文本文件。**
+**A. 元数据文件是 `TOML` 格式的文本文件。**  
 易于阅读，易于编辑。  
 一个样例是， [このはな綺譚 [此花亭奇谭] [Konohana Kitan].toml](https://raw.githubusercontent.com/honoka-ishikawa-9/orisu-metadata/refs/heads/main/metadata_file/%E3%81%93%E3%81%AE%E3%81%AF%E3%81%AA%E7%B6%BA%E8%AD%9A%20%5B%E6%AD%A4%E8%8A%B1%E4%BA%AD%E5%A5%87%E8%B0%AD%5D%20%5BKonohana%20Kitan%5D.toml)  
 
 `7ab27212646985d282dddc6c70aecebf`  
-专辑信息的哈希值，仅作为标识，可以随意修改，不能重复。
+专辑信息的哈希值，仅作为标识，可以随意修改，不能重复。  
 `[1, "ココロニツボミ", "eufonius", 0]`   
 曲目信息 `[音轨号, 标题, 艺术家, 标记]`  
-标记  `0 = 未知, 1 = 已听, 2 = 喜欢`
+标记  `0 = 未知, 1 = 已听, 2 = 喜欢`  
 
 ```toml
 [7ab27212646985d282dddc6c70aecebf]
@@ -147,10 +147,11 @@ links = ["https://musicbrainz.org/release/3e3dba60-2f97-4bdf-ae4f-7377a1fcef11",
 2. 跟踪听歌标记变更。
 ![](/docs/readme_images/git_track_mdf.png)
 
-**C. 按你自己喜欢的方式组织元数据文件。**
-元数据的命名没有固定的格式。
-元数据的目录结构没有固定的格式。
-每个人喜欢的主题不一样，没有一种万能的分类方法，没有标准的目录结构。
+**C. 按你喜欢的方式组织元数据文件。**
+  
+每个人喜欢的主题不一样，因此没有一种万能的分类方法适合所有人。   
+按你喜欢的方式命名元数据文件，组织元数据文件目录   
+
 一个样例是
 
 ```log
@@ -174,7 +175,7 @@ my_mdf_repo:.
           ...
 ```
 
-**D. 元数据文件的路径决定了专辑音频文件的存放路径**
+**D. 元数据文件目录结构决定了专辑音频文件目录结构**
 
 举例说明  
 假设你在 `kanban.exe` 中进行这样的配置  
