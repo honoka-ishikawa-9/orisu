@@ -46,24 +46,25 @@ def _get_latest_version() -> tuple[str, str]:
     return version, download_url
 
 
-def confirm_update(silent: bool = False) -> bool:
+def check_updatable() -> bool:
+    latest_version, _ = _get_latest_version()
+    return __version__ != latest_version
+
+
+def update() -> bool:
     """
-    Return True if new version exist and user confirm.
+    Return True if update successfully.
     """
     latest_version, _ = _get_latest_version()
     if __version__ == latest_version:
-        not silent and c_print(g_i18n.CLI_20261201205309.format(__version__))
+        c_print(g_i18n.CLI_20261201205309.format(__version__))
         return False
+
     c_print(g_i18n.CLI_20261201205300.format(__version__))
     c_print(g_i18n.CLI_20261201205301.format(latest_version))
-    return c_ask(g_i18n.CLI_20261201205306, choices=["Y", "N"], default="N") == "Y"
 
-
-def update() -> None:
-    if not confirm_update():
-        c_print(g_i18n.CLI_20261201205305)
-        read_keyboard()
-        return
+    if c_ask(g_i18n.CLI_20261201205306, choices=["Y", "N"], default="N") != "Y":
+        return False
 
     _, download_url = _get_latest_version()
     asset_file = Path("tmp", download_url.split("/")[-1])
@@ -88,6 +89,7 @@ def update() -> None:
     c_print(g_i18n.CLI_20261201205304.format(dst_dir, executable.parent))
     c_print(g_i18n.CLI_20261201205305)
     read_keyboard()
+    return True
 
 
 if __name__ == "__main__":

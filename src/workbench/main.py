@@ -16,7 +16,7 @@ else:
 from src.core.console import c_ask, c_print, console, UserInputInterrupt
 from src.core.logger import init_logger, logger
 from src.core.settings import g_settings
-from src.update import confirm_update
+from src.update import check_updatable, update
 
 title2operation = {}
 
@@ -38,7 +38,8 @@ title2operation[OPERATION_TITLE] = archive_albums
 
 if __name__ == "__main__":
     init_logger("workbench", g_settings.log_level)
-    confirm_update(silent=True)
+    if check_updatable() and update():
+        sys.exit(0)
 
     titles, operations = list(title2operation.keys()), list(title2operation.values())
 
