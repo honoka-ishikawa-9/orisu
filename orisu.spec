@@ -205,41 +205,6 @@ exe_update = EXE(
 )
 
 
-# download_qqmusic
-a_download_qqmusic = Analysis(
-    ['./src/standalones/download_qqmusic/download_qqmusic.py'],
-    pathex=[],
-    binaries=[],
-    datas=[],
-    hiddenimports=[],
-    hookspath=[],
-    hooksconfig={},
-    runtime_hooks=[],
-    excludes=[],
-    noarchive=False,
-    optimize=0,
-)
-pyz_download_qqmusic = PYZ(a_download_qqmusic.pure)
-exe_download_qqmusic = EXE(
-    pyz_download_qqmusic,
-    a_download_qqmusic.scripts,
-    [],
-    exclude_binaries=True,
-    name='download_qqmusic',
-    debug=False,
-    bootloader_ignore_signals=False,
-    strip=False,
-    upx=True,
-    console=True,
-    disable_windowed_traceback=False,
-    argv_emulation=False,
-    target_arch=None,
-    codesign_identity=None,
-    entitlements_file=None,
-    icon=['./assets/terminal.png'],
-)
-
-
 # =========
 coll = COLLECT(
     exe_kanban,
@@ -257,10 +222,6 @@ coll = COLLECT(
     exe_recode_text,
     a_recode_text.binaries,
     a_recode_text.datas,
-
-    exe_download_qqmusic,
-    a_download_qqmusic.binaries,
-    a_download_qqmusic.datas,
 
     exe_health_check,
     a_health_check.binaries,
