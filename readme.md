@@ -1,14 +1,14 @@
 <p align="center">
-  <img width="160" src="docs/readme_images/ongaku-risu.png" alt="Ongaku-Risu">
+  <img width="160" src="docs/readme_images/orisu.png" alt="orisu">
 </p>
 
-<h1 align="center">Orisu (Ongaku-Risu)</h1>
+<h1 align="center">Orisu</h1>
 
 <p align="center">1 生，跟踪 1,000 个主题，收藏 100,000 张专辑，标记 10,000 首喜爱歌曲。</p>
 
 <p align="center">
-  <a href="https://github.com/honoka-ishikawa-9/ongaku-risu/releases/latest">
-    <img src="https://img.shields.io/github/v/release/honoka-ishikawa-9/ongaku-risu?color=brightgreen&label=Latest&style=for-the-badge" alt="Latest release">
+  <a href="https://github.com/honoka-ishikawa-9/orisu/releases/latest">
+    <img src="https://img.shields.io/github/v/release/honoka-ishikawa-9/orisu?color=brightgreen&label=Latest&style=for-the-badge" alt="Latest release">
   </a>
   <img src="https://img.shields.io/badge/Windows-10%2F11-0078D6?style=for-the-badge" alt="Windows 10 and 11">
   <img src="https://img.shields.io/badge/Python-3.15-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Windows 10 and 11">
@@ -19,12 +19,12 @@
 
 ## 一、快速开始
 
-1. 下载 `Ongaku-Risu` 。 [Latest Releases](https://github.com/honoka-ishikawa-9/ongaku-risu/releases/latest)
+1. 下载 `Orisu` 。 [Latest Releases](https://github.com/honoka-ishikawa-9/orisu/releases/latest)
 
-2. 作为样例，下载 `元数据文件目录` 。 [ongaku-metadata.zip](https://github.com/honoka-ishikawa-9/ongaku-risu/releases/download/qucik-start-example/ongaku-metadata.zip)  
+2. 作为样例，下载 `元数据文件目录` 。 [ongaku-metadata.zip](https://github.com/honoka-ishikawa-9/orisu/releases/download/qucik-start-example/ongaku-metadata.zip)  
 解压至，例如， `D:\ongaku-metadata` 。
 
-3. 作为样例，下载 `音频文件目录` 。 [ongaku-resource.zip](https://github.com/honoka-ishikawa-9/ongaku-risu/releases/download/qucik-start-example/ongaku-resource.zip)  
+3. 作为样例，下载 `音频文件目录` 。 [ongaku-resource.zip](https://github.com/honoka-ishikawa-9/orisu/releases/download/qucik-start-example/ongaku-resource.zip)  
 解压至，例如， `D:\ongaku-resource` 。
 
 4. 运行 `kanban.exe` ，配置以上两个目录。
@@ -67,8 +67,8 @@
 
 **准备步骤**
 1. 作为样例，下载两张专辑  
-[劇場版 星降る学園のクロニクル ～永遠のプラネタリウム～ 主題歌＆ボーカル集.zip](https://github.com/honoka-ishikawa-9/ongaku-risu/releases/download/qucik-start-example/Hoshifuru-Gakuen-Moive-Theme-Song.zip)  
-[Shooting Star Chronicle.zip](https://github.com/honoka-ishikawa-9/ongaku-risu/releases/download/qucik-start-example/Hoshifuru-Gakuen-Shooting-Star-Chronicle.zip)
+[劇場版 星降る学園のクロニクル ～永遠のプラネタリウム～ 主題歌＆ボーカル集.zip](https://github.com/honoka-ishikawa-9/orisu/releases/download/qucik-start-example/Hoshifuru-Gakuen-Moive-Theme-Song.zip)  
+[Shooting Star Chronicle.zip](https://github.com/honoka-ishikawa-9/orisu/releases/download/qucik-start-example/Hoshifuru-Gakuen-Shooting-Star-Chronicle.zip)
 2. 在`主题界面`，选中主题：`星降る学園のクロニクル [星降学园编年史] [Hoshifuru Gakuen no Chronicle]`
 3. 切换至 `专辑界面`
 
@@ -139,9 +139,9 @@
 ### 4.1 源代码运行
 
 ```sh
-git clone https://github.com/honoka-ishikawa-9/ongaku-risu.git
+git clone https://github.com/honoka-ishikawa-9/orisu.git
 
-cd ongaku-risu
+cd orisu
 
 conda create -n ongaku python==3.15
 conda activate ongaku
@@ -160,24 +160,24 @@ python src\workbench\main.py
 conda activate ongaku
 
 # set project dir variable
-set project_dir=E:\my\ongaku-risu
+set project_dir=E:\my\orisu
 
 cd /d %project_dir%
 set PYTHONPATH=%project_dir%
 set PYTHONDONTWRITEBYTECODE=1
 
 # pyinstaller
-pyinstaller %project_dir%\ongaku_risu.spec --distpath %project_dir%\pyinstaller\dist --workpath %project_dir%\pyinstaller\build
+pyinstaller %project_dir%\orisu.spec --distpath %project_dir%\pyinstaller\dist --workpath %project_dir%\pyinstaller\build
 
 # mklink to use historical data
-mklink /D %project_dir%\pyinstaller\dist\ongaku_risu\_internal\_assets %project_dir%\assets
-mklink /D %project_dir%\pyinstaller\dist\ongaku_risu\_internal\_locales   %project_dir%\locales
-mklink /D %project_dir%\pyinstaller\dist\ongaku_risu\_internal\_bin   %project_dir%\bin
-mklink /D %project_dir%\pyinstaller\dist\ongaku_risu\caches   %project_dir%\caches
-mklink /D %project_dir%\pyinstaller\dist\ongaku_risu\database   %project_dir%\database
-mklink /D %project_dir%\pyinstaller\dist\ongaku_risu\log   %project_dir%\log
-mklink /D %project_dir%\pyinstaller\dist\ongaku_risu\tmp   %project_dir%\tmp
-mklink %project_dir%\pyinstaller\dist\ongaku_risu\settings.json   %project_dir%\settings.json
+mklink /D %project_dir%\pyinstaller\dist\orisu\_internal\_assets %project_dir%\assets
+mklink /D %project_dir%\pyinstaller\dist\orisu\_internal\_locales   %project_dir%\locales
+mklink /D %project_dir%\pyinstaller\dist\orisu\_internal\_bin   %project_dir%\bin
+mklink /D %project_dir%\pyinstaller\dist\orisu\caches   %project_dir%\caches
+mklink /D %project_dir%\pyinstaller\dist\orisu\database   %project_dir%\database
+mklink /D %project_dir%\pyinstaller\dist\orisu\log   %project_dir%\log
+mklink /D %project_dir%\pyinstaller\dist\orisu\tmp   %project_dir%\tmp
+mklink %project_dir%\pyinstaller\dist\orisu\settings.json   %project_dir%\settings.json
 
 
 

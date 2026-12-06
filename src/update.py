@@ -27,9 +27,9 @@ from src.standalones.hardlink_copy import _hardlink_copy_dir
 from src.external import require_7z, _extract_7z
 
 
-_LATEST_RELEASE_PAGE = "https://github.com/honoka-ishikawa-9/ongaku-risu/releases/latest"
+_LATEST_RELEASE_PAGE = "https://github.com/honoka-ishikawa-9/orisu/releases/latest"
 
-_HEADERS = {"User-Agent": "Ongaku-Risu-Updater"}
+_HEADERS = {"User-Agent": "Orisu-Updater"}
 
 
 @cache
@@ -41,8 +41,8 @@ def _get_latest_version() -> tuple[str, str]:
     tag_name = final_url.split("/releases/tag/")[1].split("/")[0]
     version = tag_name.lstrip("vV")
     # define in .github\workflows\main.yml
-    asset_name = f"Ongaku-Risu-Windows-{version}.7z"
-    download_url = f"https://github.com/honoka-ishikawa-9/ongaku-risu/releases/download/{tag_name}/{asset_name}"
+    asset_name = f"Orisu-Windows-{version}.7z"
+    download_url = f"https://github.com/honoka-ishikawa-9/orisu/releases/download/{tag_name}/{asset_name}"
     return version, download_url
 
 

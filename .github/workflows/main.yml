@@ -1,4 +1,4 @@
-name: ongaku-risu build
+name: orisu build
 
 on:
   # trigger by "Run Workflow"
@@ -66,18 +66,18 @@ jobs:
     - name: Build Windows Executable
       env:
         PYTHONPATH: ${{ github.workspace }}
-      run: pyinstaller ${{ github.workspace }}/ongaku_risu.spec --distpath ${{ github.workspace }}/pyinstaller/dist --workpath ${{ github.workspace }}/pyinstaller/build
+      run: pyinstaller ${{ github.workspace }}/orisu.spec --distpath ${{ github.workspace }}/pyinstaller/dist --workpath ${{ github.workspace }}/pyinstaller/build
 
     - name: Copy assets
       shell: pwsh
       run: |
-        Copy-Item -Recurse -Force assets  pyinstaller/dist/ongaku_risu/_internal/_assets
-        Copy-Item -Recurse -Force locales pyinstaller/dist/ongaku_risu/_internal/_locales
+        Copy-Item -Recurse -Force assets  pyinstaller/dist/orisu/_internal/_assets
+        Copy-Item -Recurse -Force locales pyinstaller/dist/orisu/_internal/_locales
 
     - name: Trim Pyinstaller dist
       shell: pwsh
       run: |
-        $pysideDir = "pyinstaller/dist/ongaku_risu/_internal/PySide6"
+        $pysideDir = "pyinstaller/dist/orisu/_internal/PySide6"
         $targets = @(
           "Qt6Quick.dll",
           "Qt6Qml.dll",
@@ -102,16 +102,16 @@ jobs:
     - name: Download pngquant
       shell: pwsh
       run: |
-        New-Item -ItemType Directory -Force -Path pyinstaller/dist/ongaku_risu/_internal/_bin | Out-Null
-        Invoke-WebRequest -Uri "https://github.com/honoka-ishikawa-9/ongaku-risu/releases/download/v0.3.4-beta.2/pngquant.exe" -OutFile "pyinstaller/dist/ongaku_risu/_internal/_bin/pngquant.exe"
+        New-Item -ItemType Directory -Force -Path pyinstaller/dist/orisu/_internal/_bin | Out-Null
+        Invoke-WebRequest -Uri "https://github.com/honoka-ishikawa-9/orisu/releases/download/dependency-store/pngquant.exe" -OutFile "pyinstaller/dist/orisu/_internal/_bin/pngquant.exe"
 
     # if manual trigger
     - name: Upload Artifact
       if: steps.version.outputs.is_release != 'true'
       uses: actions/upload-artifact@v4
       with:
-        name: Ongaku-Risu-Windows-${{ steps.version.outputs.version }}
-        path: pyinstaller/dist/ongaku_risu/**
+        name: Orisu-Windows-${{ steps.version.outputs.version }}
+        path: pyinstaller/dist/orisu/**
         if-no-files-found: error
         retention-days: 7
 
@@ -120,7 +120,7 @@ jobs:
       if: steps.version.outputs.is_release == 'true'
       shell: pwsh
       run: |
-        7z a -t7z -mx=9 -ms=on "Ongaku-Risu-Windows-${{ steps.version.outputs.version }}.7z" "./pyinstaller/dist/ongaku_risu/*"
+        7z a -t7z -mx=9 -ms=on "Orisu-Windows-${{ steps.version.outputs.version }}.7z" "./pyinstaller/dist/orisu/*"
 
     - name: Create GitHub Release
       if: steps.version.outputs.is_release == 'true'
@@ -128,7 +128,7 @@ jobs:
       with:
         tag_name: ${{ github.ref_name }}
         name: Release ${{ steps.version.outputs.version }}
-        files: Ongaku-Risu-Windows-${{ steps.version.outputs.version }}.7z
+        files: Orisu-Windows-${{ steps.version.outputs.version }}.7z
         draft: true
         generate_release_notes: true
 
