@@ -181,8 +181,11 @@ def health_check() -> tuple[bool, Kanban]:
 if __name__ == "__main__":
     init_logger("health_check", g_settings.log_level)
 
-    # ensure in a terminal
-    if sys.stdin is not None and sys.stdin.isatty() and check_updatable() and update():
+    # must in a terminal
+    if not (sys.stdin is not None and sys.stdin.isatty()):
+        raise RuntimeError("Must run in terminal.")
+
+    if check_updatable() and update():
         sys.exit(0)
 
     result, kanban = health_check()

@@ -185,4 +185,9 @@ def hardlink_copy():
 
 
 if __name__ == "__main__":
+
+    # must in a terminal
+    if not (sys.stdin is not None and sys.stdin.isatty()):
+        raise RuntimeError("Must run in terminal.")
+
     hardlink_copy()

@@ -125,6 +125,11 @@ def recode_text():
 
 
 if __name__ == "__main__":
+
+    # must in a terminal
+    if not (sys.stdin is not None and sys.stdin.isatty()):
+        raise RuntimeError("Must run in terminal.")
+
     recode_text()
 
 

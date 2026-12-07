@@ -38,6 +38,11 @@ title2operation[OPERATION_TITLE] = archive_albums
 
 if __name__ == "__main__":
     init_logger("workbench", g_settings.log_level)
+
+    # must in a terminal
+    if not (sys.stdin is not None and sys.stdin.isatty()):
+        raise RuntimeError("Must run in terminal.")
+
     if check_updatable() and update():
         sys.exit(0)
 
