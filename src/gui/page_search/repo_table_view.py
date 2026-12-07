@@ -1,13 +1,16 @@
 import re
+import time
 from pathlib import Path
 from typing import Any, Optional, Union
 
+import requests
 from PySide6.QtCore import QRect, QModelIndex, Qt, QObject, QSize, QPersistentModelIndex
 from PySide6.QtGui import QPainter, QFont, QFontMetrics
 from PySide6.QtWidgets import (QFrame, QStyledItemDelegate, QWidget, QStyleOptionViewItem, QTableView,
-                               QHeaderView, QStyle)
+                               QHeaderView, QStyle, QFileDialog, QApplication)
 
 from src.core.i18n import g_i18n
+from src.core.settings import g_settings
 from src.gui.app_context import app_context
 from src.gui.color_theme import current_theme
 from src.gui.components.custom_table_item_model import CustomTableItemModel
@@ -210,6 +213,18 @@ class RepoTableView(QTableView):
     # ---------- event callbacks ----------
 
     def _action_download_mdf(self) -> None:
-        pass
+        ps = self.get_selected_ps()
+        if not ps:
+            return
+
+        url = "https://raw.githubusercontent.com/honoka-ishikawa-9/ongaku-metadata/main/{}"
+        save_dir = QFileDialog.getExistingDirectory(self, "Select Folder", g_settings.metadata_directory)
+
+        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+        for p in ps:
+            rel_path = app_context.mdf_repo_info[p][0]
+            Path(save_dir, Path(rel_path).name).write_text(requests.get(url.format(rel_path)).text, encoding="utf-8")
+        time.sleep(0.5)
+        QApplication.restoreOverrideCursor()
 
 

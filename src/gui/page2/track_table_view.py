@@ -260,6 +260,9 @@ class TrackTableView(QTableView):
             return
 
         ps = self.get_selected_ps()
+        if not ps:
+            return
+
         stemnames = track_stemnames(ak.album)
         text = "\n".join(stemnames[p] for p in ps)
         pyperclip.copy(text)
