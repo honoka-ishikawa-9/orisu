@@ -21,7 +21,7 @@ else:
 SETTINGS_FILE = Path("./settings.json")
 
 _LOG_LEVELS = (logging.DEBUG, logging.INFO, logging.WARNING)
-_LANGUAGES = ("en", "zh", "ja", "ko", "es", "fr", "de", "it", "pt")
+_LANGUAGES = ("en", "zh", "ja", "ko", "es", "fr", "de", "it", "pt", "ru")
 _UI_COLOR_THEMES = ("light", "dark")
 _UI_FONT_SIZES = tuple(range(8, 16))
 

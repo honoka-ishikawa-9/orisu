@@ -14,6 +14,8 @@ from src.core.settings import g_settings, _LANGUAGES, \
 class SettingsWindow(QDialog):
 
     def setup_ui(self) -> None:
+        self.setWindowTitle("Settings")
+
         main_layout = QVBoxLayout(self)
         main_layout.setContentsMargins(30, 15, 30, 15)
         main_layout.setSpacing(10)
@@ -33,8 +35,8 @@ class SettingsWindow(QDialog):
         font = group_1.font()
         font.setPointSize(font.pointSize() + 1)
         group_1.setFont(font)
-        group_1_layout = QFormLayout(group_1)
-        group_1_layout.setSpacing(10)
+        self.group_1_layout = QFormLayout(group_1)
+        self.group_1_layout.setSpacing(10)
 
         self.lang_combo = QComboBox()
         self.lang_combo.addItems(["English", "简体中文", "日本語", "한국어",
@@ -42,23 +44,23 @@ class SettingsWindow(QDialog):
                                   "Português", "Русский"])
         self.lang_combo.setCurrentIndex(_LANGUAGES.index(g_settings.language))
         self.lang_combo.currentIndexChanged.connect(self._on_language_changed)
-        group_1_layout.addRow(self._i18n.UI_20260131_090301, self.lang_combo)
+        self.group_1_layout.addRow(self._i18n.UI_20260131_090301, self.lang_combo)
 
         content_layout.addWidget(group_1)
 
         # --- group 2 ---
         group_2 = QGroupBox()
         group_2.setStyleSheet("QGroupBox {border: 2px dashed;}")
-        group_2_layout = QFormLayout(group_2)
-        group_2_layout.setSpacing(10)
+        self.group_2_layout = QFormLayout(group_2)
+        self.group_2_layout.setSpacing(10)
 
         self.metadata_dir_widget = self._create_path_picker(g_settings.metadata_directory, is_dir=True)
         self.metadata_dir_widget.line_edit.textChanged.connect(self._on_metadata_dir_input)
-        group_2_layout.addRow(self._i18n.UI_20260131_090303, self.metadata_dir_widget)
+        self.group_2_layout.addRow(self._i18n.UI_20260131_090303, self.metadata_dir_widget)
 
         self.resource_dir_widget = self._create_path_picker(g_settings.resource_directory, is_dir=True)
         self.resource_dir_widget.line_edit.textChanged.connect(self._on_metadata_dir_input)
-        group_2_layout.addRow(self._i18n.UI_20260131_090304, self.resource_dir_widget)
+        self.group_2_layout.addRow(self._i18n.UI_20260131_090304, self.resource_dir_widget)
 
         content_layout.addWidget(group_2)
 
@@ -67,32 +69,31 @@ class SettingsWindow(QDialog):
         font = group_3.font()
         font.setPointSize(font.pointSize() - 1)
         group_3.setFont(font)
-        group_3_layout = QFormLayout(group_3)
-        group_3_layout.setSpacing(10)
-
+        self.group_3_layout = QFormLayout(group_3)
+        self.group_3_layout.setSpacing(10)
 
         self.font_size_spin = QSpinBox()
         self.font_size_spin.setRange(6, 15)
         self.font_size_spin.setValue(g_settings.ui_font_size)
-        group_3_layout.addRow(self._i18n.UI_20260131_090307, self.font_size_spin)
+        self.group_3_layout.addRow(self._i18n.UI_20260131_090307, self.font_size_spin)
 
         self.ui_theme_combo = QComboBox()
         self.ui_theme_combo.addItems(["☀️", "🌙"])
         self.ui_theme_combo.setCurrentIndex(_UI_COLOR_THEMES.index(g_settings.ui_color_theme))
-        group_3_layout.addRow(self._i18n.UI_20260131_090306, self.ui_theme_combo)
+        self.group_3_layout.addRow(self._i18n.UI_20260131_090306, self.ui_theme_combo)
 
         self.render_mark_check = QCheckBox()
         self.render_mark_check.setChecked(g_settings.ui_render_mark)
-        group_3_layout.addRow(self._i18n.UI_20260131_090555, self.render_mark_check)
+        self.group_3_layout.addRow(self._i18n.UI_20260131_090555, self.render_mark_check)
 
         self.font_family_edit = QLineEdit(g_settings.ui_font_family)
-        group_3_layout.addRow(self._i18n.UI_20260131_090308, self.font_family_edit)
+        self.group_3_layout.addRow(self._i18n.UI_20260131_090308, self.font_family_edit)
 
         self.cov_sources_edit = QLineEdit(g_settings.cov_sources)
-        group_3_layout.addRow(self._i18n.UI_20260131_090310, self.cov_sources_edit)
+        self.group_3_layout.addRow(self._i18n.UI_20260131_090310, self.cov_sources_edit)
 
         self.cov_country_edit = QLineEdit(g_settings.cov_country)
-        group_3_layout.addRow(self._i18n.UI_20260817_093201, self.cov_country_edit)
+        self.group_3_layout.addRow(self._i18n.UI_20260817_093201, self.cov_country_edit)
 
         content_layout.addWidget(group_3)
         content_layout.addStretch()
@@ -116,9 +117,10 @@ class SettingsWindow(QDialog):
 
         main_layout.addLayout(btn_layout)
 
+        self._translate_ui()
+
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent, f=Qt.WindowType.Tool)
-        self.setWindowTitle("Settings")
         self._i18n = g_i18n
         self.setup_ui()
 
@@ -130,12 +132,7 @@ class SettingsWindow(QDialog):
     def _on_language_changed(self, index: int) -> None:
         new_lang = _LANGUAGES[index]
         self._i18n = _load_i18n(new_lang)
-        QWidget().setLayout(self.layout())
-        self.setLayout(None)
-        self.setup_ui()
-        self.lang_combo.blockSignals(True)
-        self.lang_combo.setCurrentIndex(_LANGUAGES.index(new_lang))
-        self.lang_combo.blockSignals(False)
+        self._translate_ui()
 
     def _on_save_btn_clicked(self) -> None:
         g_settings.language = _LANGUAGES[self.lang_combo.currentIndex()]
@@ -182,4 +179,16 @@ class SettingsWindow(QDialog):
         container.line_edit = line_edit
         return container
 
+    def _translate_ui(self) -> None:
+        self.setWindowTitle(self._i18n.UI_20260131_090301)
+        self.group_1_layout.labelForField(self.lang_combo).setText(self._i18n.UI_20260131_090301)
+        self.group_2_layout.labelForField(self.metadata_dir_widget).setText(self._i18n.UI_20260131_090303)
+        self.group_2_layout.labelForField(self.resource_dir_widget).setText(self._i18n.UI_20260131_090304)
+        self.group_3_layout.labelForField(self.font_size_spin).setText(self._i18n.UI_20260131_090307)
+        self.group_3_layout.labelForField(self.ui_theme_combo).setText(self._i18n.UI_20260131_090306)
+        self.group_3_layout.labelForField(self.render_mark_check).setText(self._i18n.UI_20260131_090555)
+        self.group_3_layout.labelForField(self.font_family_edit).setText(self._i18n.UI_20260131_090308)
+        self.group_3_layout.labelForField(self.cov_sources_edit).setText(self._i18n.UI_20260131_090310)
+        self.group_3_layout.labelForField(self.cov_country_edit).setText(self._i18n.UI_20260817_093201)
+        self.restart_hint.setText(self._i18n.UI_20260101_119962)
 
