@@ -128,7 +128,7 @@ UI_20260131_090308 = "Police de l'interface"
 UI_20260131_090310 = 'Source de données du Cover Search Engine'
 UI_20260817_093201 = 'Région du Cover Search Engine'
 
-UI_20260101_119962 = "Veuillez redémarrer manuellement l'application après la configuration"
+UI_20260101_119962 = "Les paramètres prendront effet après le redémarrage de l'application."
 
 
 # =============================================================================

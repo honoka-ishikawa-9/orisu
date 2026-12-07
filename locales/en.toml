@@ -128,7 +128,7 @@ UI_20260131_090308 = 'Interface Font'
 UI_20260131_090310 = 'Cover Search Engine Data Source'
 UI_20260817_093201 = 'Cover Search Engine Region'
 
-UI_20260101_119962 = 'Please restart the application manually after settings are applied'
+UI_20260101_119962 = 'The settings will take effect after restarting the app.'
 
 
 # =============================================================================

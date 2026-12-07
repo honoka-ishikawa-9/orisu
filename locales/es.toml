@@ -128,7 +128,7 @@ UI_20260131_090308 = 'Fuente de la interfaz'
 UI_20260131_090310 = 'Fuente de datos del motor de búsqueda de portadas'
 UI_20260817_093201 = 'Región del motor de búsqueda de portadas'
 
-UI_20260101_119962 = 'Reinicia la aplicación manualmente después de completar la configuración'
+UI_20260101_119962 = 'La configuración surtirá efecto después de reiniciar la aplicación.'
 
 
 # =============================================================================
