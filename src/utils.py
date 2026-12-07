@@ -99,9 +99,8 @@ def legalize_filename(name: str) -> str:
     :raises ValueError: filename exceeds 256 characters.
     """
     name = str(name)
-    _count = len(name.encode("utf-8"))
-    if _count > 250:
-        raise ValueError(f"File name too long. {_count} {name}")
+    if len(name) > 250:
+        raise ValueError(f"File name too long. {len(name)} {name}")
 
     for i, j in zip(r'\/:*?"<>|', "＼／：＊？＂＜＞｜"):
         name = name.replace(i, j)

@@ -153,7 +153,7 @@ jobs:
       working-directory: pyinstaller/dist/orisu
       env:
         APP_VERSION: ${{ steps.version.outputs.version }}
-      run: 7zz a -t7z -mx=9 -ms=on "../../../Orisu-Linux-${APP_VERSION}.7z" *
+      run: 7z a -t7z -mx=9 -ms=on "../../../Orisu-Linux-${APP_VERSION}.7z" *
 
     - name: Package (macOS)
       if: runner.os == 'macOS'
