@@ -89,7 +89,8 @@ def shelve_audios() -> None:
 
     theme_name = c_ask(g_i18n.CLI_20251204_190038)
 
-    mdf = next((f for f in Path(g_settings.metadata_directory).rglob(f"*.toml") if f.stem == theme_name), None)
+    mdf = next((f for f in Path(g_settings.metadata_directory).rglob("*")
+                if f.is_file() and f.suffix.lower() == ".toml" and f.stem == theme_name), None)
 
     if not mdf:
         c_print(g_i18n.CLI_20251204_190777)

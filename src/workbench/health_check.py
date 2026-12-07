@@ -7,7 +7,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-executable = Path(sys.argv[0])
+executable = Path(sys.argv[0]).resolve()
 
 # change the current working directory
 # and append path for import
@@ -181,7 +181,8 @@ def health_check() -> tuple[bool, Kanban]:
 if __name__ == "__main__":
     init_logger("health_check", g_settings.log_level)
 
-    if check_updatable() and update():
+    # ensure in a terminal
+    if sys.stdin is not None and sys.stdin.isatty() and check_updatable() and update():
         sys.exit(0)
 
     result, kanban = health_check()
@@ -190,6 +191,6 @@ if __name__ == "__main__":
         Path("./tmp/kanban").write_bytes(pickle.dumps(kanban))
         sys.exit(0)
     else:
-        sys.exit(999)
+        sys.exit(2)
 
 

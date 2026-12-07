@@ -33,7 +33,7 @@ from rich.progress import (
     TransferSpeedColumn,
 )
 
-if os.name == "nt":
+if sys.platform.startswith("win"):
     import msvcrt
 else:
     import select
@@ -301,7 +301,7 @@ def read_keyboard() -> bytes:
     """
     Blocking to get a keyboard key.
     """
-    if os.name == "nt":
+    if sys.platform.startswith("win"):
         first = msvcrt.getch()
         if first in (b"\x00", b"\xe0"):
             return first + msvcrt.getch()

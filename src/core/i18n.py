@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 from src.core.settings import g_settings
 
-executable = Path(sys.argv[0])
+executable = Path(sys.argv[0]).resolve()
 
 if executable.suffix == ".py":
     _LANG_DIRECTORY = "./locales"

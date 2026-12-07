@@ -8,7 +8,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-executable = Path(sys.argv[0])
+executable = Path(sys.argv[0]).resolve()
 
 # change the current working directory
 # and append path for import

@@ -6,7 +6,7 @@ from pathlib import Path
 from pathlib import Path
 from typing import Literal
 
-executable = Path(sys.argv[0])
+executable = Path(sys.argv[0]).resolve()
 
 # change the current working directory
 # and append path for import

@@ -5,12 +5,13 @@ Global Settings Module.
 import json
 import logging
 import os
+import shutil
 import sys
 from attrs import define, field, validators, fields
 from cattrs import Converter
 from pathlib import Path
 
-executable = Path(sys.argv[0])
+executable = Path(sys.argv[0]).resolve()
 
 if executable.suffix == ".py":
     _BIN_DIRECTORY = "./bin"
@@ -82,8 +83,12 @@ def _load_settings() -> _Settings:
         print(f"Failed to parse settings file. {e}")
         return _Settings()
 
+    if not settings.sevenz_bin_path and shutil.which("7z"):
+        settings.sevenz_bin_path = shutil.which("7z")
+
     if not settings.pngquant_bin_path:
-        settings.pngquant_bin_path = os.path.join(_BIN_DIRECTORY, "pngquant.exe")
+        _name = "pngquant.exe" if sys.platform.startswith("win") else "pngquant"
+        settings.pngquant_bin_path = os.path.join(_BIN_DIRECTORY, _name)
 
     return settings
 

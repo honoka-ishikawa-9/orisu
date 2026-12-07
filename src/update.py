@@ -7,7 +7,7 @@ from functools import cache
 
 import requests
 
-executable = Path(sys.argv[0])
+executable = Path(sys.argv[0]).resolve()
 
 # change the current working directory
 # and append path for import
@@ -80,10 +80,11 @@ def update() -> bool:
     c_print(g_i18n.CLI_20261201205308.format(asset_file))
 
     c_print(g_i18n.CLI_20261201205303)
-    _hardlink_copy_dir(Path(executable.parent, "caches"), Path(dst_dir, "caches"))
-    _hardlink_copy_dir(Path(executable.parent, "database"), Path(dst_dir, "database"))
-    _hardlink_copy_dir(Path(executable.parent, "log"), Path(dst_dir, "log"))
-    _hardlink_copy_dir(Path(executable.parent, "tmp"), Path(dst_dir, "tmp"))
+    for directory in ("caches", "database", "log", "tmp"):
+        src_dir = executable.parent / directory
+        if src_dir.is_dir():
+            _hardlink_copy_dir(src_dir, dst_dir / directory)
+
     os.link(Path(executable.parent, "settings.json"), Path(dst_dir, "settings.json"))
 
     c_print(g_i18n.CLI_20261201205304.format(dst_dir, executable.parent))

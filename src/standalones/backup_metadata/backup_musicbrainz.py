@@ -1,5 +1,6 @@
 import orjson
 import os
+import sys
 import subprocess
 from pathlib import Path
 from typing import Generator
@@ -23,7 +24,7 @@ def _read_musicbrainz_tar_dump(tar_file ) -> Generator[str, None, None]:
     tar_file = str(tar_file)
     x = os.path.basename(tar_file).split(".")[0]
     cmd = [_tar_exe]
-    if os.name == "nt":
+    if sys.platform.startswith("win"):
         cmd.append("--force-local")
     cmd.extend(["-xOf", tar_file, f"mbdump/{x}"])
     process = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding="utf-8")

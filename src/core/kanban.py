@@ -295,7 +295,11 @@ class Kanban:
 
         # nested directories are allowed
         # resource_dir and metadata_dir should have the same structure
-        mdfs = list(map(str, Path(self.metadata_dir).rglob("*.toml"))) if os.path.isdir(self.metadata_dir) else []
+        if os.path.isdir(self.metadata_dir):
+            mdfs = [str(f) for f in Path(self.metadata_dir).rglob("*")
+                    if f.is_file() and f.suffix.lower() == ".toml"]
+        else:
+            mdfs = []
         paths = [os.path.join(self.resource_dir, Path(f).relative_to(self.metadata_dir).with_suffix("")) for f in mdfs]
 
         if mdfs:

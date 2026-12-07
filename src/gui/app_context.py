@@ -14,7 +14,7 @@ from src.core.kanban import Kanban, ThemeKanban, AlbumKanban
 from src.gui.helpers import with_busy_cursor
 
 
-executable = Path(sys.argv[0])
+executable = Path(sys.argv[0]).resolve()
 
 
 class _AppContext(QObject):

@@ -2,7 +2,7 @@ from pathlib import Path
 import sys
 import os
 
-executable = Path(sys.argv[0])
+executable = Path(sys.argv[0]).resolve()
 
 # change the current working directory
 # and append path for import

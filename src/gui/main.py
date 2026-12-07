@@ -1,11 +1,10 @@
-import ctypes
 import os
 import pickle
 import subprocess
 import sys
 from pathlib import Path
 
-executable = Path(sys.argv[0])
+executable = Path(sys.argv[0]).resolve()
 
 # change the current working directory
 # and append path for import
@@ -55,16 +54,15 @@ if __name__ == "__main__":
 
     # load kanban
     if executable.suffix == ".py":
-        hwnd = ctypes.windll.kernel32.GetConsoleWindow()
         _, _kanban = health_check()
-        ctypes.windll.user32.ShowWindow(hwnd, 0)
     else:
-        process = subprocess.run("./health_check.exe")
+        health_check_path = "health_check.exe" if sys.platform.startswith("win") else "health_check"
+        process = subprocess.run([health_check_path])
         if process.returncode == 0:
             # health_check succeeded
             _kanban = pickle.loads(Path("./tmp/kanban").read_bytes())
             Path("./tmp/kanban").unlink()
-        elif process.returncode == 999:
+        elif process.returncode == 2:
             # health_check failed, but program was running normally
             _kanban = Kanban(g_settings.metadata_directory, g_settings.resource_directory)
         else:
