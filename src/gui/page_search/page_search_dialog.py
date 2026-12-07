@@ -52,7 +52,7 @@ class PageSearchDialog(QDialog):
         QShortcut(Qt.Key.Key_Escape, self, lambda: [x.clear() for x in [self.name_field, self.author_field]])
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
-        super().__init__(parent)
+        super().__init__(parent, f=Qt.WindowType.Tool)
 
         self.setup_ui()
         self.setup_event()

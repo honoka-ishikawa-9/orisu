@@ -1,0 +1,367 @@
+# =============================================================================
+# src\gui
+# =============================================================================
+
+# === src\gui\page_search\page_search_widget.py ===
+UI_20261203_113505 = 'Name suchen...'
+UI_20261203_113506 = 'Betreuer suchen...'
+UI_20261203_113507 = 'Community'
+
+# === src\gui\page_search\repo_table_view.py ===
+
+UI_20261203_113500 = 'Name'
+UI_20261203_113501 = 'Alben'
+UI_20261203_113502 = 'Betreuer'
+UI_20261203_113503 = 'Aktualisierungszeit'
+UI_20261203_113504 = 'Metadatendatei herunterladen'
+
+# === src\gui\page1\page1_widget.py ===
+
+UI_20251231_170000 = 'Name suchen...'
+UI_20261029_087586 = '🔍 Community durchsuchen'
+UI_20261029_080000 = '⚙️ Einstellungen'
+UI_20260812_095800 = '📊 Statistiken'
+UI_20251201_110774 = 'Keine Statistiken vorhanden.'
+UI_20251201_110005 = '''
+Insgesamt {} Themen, insgesamt {} Alben gesammelt, insgesamt {} Lieder, Gesamtgröße {} .
+{}    ...
+
+Insgesamt {} Lieder gehört, {} Lieder favorisiert.
+{}    ...
+
+Das beliebteste Album ist:
+{}    ...
+'''
+UI_20251201_110771 = '    {} hat {} Alben gesammelt, insgesamt {} Lieder, Gesamtgröße {} .'
+UI_20251201_110772 = '    {} hat {} Lieder gehört, {} Lieder favorisiert.'
+UI_20251201_110773 = '    "{}" hat {} Lieder, {} Lieder favorisiert.'
+
+# === src\gui\page1\theme_table_view.py ===
+
+UI_20260101_112201 = 'Pfad'
+UI_20260101_112202 = 'Name'
+UI_20260101_112203 = 'Startdatum'
+UI_20260101_112204 = 'Enddatum'
+UI_20260101_112205 = 'Sammlung'
+UI_20260101_112206 = 'Markierung'
+UI_20260101_112226 = '📂 Im Explorer öffnen'
+
+# === src\gui\page2\album_table_view.py ===
+
+UI_20260101_112207 = 'Album'
+UI_20260101_112208 = 'Nummer'
+UI_20260101_112209 = 'Datum'
+UI_20260101_112228 = '📂 Im Explorer öffnen'
+UI_20260101_112229 = '🔍 Cover suchen'
+UI_20260101_112227 = '🗑️ Album löschen'
+UI_20260101_115896 = '🎧 Als gehört markieren'
+UI_20260404_090301 = 'Sollen {} Alben gelöscht werden?'
+
+# === src\gui\page2\link_combo_box.py ===
+
+UI_20251231_180009 = '{} Links'
+
+# === src\gui\page2\page2_widget.py ===
+
+UI_20251231_180000 = 'Alben suchen...'
+UI_20251231_180001 = 'Nummer suchen...'
+UI_20251231_180003 = 'Datum suchen...'
+UI_20251231_180004 = 'Titel suchen...'
+UI_20260403_082000 = '📝 Metadatendatei öffnen'
+UI_20260403_082002 = '📋 Themenname kopieren'
+UI_20260403_082003 = '📋 Pfad der Metadatendatei kopieren'
+UI_20260404_143700 = 'Ungültige Drag-and-Drop-Aktion!'
+UI_20261024_083900 = 'Ungültiger eingefügter Pfad!'
+UI_20261024_083758 = 'Gesamtähnlichkeit: {}'
+
+# === src\gui\page2\track_table_view.py ===
+
+UI_20260403_082700 = 'Titel'
+UI_20260101_112478 = '🗑️ Titel löschen'
+UI_20260101_112231 = '📋 Dateinamen kopieren'
+UI_20260404_090425 = 'Sollen {} Titel gelöscht werden?'
+
+# === src\gui\page3\music_player_bar.py ===
+
+UI_20260101_112222 = 'Nächster Titel (Alt + ↓)'
+UI_20260101_112224 = 'Vorheriger Titel (Alt + ↑)'
+UI_20260101_112225 = 'Wiedergabe/Pause (Leertaste)'
+
+# === src\gui\page3\page3_widget.py ===
+
+UI_20251231_180005 = 'Titel suchen...'
+UI_20251231_180006 = 'Künstler suchen...'
+UI_20251231_180007 = 'Album suchen...'
+UI_20260403_083200 = 'Datum suchen...'
+UI_20251231_180008 = 'Markierung suchen...'
+
+# === src\gui\page3\play_table_view.py ===
+
+UI_20260101_112211 = 'Größe'
+UI_20260101_112210 = 'Titel'
+UI_20260101_112212 = 'Künstler'
+UI_20260403_082901 = 'Album'
+UI_20260403_082902 = 'Datum'
+UI_20260403_082903 = 'Markierung'
+UI_20260101_112232 = '🎧 Als gehört markieren (- Taste)'
+UI_20260101_112233 = '❤️ Als Favorit markieren (+ Taste)'
+UI_20260101_112234 = '🧹 Markierung entfernen'
+UI_20260101_112235 = '📂 Im Explorer öffnen'
+
+# === src\gui\main_window.py ===
+
+UI_20260101_112220 = 'Seite zurück (Tab-Taste)'
+UI_20260403_210001 = 'Seitenmenü'
+UI_20260101_112221 = 'Seite vor (Tab-Taste)'
+
+# === src\gui\settings_window.py ===
+
+UI_20260131_090301 = 'Oberflächensprache'
+
+UI_20260131_090303 = 'Verzeichnis der Metadatendateien'
+UI_20260131_090304 = 'Verzeichnis der Audiodateien'
+
+UI_20260131_090307 = 'Fenstergröße'
+UI_20260131_090306 = 'Farbschema der Oberfläche'
+UI_20260131_090555 = 'Markierungen darstellen'
+UI_20260131_090308 = 'Schriftart der Oberfläche'
+UI_20260131_090310 = 'Datenquelle der Cover-Suchmaschine'
+UI_20260817_093201 = 'Region der Cover-Suchmaschine'
+
+UI_20260101_119962 = 'Bitte starten Sie die Anwendung nach dem Einstellen manuell neu'
+
+
+# =============================================================================
+# src\workbench
+# =============================================================================
+
+# === src\workbench\_common.py ===
+
+CLI_20260409_212301 = '''
+              ↑: Vorheriger Kandidat
+←: Vorheriges Album                  Nächstes Album: →
+              ↓: Nächster Kandidat
+
+Esc: Abbrechen
+Q:   Speichern und beenden
+Y:   Übereinstimmung bestätigen
+N:   Übereinstimmung rückgängig machen
+'''
+
+# === src\workbench\health_check.py ===
+
+CLI_20260805_090000 = 'Integritätsprüfung...'
+
+CLI_20260128_092709 = '✅️ Alle Album-Coverdateien sind kleiner als 16 MiB.'
+CLI_20260128_092706 = '❌ Die folgenden Album-Coverdateien sind größer als 16 MiB.'
+CLI_20260128_092708 = 'Bitte bestätigen Sie, ob die Cover komprimiert werden sollen'
+CLI_20260128_092710 = '✅️ Die oben genannten Album-Coverdateien wurden komprimiert.'
+
+CLI_20260128_092714 = '✅️ Alle Dateien wurden korrekt vom Kanban erkannt.'
+CLI_20260128_092713 = '❌ Die folgenden Dateien konnten vom Kanban nicht erkannt werden.'
+
+CLI_20260409_225400 = '{} hat {} identische Alben.'
+CLI_20260409_225500 = '❌ Es existieren identische Alben.'
+CLI_20260409_225401 = '✅️ Alle Alben sind eindeutig.'
+
+CLI_20260410_203800 = '{} Alben haben keine Link-Informationen.'
+CLI_20260409_225508 = '❌ Es existieren Alben ohne Link-Informationen.'
+CLI_20260410_203801 = '✅️ Alle Alben haben Link-Informationen.'
+
+CLI_20260805_090001 = 'Beliebige Taste zum Fortfahren drücken...'
+
+# === src\workbench\archive_albums.py ===
+
+CLI_20251221_202001 = 'Albumordner archivieren'
+CLI_20251221_202666 = 'Bitte geben Sie das Archivformat ein'
+CLI_20251221_202128 = 'Bitte bestätigen Sie, ob alle Alben archiviert werden sollen'
+CLI_20251221_202003 = '【{}/{}】{} -> {}'
+
+# === src\workbench\export_favourites.py ===
+
+CLI_20251204_194420 = 'Favorisierte Lieder exportieren'
+CLI_20251204_194421 = 'Bitte geben Sie den Pfad des Exportverzeichnisses ein'
+CLI_20251204_194427 = '❌ Die folgenden Dateien fehlen.'
+CLI_20251204_194428 = '❌ Die folgenden Cover fehlen.'
+CLI_20260128_092707 = '✅️ Alle favorisierten Titel verfügen über Audiodateien.'
+CLI_20260128_092888 = '✅️ Alle favorisierten Titel verfügen über Coverdateien.'
+CLI_20251204_194429 = 'Bitte bestätigen Sie, ob die oben genannten überflüssigen Dateien gelöscht werden sollen'
+CLI_20251204_194423 = 'Exportiert: {}'
+CLI_20251204_194425 = 'Metadaten geändert: {}'
+CLI_20251204_194432 = 'Export der favorisierten Lieder abgeschlossen.'
+
+# === src\workbench\merge_albums.py ===
+
+CLI_20260409_140000 = 'Doppelte Alben in Metadatendateien zusammenführen'
+CLI_20260409_140001 = 'Bitte geben Sie den Pfad der Metadatendatei ein'
+CLI_20260409_140005 = 'Bitte wählen Sie das Zusammenführungsziel'
+CLI_20260409_140002 = 'Bitte wählen Sie die hohe Priorität'
+CLI_20260409_140003 = '{} Alben zusammengeführt. {} -> {}'
+CLI_20260409_140004 = 'Metadatendatei gespeichert.'
+
+# === src\workbench\shelve_audios.py ===
+
+CLI_20251204_190036 = 'Audios einlagern'
+CLI_20251204_190999 = '❌ metadata_directory und resource_directory in der Konfigurationsdatei sind ungültig. {}'
+CLI_20251204_190038 = 'Bitte geben Sie den Themennamen ein'
+CLI_20251204_190777 = '❌ Keine Metadatendatei für dieses Thema gefunden.'
+CLI_20251204_190039 = 'Bitte geben Sie das übergeordnete Verzeichnis der Audiorressourcen ein'
+CLI_20251204_190044 = '''
+Bitte bestätigen Sie, ob Ressourcen gleicher Stufe ersetzt werden sollen
+    Bei Auswahl von Ersetzen wird .flac durch .flac und .mp3 durch .mp3 ersetzt.
+    Unabhängig von der Auswahl wird .flac stets .mp3 ersetzen
+'''
+CLI_20260410_101444 = 'Bitte bestätigen Sie, ob Coverdateien übernommen werden sollen'
+CLI_20260410_101600 = 'Bitte bestätigen Sie, ob Verzeichnisse ohne Audiodateien gelöscht werden sollen'
+CLI_20251204_190045 = 'Massenimport der Audios abgeschlossen.'
+
+# === src\workbench\scrape_metadata\scrape_metadata.py ===
+
+CLI_20260307_103500 = 'Metadatendatei erstellen'
+
+CLI_20260307_103501 = '''
+Bitte geben Sie die URL ein
+Falls mehrere URLs vorhanden sind, trennen Sie diese durch Leerzeichen, z. B.: url1 url2 url3
+    [cyan bold]Unterstützte VGMDB-URLs[/]
+        Album-Seite, z. B.: https://vgmdb.net/album/27425
+        Franchise-Seite, z. B.: https://vgmdb.net/product/3559
+        Product-Seite, z. B.: https://vgmdb.net/product/7750
+        Artist-Seite, z. B.: https://vgmdb.net/artist/46
+        Suchseite, z. B.: https://vgmdb.net/search?q=Yosuga+no+Sora&type=
+    [cyan bold]Unterstützte MusicBrainz-URLs[/]
+        Artist-Seite, z. B.: https://beta.musicbrainz.org/artist/f960979c-fc79-4cef-8cf5-fda334e11445
+        Release-Seite, z. B.: https://beta.musicbrainz.org/release/47956ed3-7052-404b-a36f-973db7631974
+        Release-Group-Seite, z. B.: https://beta.musicbrainz.org/release-group/4762eae1-09d8-4552-bf4c-95d87c992576
+        Series-Seite, z. B.:
+    [cyan bold]Unterstützte 同人音楽info-URLs[/]
+        Artist-Seite, z. B.: https://www.dojin-music.info/artist/370
+        Circle-Seite, z. B.: https://www.dojin-music.info/circle/115
+        CD-Seite, z. B.: https://www.dojin-music.info/cd/458
+    [cyan bold]Unterstützte Last.FM-URLs[/]
+        Album-Seite, z. B.: https://www.last.fm/music/YUSYABU%20BAND/U・D・N
+        Artist-Seite, z. B.: https://www.last.fm/music/チマメ隊
+    [cyan bold]Unterstützte QQ Music-URLs[/]
+        Album-Seite, z. B.: https://y.qq.com/n/ryqq_v2/albumDetail/001DPOMY1JWLSL
+        Singer-Seite, z. B.: https://y.qq.com/n/ryqq_v2/singer/0007tTjv1KvwKu
+    [cyan bold]Unterstützte NetEase Cloud Music-URLs[/]
+        Album-Seite, z. B.: https://music.163.com/#/album?id=289285132
+        Artist-Seite, z. B.: https://music.163.com/#/artist/album?id=15021
+    [cyan bold]Unterstützte Apple Music-URLs[/]
+        Album-Seite, z. B.: https://music.apple.com/jp/album/%E9%A1%94-single/1806042107
+        Artist-Seite, z. B.: https://music.apple.com/jp/artist/ave-mujica/1680440024
+    [cyan bold]Unterstützte Spotify Music-URLs[/]
+        Album-Seite, z. B.: https://open.spotify.com/album/6N9ubCUVfhpFH3abRDbL0y
+        Artist-Seite, z. B.: https://open.spotify.com/artist/2TZQM8tRjjAlFGxQ4IX5IL
+    [cyan bold]Unterstützte Amazon Music-URLs[/]
+        Album-Seite, z. B.: https://music.amazon.com/albums/B0GP1XZRB4
+        Artist-Seite, z. B.: https://music.amazon.com/artists/B00J7FXZOC
+    [cyan bold]Unterstützte VocaDB-URLs[/]
+        Album-Seite, z. B.: https://vocadb.net/Al/31390
+        Artist-Seite, z. B.: https://vocadb.net/Ar/45
+'''
+CLI_20260307_103502 = '''
+Bitte geben Sie den Speicherpfad ein
+    Bei einem Verzeichnis wird in diesem Verzeichnis eine neue Metadatendatei erstellt.
+    Bei einer bestehenden Metadatendatei werden fehlende Alben ergänzt.
+'''
+CLI_20260811_083100 = '''
+Entwicklertools (F12) -> Netzwerk -> Rechtsklick auf eine Anfrage -> Copy -> Copy as cURL (bash)
+Sortieren Sie nach Anforderungsname, der Name ähnelt {}
+Warte auf das Lesen der Zwischenablage...
+'''
+CLI_20260307_106988 = 'cURL-Informationen erhalten.'
+CLI_20260307_103504 = 'Insgesamt {} Album-Metadaten abgerufen.'
+CLI_20260307_103506 = 'Bitte bestätigen Sie, ob die {} Album-Metadaten von VGMDB vervollständigt werden sollen'
+CLI_20260307_103444 = 'Keine lokale MusicBrainz-Datenbank vorhanden, Album-Metadaten von VGMDB können nicht vervollständigt werden.'
+CLI_20260331_075205 = '{} Album-Metadaten von VGMDB vervollständigt, insgesamt {}.'
+CLI_20260307_103789 = 'Bitte tragen Sie lastfm_api_key in der Konfigurationsdatei ein. {}'
+CLI_20260307_103505 = '{} Album-Metadaten in {} gespeichert.'
+
+
+# =============================================================================
+# src\standalones
+# =============================================================================
+
+# === src\standalones\download_qqmusic\download_qqmusic.py ===
+
+CLI_20261102_202800 = '''
+Bitte geben Sie die URL ein
+Falls mehrere URLs vorhanden sind, trennen Sie diese durch Leerzeichen, z. B.: url1 url2 url3
+    [cyan bold]Unterstützte QQ Music-URLs[/]
+        Album-Seite, z. B.: https://y.qq.com/n/ryqq_v2/albumDetail/001DPOMY1JWLSL
+        Singer-Seite, z. B.: https://y.qq.com/n/ryqq_v2/singer/0007tTjv1KvwKu
+    [cyan bold]Unterstützte NetEase Cloud Music-URLs[/]
+        Album-Seite, z. B.: https://music.163.com/#/album?id=289285132
+        Artist-Seite, z. B.: https://music.163.com/#/artist/album?id=15021
+'''
+CLI_20261102_202801 = 'Bitte geben Sie das Speicherverzeichnis ein'
+CLI_20261102_202802 = 'Bitte geben Sie den 聆澜音源 API KEY ein'
+CLI_20261102_202803 = '✅️ {} erfolgreich heruntergeladen.'
+CLI_20261102_202804 = '❌ {} Download fehlgeschlagen.'
+
+# === src\standalones\hardlink_copy.py ===
+
+CLI_20251204_195220 = 'Hardlink-Klon'
+CLI_20251204_195222 = 'Bitte geben Sie den Pfad der Originaldatei oder des Originalverzeichnisses ein'
+CLI_20251204_195223 = '''
+Bitte geben Sie das übergeordnete Zielverzeichnis ein
+    Es muss sich auf demselben Datenträger wie der Originalpfad befinden.
+    Beispiel: Originalpfad ist D:\1.txt , übergeordnetes Zielverzeichnis ist D:\new , es wird das gleichnamige Objekt D:\new\1.txt in diesem Verzeichnis erstellt.
+'''
+CLI_20251204_195233 = 'Bitte bestätigen Sie, ob der Hash als Dateiname verwendet werden soll'
+CLI_20251204_195224 = 'Der Originalpfad existiert nicht.'
+CLI_20251204_195226 = 'Bitte bestätigen Sie, ob das vorhandene Ziel {} ersetzt werden soll'
+CLI_20251204_195227 = 'Bitte bestätigen Sie, ob die oben genannten abweichenden Dateien gelöscht werden sollen'
+CLI_20251204_195225 = 'Hardlink-Kopie abgeschlossen. {:d} Dateien, {:d} Verzeichnisse, Dauer {:.2f} Sekunden.'
+
+# === src\standalones\cuecue\recode.py ===
+
+CLI_20251204_194722 = 'Bitte geben Sie den Pfad des übergeordneten Verzeichnisses ein'
+CLI_20251204_194723 = '''
+Bitte geben Sie die Liste der Dateiendungen ein
+    Durch englische Kommas getrennt, z. B. .txt,.cue,.log
+    Es werden Dateien mit diesen Endungen im übergeordneten Verzeichnis verarbeitet
+'''
+CLI_20251204_194724 = 'Bitte geben Sie das Präfix der Speicherdatei ein'
+CLI_20260413_155200 = 'Keine zu verarbeitenden Dateien vorhanden.'
+CLI_20251204_194725 = '''
+           ↑: Vorherige Kodierung
+←: Vorherige Datei            Nächste Datei: →
+
+           ↓: Nächste Kodierung
+
+Q:   Beenden
+Y:   Speichern bestätigen
+P:   Pfad im Explorer öffnen
+'''
+
+# =============================================================================
+# src\external.py
+# =============================================================================
+
+CLI_20261110_084431 = 'Bitte geben Sie den Pfad der pngquant-Binärdatei ein'
+CLI_20261110_084433 = 'Bitte geben Sie den Pfad der WinRAR-Binärdatei ein'
+CLI_20261110_084777 = 'Bitte geben Sie den Pfad der 7Zip-Binärdatei ein'
+CLI_20261110_084434 = 'Bitte geben Sie den Pfad der PostgreSQL pg_ctl-Binärdatei ein'
+
+
+# =============================================================================
+# src\update.py
+# =============================================================================
+
+CLI_20261201205300 = 'Aktuelle Version: {}'
+CLI_20261201205301 = 'Neueste Version: {}'
+CLI_20261201205309 = '✅️ {} ist bereits die neueste Version.'
+CLI_20261201205306 = 'Bitte bestätigen Sie, ob die neueste Version heruntergeladen werden soll'
+CLI_20261201205307 = '''
+{} herunterladen
+ nach {}
+'''
+CLI_20261201205308 = '✅️ Entpacken abgeschlossen. {}'
+CLI_20261201205303 = 'Benutzerdaten klonen...'
+CLI_20261201205304 = '''
+✅️ Softwareaktualisierung abgeschlossen.
+Speicherort der neuen Version: {}
+Speicherort der aktuellen Version: {} muss manuell gelöscht werden.
+'''
+CLI_20261201205305 = 'Beliebige Taste zum Fortfahren drücken...'
