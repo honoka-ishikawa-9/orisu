@@ -83,7 +83,6 @@ jobs:
           "Qt6Qml.dll",
           "Qt6Pdf.dll",
           "opengl32sw.dll",
-          "Qt6OpenGL.dll",
           "translations"
         )
 
