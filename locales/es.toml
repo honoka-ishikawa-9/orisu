@@ -57,6 +57,10 @@ UI_20260101_112227 = '🗑️ Eliminar álbum'
 UI_20260101_115896 = '🎧 Marcar como escuchado'
 UI_20260404_090301 = '¿Eliminar {} álbumes?'
 
+# === src\gui\page2\cover_label.py ===
+
+UI_20261205_212500 = 'Pegar imagen de portada'
+
 # === src\gui\page2\link_combo_box.py ===
 
 UI_20251231_180009 = '{} enlaces'

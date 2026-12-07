@@ -2,8 +2,8 @@ import os
 import os
 import pyperclip
 import shutil
-from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QShortcut, QAction, QDragEnterEvent, QDropEvent
+from PySide6.QtCore import Qt, QTimer, QUrl
+from PySide6.QtGui import QShortcut, QAction, QDesktopServices, QDragEnterEvent, QDropEvent
 from PySide6.QtWidgets import QGridLayout, QLineEdit, QWidget, QMenu, QDialog, QApplication
 from pathlib import Path
 from typing import Optional
@@ -135,7 +135,9 @@ class Page2Widget(QWidget):
     def _action_open_mdf(self) -> None:
         if not app_context.pinned_tk:
             return
-        os.startfile(app_context.pinned_tk.theme_metadata_file)
+        file_url = QUrl.fromLocalFile(app_context.pinned_tk.theme_metadata_file)
+        if not QDesktopServices.openUrl(file_url):
+            show_dialog_msg(f"Failed to open. {file_url.toLocalFile()}", level=2)
 
     def _action_copy_mdf_name(self) -> None:
         if not app_context.pinned_tk:

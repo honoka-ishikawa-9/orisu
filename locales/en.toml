@@ -57,6 +57,10 @@ UI_20260101_112227 = '🗑️ Delete Album'
 UI_20260101_115896 = '🎧 Mark as Listened'
 UI_20260404_090301 = 'Delete {} albums?'
 
+# === src\gui\page2\cover_label.py ===
+
+UI_20261205_212500 = '粘贴封面图像'
+
 # === src\gui\page2\link_combo_box.py ===
 
 UI_20251231_180009 = '{} links'

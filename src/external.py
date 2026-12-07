@@ -39,11 +39,11 @@ def run_subprocess(cmd: list[str], stdout=subprocess.PIPE, stderr=subprocess.PIP
     else:
         startupinfo, creationflags = None, 0
 
-    # `NotADirectoryError` exception will be thrown, 
+    # `NotADirectoryError` exception will be thrown on Windows, 
     # if a path greater than 256 characters input as the `subprocess.Popen` `cwd` parameter.
     # soft link to temporary directory
     tmpdir = None
-    if isinstance((cwd:= kwargs.get("cwd")), str):
+    if sys.platform == "win32" and isinstance((cwd:= kwargs.get("cwd")), str):
         if len(cwd) >= 257:
             tmpdir = tempfile.TemporaryDirectory(prefix="run_subprocess_")
             d = os.path.join(tmpdir.name, "_")
@@ -83,7 +83,7 @@ def require_pngquant(ask_if_not_exist: bool = False) -> str:
         return p
 
     if not ask_if_not_exist:
-        raise FileNotFoundError("pngquant exe file not exist.")
+        raise FileNotFoundError("pngquant executable not found.")
 
     p = ""
     while not (p and os.path.isfile(p)):
@@ -117,7 +117,7 @@ def require_winrar(ask_if_not_exist: bool = False) -> str:
         return p
 
     if not ask_if_not_exist:
-        raise FileNotFoundError("winrar exe file not exist.")
+        raise FileNotFoundError("WinRAR executable not found.")
 
     p = ""
     while not (p and os.path.isfile(p)):
@@ -225,7 +225,7 @@ def require_7z(ask_if_not_exist: bool = False) -> str:
         return p
 
     if not ask_if_not_exist:
-        raise FileNotFoundError("7z exe file not exist.")
+        raise FileNotFoundError("7z executable not found.")
 
     p = ""
     while not (p and os.path.isfile(p)):
@@ -429,7 +429,7 @@ def require_initdb(ask_if_not_exist: bool = False) -> str:
     if p and os.path.isfile(p):
         return p
 
-    raise FileNotFoundError("pg initdb exe file not exist.")
+    raise FileNotFoundError("PostgreSQL initdb executable not found.")
 
 
 def require_pg_ctl(ask_if_not_exist: bool = False) -> str:
@@ -442,7 +442,7 @@ def require_pg_ctl(ask_if_not_exist: bool = False) -> str:
         return p
 
     if not ask_if_not_exist:
-        raise FileNotFoundError("pg_ctl exe file not exist.")
+        raise FileNotFoundError("PostgreSQL pg_ctl executable not found.")
 
     p = ""
     while not (p and os.path.isfile(p)):
@@ -541,25 +541,27 @@ def pg_ctl_stop(pgdata: str, stopped_ok: bool = True) -> None:
 
 
 # =============================================================================
-# Windows
-# https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands
+# File manager
 # =============================================================================
 
 def open_in_explorer(path: str) -> None:
     """
-    Open a folder or select a file in Explorer.
+    Open a folder or reveal a file in the platform's file manager.
 
     :param path: file/folder path
     """
     path = os.path.abspath(path)
-    if os.path.isfile(path):
-        cmd = ["explorer", "/select,", path]
-    elif os.path.isdir(path):
-        cmd = ["explorer", path]
-    else:
+    if not os.path.exists(path):
         raise FileNotFoundError(path)
 
-    run_subprocess(cmd, check=False, shell=True)
+    if sys.platform == "win32":
+        cmd = ["explorer", "/select,", path] if os.path.isfile(path) else ["explorer", path]
+    elif sys.platform == "darwin":
+        cmd = ["open", "-R", path] if os.path.isfile(path) else ["open", path]
+    else:
+        cmd = ["xdg-open", path]
+
+    run_subprocess(cmd, check=False, new_window=True)
 
 
 # =============================================================================

@@ -57,6 +57,10 @@ UI_20260101_112227 = '🗑️ Excluir álbum'
 UI_20260101_115896 = '🎧 Marcar como ouvida'
 UI_20260404_090301 = 'Excluir {} álbuns?'
 
+# === src\gui\page2\cover_label.py ===
+
+UI_20261205_212500 = 'Colar imagem de capa'
+
 # === src\gui\page2\link_combo_box.py ===
 
 UI_20251231_180009 = '{} links'

@@ -57,6 +57,10 @@ UI_20260101_112227 = "🗑️ Elimina album"
 UI_20260101_115896 = "🎧 Contrassegna come ascoltato"
 UI_20260404_090301 = "Eliminare {} album?"
 
+# === src\gui\page2\cover_label.py ===
+
+UI_20261205_212500 = 'Incolla immagine di copertina'
+
 # === src\gui\page2\link_combo_box.py ===
 
 UI_20251231_180009 = "{} link"

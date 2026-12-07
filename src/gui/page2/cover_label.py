@@ -9,6 +9,7 @@ from typing import Optional
 from src.core.kanban import MetadataState
 from src.gui.app_context import app_context
 from src.gui.helpers import with_busy_cursor
+from src.core.i18n import g_i18n
 
 _TRANSPARENT = 0.0
 _TRANSLUCENT = 0.2
@@ -24,7 +25,7 @@ class CoverLabel(QLabel):
         app_context.pinned_ak_changed.connect(self._on_pinned_ak_changed)
 
     def setup_shortcut(self) -> None:
-        QShortcut(QKeySequence("Ctrl+V"), self, self._on_shortcut_key_ctrl_v)
+        QShortcut(QKeySequence(QKeySequence.StandardKey.Paste), self, self._on_shortcut_key_paste)
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -116,7 +117,7 @@ class CoverLabel(QLabel):
             painter.setFont(font)
             painter.drawText(text_rect, 
                              Qt.AlignmentFlag.AlignCenter | Qt.TextFlag.TextWordWrap, 
-                             "Ctrl + V to paste image")
+                             g_i18n.UI_20261205_212500)
 
         elif self.pix and self.opacity == _TRANSLUCENT:
             painter.drawPixmap(0, 0, self.scaled_pix)
@@ -141,7 +142,7 @@ class CoverLabel(QLabel):
         self.update()
 
     @with_busy_cursor
-    def _on_shortcut_key_ctrl_v(self) -> None:
+    def _on_shortcut_key_paste(self) -> None:
         # skip if transparent/translucent
         if not self.opacity == 1:
             return

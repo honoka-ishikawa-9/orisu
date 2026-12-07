@@ -5,8 +5,8 @@ and irrelevant to this project.
 """
 
 import difflib
-import msvcrt
 import os
+import sys
 import time
 import hashlib
 from functools import wraps
@@ -32,6 +32,13 @@ from rich.progress import (
     TimeRemainingColumn,
     TransferSpeedColumn,
 )
+
+if os.name == "nt":
+    import msvcrt
+else:
+    import select
+    import termios
+    import tty
 
 
 def retry(retries: int = 3, delay: int | float = 5) -> Callable:
@@ -294,12 +301,36 @@ def read_keyboard() -> bytes:
     """
     Blocking to get a keyboard key.
     """
-    first = msvcrt.getch()
-    if first in (b'\x00', b'\xe0'):
-        second = msvcrt.getch()
-        return first + second
-    else:
+    if os.name == "nt":
+        first = msvcrt.getch()
+        if first in (b"\x00", b"\xe0"):
+            return first + msvcrt.getch()
         return first
+
+    fd = sys.stdin.fileno()
+    if not os.isatty(fd):
+        return sys.stdin.buffer.read(1)
+
+    old_settings = termios.tcgetattr(fd)
+    try:
+        tty.setraw(fd)
+        first = os.read(fd, 1)
+        if first != b"\x1b" or not select.select([fd], [], [], 0.1)[0]:
+            return first
+
+        second = os.read(fd, 1)
+        if second != b"[" or not select.select([fd], [], [], 0.1)[0]:
+            return first + second
+
+        sequence = first + second + os.read(fd, 1)
+        return {
+            b"\x1b[D": b"\x00K",
+            b"\x1b[C": b"\x00M",
+            b"\x1b[A": b"\x00H",
+            b"\x1b[B": b"\x00P",
+        }.get(sequence, sequence)
+    finally:
+        termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
 
 
 def read_clipboard(keywords: list[str], block: bool = False) -> str:
