@@ -15,6 +15,10 @@ class PageSearchDialog(QDialog):
     def setup_ui(self) -> None:
         self.setWindowTitle("Search")
 
+        font = self.font()
+        font.setPointSize(font.pointSize() - 1)
+        self.setFont(font)
+
         fh = self.fontMetrics().height()
 
         grid_layout = QGridLayout()
@@ -36,7 +40,7 @@ class PageSearchDialog(QDialog):
         self.repo_btn.setIconSize(self.repo_btn.size())
         grid_layout.addWidget(self.repo_btn, 0, 4, 1, 1)
 
-        self.repo_table_view = RepoTableView()
+        self.repo_table_view = RepoTableView(self)
         grid_layout.addWidget(self.repo_table_view, 1, 0, 1, 5)
 
         col_stretch = [6, 3, 3, 2, 1]
