@@ -83,8 +83,6 @@ jobs:
           "Qt6Qml.dll",
           "Qt6Pdf.dll",
           "opengl32sw.dll",
-          "avcodec-63.dll",
-          "avformat-63.dll",
           "Qt6OpenGL.dll",
           "translations"
         )

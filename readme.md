@@ -295,3 +295,6 @@ mklink %project_dir%\pyinstaller\dist\orisu\settings.json   %project_dir%\settin
 ```
 
 
+
+
+
