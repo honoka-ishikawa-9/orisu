@@ -26,7 +26,8 @@ jobs:
         include:
           - os: windows-latest
             platform: Windows
-          - os: ubuntu-latest
+          # Keep using the stable Ubuntu image until ubuntu-latest has working Ubuntu apt sources.
+          - os: ubuntu-24.04
             platform: Linux
           - os: macos-latest
             platform: macOS
