@@ -1,6 +1,6 @@
 import os
+import platform
 import sys
-import shutil
 from datetime import datetime
 from pathlib import Path
 from functools import cache
@@ -41,7 +41,8 @@ def _get_latest_version() -> tuple[str, str]:
     tag_name = final_url.split("/releases/tag/")[1].split("/")[0]
     version = tag_name.lstrip("vV")
     # define in .github\workflows\main.yml
-    asset_name = f"Orisu-Windows-{version}.7z"
+    platform_name = {"Windows": "Windows", "Linux": "Linux", "Darwin": "macOS"}.get(platform.system())
+    asset_name = f"Orisu-{platform_name}-{version}.7z"
     download_url = f"https://github.com/honoka-ishikawa-9/orisu/releases/download/{tag_name}/{asset_name}"
     return version, download_url
 

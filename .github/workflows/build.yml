@@ -1,31 +1,41 @@
 name: Build Orisu
 
 on:
-  # trigger by "Run Workflow"
+  # Trigger manually from "Run workflow".
   workflow_dispatch:
-  # trigger by release (create a tag starting with v)
+  # Build release packages for version tags.
   push:
     tags:
       - 'v*'
 
-# avoid duplicate task triggers
+# Avoid duplicate runs for the same workflow and ref.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
-  contents: write
+  contents: read
+  actions: read
 
 jobs:
-  # build on windows
-  build-windows:
-    runs-on: windows-latest
+  # Build native binaries on each target operating system.
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: Windows
+          - os: ubuntu-latest
+            platform: Linux
+          - os: macos-latest
+            platform: macOS
+    runs-on: ${{ matrix.os }}
 
     steps:
-
     - name: Checkout code
       uses: actions/checkout@v5
-      # fetch tag information
+      # Fetch tag metadata for release builds.
       with:
         fetch-depth: 0
 
@@ -39,7 +49,17 @@ jobs:
     - name: Install Python Dependencies
       run: pip install -r requirements.txt
 
-    # distinguish between manual trigger and release trigger
+    - name: Install System Dependencies (Linux)
+      if: runner.os == 'Linux'
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y 7zip pngquant
+
+    - name: Install System Dependencies (macOS)
+      if: runner.os == 'macOS'
+      run: brew install sevenzip pngquant
+
+    # Release tags use their version; manual builds use the run number.
     - name: Resolve version
       id: version
       shell: pwsh
@@ -54,7 +74,6 @@ jobs:
           $ver = "dev.$env:RUN_NUMBER"
         }
         "version=$ver" | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT
-        "is_release=$($env:IS_RELEASE)" | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT
 
     - name: Inject version
       shell: pwsh
@@ -63,18 +82,28 @@ jobs:
       run: |
         Set-Content -Path "src/version.py" -Value "__version__ = `"$env:APP_VERSION`"" -Encoding utf8
 
-    - name: Build Windows Executable
+    - name: Build native executables
       env:
         PYTHONPATH: ${{ github.workspace }}
       run: pyinstaller ${{ github.workspace }}/orisu.spec --distpath ${{ github.workspace }}/pyinstaller/dist --workpath ${{ github.workspace }}/pyinstaller/build
 
-    - name: Copy assets
+    - name: Copy assets (Windows)
+      if: runner.os == 'Windows'
       shell: pwsh
       run: |
-        Copy-Item -Recurse -Force assets  pyinstaller/dist/orisu/_internal/_assets
+        Copy-Item -Recurse -Force assets pyinstaller/dist/orisu/_internal/_assets
         Copy-Item -Recurse -Force locales pyinstaller/dist/orisu/_internal/_locales
 
+    - name: Copy assets (Unix)
+      if: runner.os != 'Windows'
+      shell: bash
+      run: |
+        mkdir -p pyinstaller/dist/orisu/_internal/_assets pyinstaller/dist/orisu/_internal/_locales
+        cp -R assets/. pyinstaller/dist/orisu/_internal/_assets/
+        cp -R locales/. pyinstaller/dist/orisu/_internal/_locales/
+
     - name: Trim Pyinstaller dist
+      if: runner.os == 'Windows'
       shell: pwsh
       run: |
         $pysideDir = "pyinstaller/dist/orisu/_internal/PySide6"
@@ -96,36 +125,71 @@ jobs:
           }
         }
 
-    - name: Download pngquant
+    - name: Download pngquant (Windows)
+      if: runner.os == 'Windows'
       shell: pwsh
       run: |
         New-Item -ItemType Directory -Force -Path pyinstaller/dist/orisu/_internal/_bin | Out-Null
         Invoke-WebRequest -Uri "https://github.com/honoka-ishikawa-9/orisu/releases/download/dependency-store/pngquant.exe" -OutFile "pyinstaller/dist/orisu/_internal/_bin/pngquant.exe"
 
-    # if manual trigger
+    - name: Copy pngquant (Linux and macOS)
+      if: runner.os != 'Windows'
+      shell: bash
+      run: |
+        mkdir -p pyinstaller/dist/orisu/_internal/_bin
+        install -m 755 "$(command -v pngquant)" pyinstaller/dist/orisu/_internal/_bin/pngquant
+        pyinstaller/dist/orisu/_internal/_bin/pngquant --version
+
+    - name: Package (Windows)
+      if: runner.os == 'Windows'
+      shell: pwsh
+      env:
+        APP_VERSION: ${{ steps.version.outputs.version }}
+      run: 7z a -t7z -mx=9 -ms=on "Orisu-Windows-$env:APP_VERSION.7z" "./pyinstaller/dist/orisu/*"
+
+    - name: Package (Linux)
+      if: runner.os == 'Linux'
+      working-directory: pyinstaller/dist/orisu
+      env:
+        APP_VERSION: ${{ steps.version.outputs.version }}
+      run: 7zz a -t7z -mx=9 -ms=on "../../../Orisu-Linux-${APP_VERSION}.7z" *
+
+    - name: Package (macOS)
+      if: runner.os == 'macOS'
+      working-directory: pyinstaller/dist/orisu
+      env:
+        APP_VERSION: ${{ steps.version.outputs.version }}
+      run: 7zz a -t7z -mx=9 -ms=on "../../../Orisu-macOS-${APP_VERSION}.7z" *
+
+    # Keep every platform package available to the release job and manual runs.
     - name: Upload Artifact
-      if: steps.version.outputs.is_release != 'true'
       uses: actions/upload-artifact@v4
       with:
-        name: Orisu-Windows-${{ steps.version.outputs.version }}
-        path: pyinstaller/dist/orisu/**
+        name: Orisu-${{ matrix.platform }}-${{ steps.version.outputs.version }}.7z
+        path: Orisu-*.7z
         if-no-files-found: error
         retention-days: 7
 
-    # if release trigger
-    - name: Package Release
-      if: steps.version.outputs.is_release == 'true'
-      shell: pwsh
-      run: |
-        7z a -t7z -mx=9 -ms=on "Orisu-Windows-${{ steps.version.outputs.version }}.7z" "./pyinstaller/dist/orisu/*"
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+    - name: Download platform packages
+      uses: actions/download-artifact@v4
+      with:
+        pattern: Orisu-*.7z
+        path: release-artifacts
+        merge-multiple: true
 
     - name: Create GitHub Release
-      if: steps.version.outputs.is_release == 'true'
       uses: softprops/action-gh-release@v2
       with:
         tag_name: ${{ github.ref_name }}
-        name: Release ${{ steps.version.outputs.version }}
-        files: Orisu-Windows-${{ steps.version.outputs.version }}.7z
+        name: Release ${{ github.ref_name }}
+        files: release-artifacts/Orisu-*.7z
         draft: true
         generate_release_notes: true
-

@@ -83,12 +83,13 @@ def _load_settings() -> _Settings:
         print(f"Failed to parse settings file. {e}")
         return _Settings()
 
-    if not settings.sevenz_bin_path and shutil.which("7z"):
-        settings.sevenz_bin_path = shutil.which("7z")
+    if not settings.sevenz_bin_path:
+        settings.sevenz_bin_path = shutil.which("7z") or shutil.which("7zz") or ""
 
     if not settings.pngquant_bin_path:
         _name = "pngquant.exe" if sys.platform.startswith("win") else "pngquant"
-        settings.pngquant_bin_path = os.path.join(_BIN_DIRECTORY, _name)
+        settings.pngquant_bin_path = shutil.which("pngquant") or os.path.join(_BIN_DIRECTORY, _name)
+
 
     return settings
 

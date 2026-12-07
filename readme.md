@@ -10,14 +10,20 @@
   <a href="https://github.com/honoka-ishikawa-9/orisu/releases/latest">
     <img src="https://img.shields.io/github/v/release/honoka-ishikawa-9/orisu?color=brightgreen&label=Latest&style=for-the-badge" alt="Latest release">
   </a>
-  <img src="https://img.shields.io/badge/Windows-10%2F11-0078D6?style=for-the-badge" alt="Windows 10 and 11">
-  <img src="https://img.shields.io/badge/Python-3.15-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Windows 10 and 11">
+  <img src="https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-333333?style=for-the-badge" alt="Platform">
+  <img src="https://img.shields.io/badge/Python-3.15-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.15">
 </p>
 
 
 ![](docs/readme_images/introduction.png)
 
 ## 安装
+
+### Linux 和 macOS
+
+在 Releases 下载对应平台的 `Orisu-Linux-*.7z` 或 `Orisu-macOS-*.7z`，用 7-Zip 解压后在程序目录运行 `./kanban`。CLI 工作台及其他工具可运行对应的 `./workbench`、`./health_check` 等程序。Linux/macOS 安装包由对应平台原生构建；macOS 包未签名，首次打开时按系统提示允许运行。Linux 可安装 `7zip`，macOS 可用 Homebrew 安装 `sevenzip`（`brew install sevenzip`）；macOS Finder 默认不直接支持 7z 解压。
+
+Linux 图形界面需要可用的桌面环境及 Qt/X11 或 Wayland 运行库。Linux/macOS 的 7z 操作需要安装 `7z`/`7zz`，RAR 操作需要兼容 WinRAR 命令行参数的 RAR 程序；这些工具不包含在安装包中。PNG 压缩工具 `pngquant` 已随三平台安装包提供。Linux 下剪贴板抓取还需要系统剪贴板工具（如 `xclip`、`xsel` 或 `wl-clipboard`）。PostgreSQL 抓取功能需要安装 PostgreSQL，并在首次运行时按提示提供 `pg_ctl` 路径。Windows 仍可下载 `.7z` 安装包。
 
 ## 一、快速开始
 
@@ -110,12 +116,12 @@
 
 |程序|功能|
 |:-:|-|
-|`kanban.exe`|`GUI` 界面|
-|`workbench.exe`|`CLI` 工作台<br>1. 制作元数据文件<br>2. 合并元数据文件中重复专辑<br>3. 上架音频<br>4. 导出喜欢的歌曲<br>5. 归档专辑文件夹|
-|`update.exe`|更新|
-|`hardlink_copy.exe`|额外工具，硬链接克隆|
-|`health_check.exe`|额外工具，健康检查|
-|`recode_text.exe`|额外工具，重新编码文本文件|
+|`kanban`|`GUI` 界面（Windows 文件名为 `kanban.exe`）|
+|`workbench`|`CLI` 工作台<br>1. 制作元数据文件<br>2. 合并元数据文件中重复专辑<br>3. 上架音频<br>4. 导出喜欢的歌曲<br>5. 归档专辑文件夹|
+|`update`|更新|
+|`hardlink_copy`|额外工具，硬链接克隆|
+|`health_check`|额外工具，健康检查|
+|`recode_text`|额外工具，重新编码文本文件|
 
 ### 3.1 关于主题元数据文件
 
@@ -261,38 +267,36 @@ conda activate ongaku
 
 pip install -r requirements.txt
 
-python src\workbench\main.py
+python src/workbench/main.py
 
 ```
 
-### 4.2 `pyinstaller` 打包
+### 4.2 `pyinstaller` 本机打包
 
 ```sh
 conda activate ongaku
 
-# set project dir variable
-set project_dir=E:\my\orisu
-
-cd /d %project_dir%
-set PYTHONPATH=%project_dir%
-set PYTHONDONTWRITEBYTECODE=1
-
-# pyinstaller
-pyinstaller %project_dir%\orisu.spec --distpath %project_dir%\pyinstaller\dist --workpath %project_dir%\pyinstaller\build
-
-# mklink of assets
-mklink /D %project_dir%\pyinstaller\dist\orisu\_internal\_assets %project_dir%\assets
-mklink /D %project_dir%\pyinstaller\dist\orisu\_internal\_locales   %project_dir%\locales
-mklink /D %project_dir%\pyinstaller\dist\orisu\_internal\_bin   %project_dir%\bin
-
-# mklink of user historical data
-mklink /D %project_dir%\pyinstaller\dist\orisu\caches   %project_dir%\caches
-mklink /D %project_dir%\pyinstaller\dist\orisu\database   %project_dir%\database
-mklink /D %project_dir%\pyinstaller\dist\orisu\log   %project_dir%\log
-mklink /D %project_dir%\pyinstaller\dist\orisu\tmp   %project_dir%\tmp
-mklink %project_dir%\pyinstaller\dist\orisu\settings.json   %project_dir%\settings.json
+export PYTHONPATH="$PWD"
+python -m PyInstaller "$PWD/orisu.spec" --distpath "$PWD/pyinstaller/dist" --workpath "$PWD/pyinstaller/build"
+mkdir -p pyinstaller/dist/orisu/_internal/_assets pyinstaller/dist/orisu/_internal/_locales
+cp -R assets/. pyinstaller/dist/orisu/_internal/_assets/
+cp -R locales/. pyinstaller/dist/orisu/_internal/_locales/
 
 ```
+
+以上命令适用于 Linux/macOS shell。Windows 请在 PowerShell 中运行：
+
+```powershell
+$env:PYTHONPATH = (Get-Location).Path
+python -m PyInstaller "$PWD/orisu.spec" --distpath "$PWD/pyinstaller/dist" --workpath "$PWD/pyinstaller/build"
+New-Item -ItemType Directory -Force pyinstaller/dist/orisu/_internal/_assets, pyinstaller/dist/orisu/_internal/_locales
+Copy-Item -Path assets/* -Destination pyinstaller/dist/orisu/_internal/_assets -Recurse -Force
+Copy-Item -Path locales/* -Destination pyinstaller/dist/orisu/_internal/_locales -Recurse -Force
+New-Item -ItemType Directory -Force pyinstaller/dist/orisu/_internal/_bin
+Copy-Item -Path bin/* -Destination pyinstaller/dist/orisu/_internal/_bin -Recurse -Force
+```
+
+正式发布的三个平台安装包由 `.github/workflows/build.yml` 在各自原生 runner 上构建。
 
 
 
