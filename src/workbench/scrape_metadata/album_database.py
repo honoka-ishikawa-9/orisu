@@ -81,8 +81,6 @@ class AlbumDatabase:
             self.cur.execute(self._CREATE_ALBUM_TABLE_SQL)
             self.cur.execute(self._CREATE_ALBUM_INDEX_SQL)
 
-        atexit.register(self.close)
-
     def close(self) -> None:
         self.cur.close()
         self.conn.close()

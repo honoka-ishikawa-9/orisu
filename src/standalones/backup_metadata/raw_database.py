@@ -45,8 +45,6 @@ class RawDatabase:
 
         self.cur.execute(self._CREATE_RAW_TABLE_SQL)
 
-        atexit.register(self.close)
-
     def close(self) -> None:
         self.cur.close()
         self.conn.close()
