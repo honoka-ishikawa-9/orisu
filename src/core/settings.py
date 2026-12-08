@@ -11,13 +11,8 @@ from attrs import define, field, validators, fields
 from cattrs import Converter
 from pathlib import Path
 
-executable = Path(sys.argv[0]).resolve()
 
-if executable.suffix == ".py":
-    _BIN_DIRECTORY = "./bin"
-else:
-    _BIN_DIRECTORY = "./_internal/_bin"
-
+_BIN_DIRECTORY = "./bin"
 
 SETTINGS_FILE = Path("./settings.json")
 
@@ -47,6 +42,7 @@ class _Settings:
 
     log_level: int = field(default=logging.INFO, validator=validators.in_(_LOG_LEVELS))
 
+    ffmpeg_bin_path: str = field(default="", validator=validators.instance_of(str), converter=empty_if_not_file)
     pngquant_bin_path: str = field(default="", validator=validators.instance_of(str), converter=empty_if_not_file)
     winrar_bin_path: str = field(default="", validator=validators.instance_of(str), converter=empty_if_not_file)
     sevenz_bin_path: str = field(default="", validator=validators.instance_of(str), converter=empty_if_not_file)

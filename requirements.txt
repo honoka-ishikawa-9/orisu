@@ -19,5 +19,4 @@ lap
 tomli_w
 pyinstaller
 humanize
-av
 uncurl
