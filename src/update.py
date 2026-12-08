@@ -22,19 +22,17 @@ else:
 from src.core.console import c_ask, c_print
 from src.core.i18n import g_i18n
 from src.version import __version__
-from src.utils import download_file, read_keyboard
+from src.utils import read_keyboard, download_file
 from src.standalones.hardlink_copy import _hardlink_copy_dir
 from src.external import require_7z, _extract_7z
 
 
 _LATEST_RELEASE_PAGE = "https://github.com/honoka-ishikawa-9/orisu/releases/latest"
 
-_HEADERS = {"User-Agent": "Orisu-Updater"}
-
 
 @cache
 def _get_latest_version() -> tuple[str, str]:
-    resp = requests.get(_LATEST_RELEASE_PAGE, headers=_HEADERS, allow_redirects=True, timeout=5)
+    resp = requests.get(_LATEST_RELEASE_PAGE, allow_redirects=True, timeout=5)
     final_url = resp.url or _LATEST_RELEASE_PAGE
     if not "/releases/tag/" in final_url:
         raise RuntimeError("Failed to redirect to latest release page.")
@@ -70,7 +68,7 @@ def update() -> bool:
     _, download_url = _get_latest_version()
     asset_file = Path("tmp", download_url.split("/")[-1])
     c_print(g_i18n.CLI_20261201205307.format(download_url, asset_file.absolute()))
-    download_file(download_url, asset_file, headers=_HEADERS, allow_redirects=True)
+    download_file(download_url, asset_file)
 
     dst_dir = executable.parent.parent / asset_file.stem
     if dst_dir.is_dir():

@@ -6,10 +6,14 @@ from pathlib import Path
 import zipfile
 from typing import Optional, Union
 
-from src.core.console import c_ask
+from src.core.console import c_ask, c_print
 from src.core.i18n import g_i18n
 from src.core.logger import logger
 from src.core.settings import g_settings, save_g_settings
+from src.utils import download_file
+
+
+BIN_DIRECTORY = "./bin"
 
 
 def run_subprocess(cmd: list[str], stdout=subprocess.PIPE, stderr=subprocess.PIPE, 
@@ -72,6 +76,7 @@ def run_subprocess(cmd: list[str], stdout=subprocess.PIPE, stderr=subprocess.PIP
 # https://www.ffmpeg.org/documentation.html
 # =============================================================================
 
+
 def require_ffmpeg(ask_if_not_exist: bool = False) -> str:
     """
     :return p: binary filepath
@@ -84,9 +89,27 @@ def require_ffmpeg(ask_if_not_exist: bool = False) -> str:
     if not ask_if_not_exist:
         raise FileNotFoundError("ffmpeg exe file not exist.")
 
-    p = ""
-    while not (p and os.path.isfile(p)):
-        p = c_ask(g_i18n.CLI_20261110_084430).strip(" '\"")
+    # download or ask
+    if sys.platform in ["win32", "darwin"] \
+        and c_ask(g_i18n.CLI_20261208_190800.format("ffmpeg"), choices=["Y", "N"], default="Y") == "Y":
+        base = "https://github.com/honoka-ishikawa-9/orisu/releases/download/external-dependency-release/"
+        _n = {"win32": "ffmpeg-Windows-9.1.exe", "darwin": "ffmpeg-macOS-9.1"}
+        url = base + _n[sys.platform]
+        _s = {"win32": "3ab4a9c404504ebff6662d6a48661db952f88ee7fb7d5949a711cad7a763b2cf", "darwin": "1e3026f19f8b8d67c5fa0987aa3bac376d45c7b0e0485dc22515fc011546f8c2"}
+        sha256 = _s[sys.platform]
+        p = os.path.join(BIN_DIRECTORY, "ffmpeg.exe" if sys.platform == "win32" else "ffmpeg")
+
+        c_print(g_i18n.CLI_20261208_190802.format(url, p))
+        download_file(url, p, sha256)
+
+        if sys.platform != "win32":
+            mode = os.stat(p).st_mode
+            os.chmod(p, mode | 0o111)
+    else:
+        p = ""
+        while not (p and os.path.isfile(p)):
+            p = c_ask(g_i18n.CLI_20261208_190801.format("ffmpeg")).strip(" '\"")
+
     g_settings.ffmpeg_bin_path = p
     save_g_settings()
     return p
@@ -149,9 +172,26 @@ def require_pngquant(ask_if_not_exist: bool = False) -> str:
     if not ask_if_not_exist:
         raise FileNotFoundError("pngquant executable not found.")
 
-    p = ""
-    while not (p and os.path.isfile(p)):
-        p = c_ask(g_i18n.CLI_20261110_084431).strip(" '\"")
+    # download or ask
+    if c_ask(g_i18n.CLI_20261208_190800.format("pngquant"), choices=["Y", "N"], default="Y") == "Y":
+        base = "https://github.com/honoka-ishikawa-9/orisu/releases/download/external-dependency-release/"
+        _n = {"win32": "pngquant-Windows-3.0.3.exe", "darwin": "pngquant-macOS-3.0.3", "linux": "pngquant-Linux-3.0.3"}
+        url = base + _n[sys.platform]
+        _s = {"win32": "7aadad6a50aa5c40cfcb20f9478c92f6030360a3424bc262ce383dc1e97fb86a", "darwin": "00d3e980ab3c3c39a9df1069b406f4e5013b97394988f66d8356d4d7d05f011c", "linux": "083fb25467068f5840865f961baede2fe563d48f28a750ff1ee4eac1ff5f5756"}
+        sha256 = _s[sys.platform]
+        p = os.path.join(BIN_DIRECTORY, "pngquant.exe" if sys.platform == "win32" else "pngquant")
+
+        c_print(g_i18n.CLI_20261208_190802.format(url, p))
+        download_file(url, p, sha256)
+
+        if sys.platform != "win32":
+            mode = os.stat(p).st_mode
+            os.chmod(p, mode | 0o111)
+    else:
+        p = ""
+        while not (p and os.path.isfile(p)):
+            p = c_ask(g_i18n.CLI_20261208_190801.format("pngquant")).strip(" '\"")
+
     g_settings.pngquant_bin_path = p
     save_g_settings()
     return p
@@ -185,7 +225,7 @@ def require_winrar(ask_if_not_exist: bool = False) -> str:
 
     p = ""
     while not (p and os.path.isfile(p)):
-        p = c_ask(g_i18n.CLI_20261110_084433).strip(" '\"")
+        p = c_ask(g_i18n.CLI_20261208_190801.format("WinRAR")).strip(" '\"")
     g_settings.winrar_bin_path = p
     save_g_settings()
     return p
@@ -293,7 +333,7 @@ def require_7z(ask_if_not_exist: bool = False) -> str:
 
     p = ""
     while not (p and os.path.isfile(p)):
-        p = c_ask(g_i18n.CLI_20261110_084777).strip(" '\"")
+        p = c_ask(g_i18n.CLI_20261208_190801.format("7z")).strip(" '\"")
     g_settings.sevenz_bin_path = p
     save_g_settings()
     return p
@@ -483,18 +523,6 @@ def read_archive(dstarch: str, filename: str) -> bytes:
 # https://www.postgresql.org/docs/current/index.html
 # =============================================================================
 
-def require_initdb(ask_if_not_exist: bool = False) -> str:
-    """
-    :return p: binary filepath
-    :raise FileNotFoundError: if binary file not exist and not `ask_if_not_exist`
-    """
-    x = require_pg_ctl(ask_if_not_exist)
-    p = str(Path(x).with_stem("initdb"))
-    if p and os.path.isfile(p):
-        return p
-
-    raise FileNotFoundError("PostgreSQL initdb executable not found.")
-
 
 def require_pg_ctl(ask_if_not_exist: bool = False) -> str:
     """
@@ -508,11 +536,51 @@ def require_pg_ctl(ask_if_not_exist: bool = False) -> str:
     if not ask_if_not_exist:
         raise FileNotFoundError("PostgreSQL pg_ctl executable not found.")
 
-    p = ""
-    while not (p and os.path.isfile(p)):
-        p = c_ask(g_i18n.CLI_20261110_084434).strip(" '\"")
+    # download or ask
+    if sys.platform in ["win32", "darwin"] \
+        and c_ask(g_i18n.CLI_20261208_190800.format("PostgreSQL"), choices=["Y", "N"], default="Y") == "Y":
+        require_7z(ask_if_not_exist=True)
+
+        base = "https://github.com/honoka-ishikawa-9/orisu/releases/download/external-dependency-release/"
+        _n = {"win32": "postgresql-Windows-19.0.7z", "darwin": "postgresql-macOS-19.0.7z"}
+        url = base + _n[sys.platform]
+        _s = {"win32": "3022aacafe4af228f1c8c04032c2e6408501e0f3e5184d1cacced10a61d5172f", "darwin": "f02f3df4dc99f1805151fa88e75a07e4802a1b13b865cd100c76f1880e8e3fa7"}
+        sha256 = _s[sys.platform]
+        downpath = os.path.join(BIN_DIRECTORY, "postgresql.7z")
+
+        c_print(g_i18n.CLI_20261208_190802.format(url, downpath))
+        download_file(url, downpath, sha256)
+
+        _extract_7z(downpath, os.path.join(BIN_DIRECTORY, "postgresql"))
+        os.unlink(downpath)
+
+        if sys.platform != "win32":
+            for f in Path(BIN_DIRECTORY, "postgresql", "bin").glob("*"):
+                mode = os.stat(f).st_mode
+                os.chmod(f, mode | 0o111)
+
+        p = os.path.join(BIN_DIRECTORY, "postgresql", "bin", "pg_ctl.exe" if sys.platform == "win32" else "pg_ctl")
+    else:
+        p = ""
+        while not (p and os.path.isfile(p)):
+            p = c_ask(g_i18n.CLI_20261208_190801.format("pg_ctl")).strip(" '\"")
+
     g_settings.pgctl_bin_path = p
     save_g_settings()
+    return p
+
+
+def require_initdb(ask_if_not_exist: bool = False) -> str:
+    """
+    :return p: binary filepath
+    :raise FileNotFoundError: if binary file not exist and not `ask_if_not_exist`
+    """
+    x = require_pg_ctl(ask_if_not_exist)
+    p = str(Path(x).with_stem("initdb"))
+
+    if not os.path.isfile(p):
+        raise FileNotFoundError("PostgreSQL initdb executable not found.")
+
     return p
 
 

@@ -13,7 +13,7 @@ from functools import wraps
 from io import BytesIO
 from pathlib import Path
 from threading import Lock
-from typing import Callable, Mapping, Any, Optional, Union
+from typing import Callable, Mapping, Any, Optional
 
 if sys.platform.startswith("win"):
     import msvcrt
@@ -22,7 +22,6 @@ else:
     import termios
     import tty
 
-import requests
 import pyperclip
 from PIL import Image
 from mutagen.flac import FLAC, Picture
@@ -30,14 +29,9 @@ from mutagen.id3 import ID3, APIC, PictureType
 from mutagen.mp3 import EasyMP3, MP3
 from rich.table import Table
 from rich.text import Text
-from rich.progress import (
-    BarColumn,
-    DownloadColumn,
-    Progress,
-    TextColumn,
-    TimeRemainingColumn,
-    TransferSpeedColumn,
-)
+from rich.progress import Progress, TextColumn, BarColumn, DownloadColumn, TransferSpeedColumn, \
+    TimeRemainingColumn
+from littledl import download_file_sync
 
 
 def retry(retries: int = 3, delay: int | float = 5) -> Callable:
@@ -153,20 +147,20 @@ def read_audio_cover(audio: str) -> bytes:
 
     :param audio: audio file, format [".mp3", ".flac"].
     """
-    audio = Path(audio)
+    audio: Path = Path(audio)
     if audio.suffix.lower() == ".flac":
         flac = FLAC(audio)
         if not flac.pictures:
             return b""
         return flac.pictures[0].data
-
     elif audio.suffix.lower() == ".mp3":
         mp3 = MP3(audio, ID3=ID3)
         apic_tag = next((t for t in mp3.tags.values() if isinstance(t, APIC)), None)
         if not apic_tag:
             return b""
         return apic_tag.data
-
+    else:
+        raise ValueError(f"Unsupported audio format. {audio}")
 
 def read_audio_tags(audio: str, standard: bool = True) -> dict[str, str]:
     """
@@ -179,11 +173,13 @@ def read_audio_tags(audio: str, standard: bool = True) -> dict[str, str]:
     :param audio: audio file, format [".mp3", ".flac"].
     :param standard: whether to return the `standard metadata tag`
     """
-    audio = Path(audio)
+    audio: Path = Path(audio)
     if audio.suffix.lower() == ".flac":
         tags = FLAC(audio).tags
     elif audio.suffix.lower() == ".mp3":
         tags = EasyMP3(audio).tags
+    else:
+        raise ValueError(f"Unsupported audio format. {audio}")
     if tags is None:
         tags = {}
     if not standard:
@@ -203,7 +199,7 @@ def write_audio_tags(audio: str,
 
     :param audio: Audio file, format [".mp3", ".flac"]
     """
-    audio = Path(audio)
+    audio: Path = Path(audio)
 
     tag_fields = ["catalognumber", "date", "album", "tracknumber", "title", "artist"]
     tags = {k: str(locals().get(k)) for k in tag_fields if locals().get(k)}
@@ -233,6 +229,9 @@ def write_audio_tags(audio: str,
             id3.add(APIC(encoding=3, desc="Cover", mime="image/png", type=PictureType.COVER_FRONT, 
                          data=cover))
             id3.save(audio)
+
+    else:
+        raise ValueError(f"Unsupported audio format. {audio}")
 
 
 PILLOW_IMG_EXTS = {".jpg", ".jpeg", ".png", ".gif", ".bmp", 
@@ -348,34 +347,46 @@ def read_clipboard(keywords: list[str], block: bool = False) -> str:
         time.sleep(0.1)
 
 
-def download_file(url: str, dst_path: str, **kwargs) -> None:
+def compute_file_sha256(filepath: str) -> str:
+    chunk_size = 1 * 1024 * 1024
+    sha = hashlib.sha256()
+    with open(filepath, "rb") as f:
+        for chunk in iter(lambda: f.read(chunk_size), b""):
+            sha.update(chunk)
+    return sha.hexdigest()
+
+
+def download_file(url: str, dst_file: str, sha256: str = "") -> None:
     """
     :param url: 
     :param dst_path: destination file path
-    :param kwargs: will passed to `requests.get`
+    :param sha256: 
     """
-    dst_path = Path(dst_path)
-    dst_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = dst_path.with_name(f"{dst_path.name}.part")
+    dst_file: Path = Path(dst_file)
+    dst_file.parent.mkdir(parents=True, exist_ok=True)
+
+    columns = [TextColumn("[bold blue] Download"), BarColumn(), 
+               DownloadColumn(), TransferSpeedColumn(), TimeRemainingColumn()]
+
+    with Progress(*columns, transient=True) as progress:
+        task_id = progress.add_task("download", filename=dst_file.name)
+
+        def _on_progress(downloaded: int, total: int, speed: float, eta: int):
+            if progress.tasks[task_id].total != total:
+                progress.update(task_id, total=total)
+            progress.update(task_id, completed=downloaded)
+
+        download_file_sync(url, save_path=str(dst_file.parent), filename=dst_file.name, progress_callback=_on_progress)
+
+    if not sha256 or compute_file_sha256(dst_file).lower() == sha256.lower():
+        return
 
     try:
-        with requests.get(url, stream=True, timeout=5, **kwargs) as resp:
-            resp.raise_for_status()
-            total_size = int(resp.headers.get("Content-Length") or 0)
+        dst_file.unlink()
+    except OSError:
+        pass
+    raise RuntimeError(f"SHA256 mismatch for {dst_file.name}: expected={sha256.lower()}")
 
-            columns = [TextColumn("[bold blue]{task.fields[filename]}"), BarColumn(), 
-                    DownloadColumn(), TransferSpeedColumn(), TimeRemainingColumn()]
 
-            with Progress(*columns, transient=True) as progress:
-                task_id = progress.add_task("download", filename=dst_path.name, total=total_size if total_size > 0 else None)
-                with open(tmp_path, "wb") as f:
-                    for chunk in resp.iter_content(chunk_size=64*1024):
-                        if chunk:
-                            f.write(chunk)
-                            progress.update(task_id, advance=len(chunk))
 
-        tmp_path.replace(dst_path)
-    except Exception:
-        tmp_path.is_file() and tmp_path.unlink()
-        raise
 

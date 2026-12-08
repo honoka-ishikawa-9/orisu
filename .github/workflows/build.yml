@@ -54,11 +54,11 @@ jobs:
       if: runner.os == 'Linux'
       run: |
         sudo apt-get update
-        sudo apt-get install -y 7zip pngquant
+        sudo apt-get install -y 7zip
 
     - name: Install System Dependencies (macOS)
       if: runner.os == 'macOS'
-      run: brew install sevenzip pngquant
+      run: brew install sevenzip
 
     # Release tags use their version; manual builds use the run number.
     - name: Resolve version
@@ -125,21 +125,6 @@ jobs:
             Write-Host "Skip (not found): $path"
           }
         }
-
-    - name: Download pngquant (Windows)
-      if: runner.os == 'Windows'
-      shell: pwsh
-      run: |
-        New-Item -ItemType Directory -Force -Path pyinstaller/dist/orisu/_internal/_bin | Out-Null
-        Invoke-WebRequest -Uri "https://github.com/honoka-ishikawa-9/orisu/releases/download/dependency-store/pngquant.exe" -OutFile "pyinstaller/dist/orisu/_internal/_bin/pngquant.exe"
-
-    - name: Copy pngquant (Linux and macOS)
-      if: runner.os != 'Windows'
-      shell: bash
-      run: |
-        mkdir -p pyinstaller/dist/orisu/_internal/_bin
-        install -m 755 "$(command -v pngquant)" pyinstaller/dist/orisu/_internal/_bin/pngquant
-        pyinstaller/dist/orisu/_internal/_bin/pngquant --version
 
     - name: Package (Windows)
       if: runner.os == 'Windows'
