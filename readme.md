@@ -74,6 +74,9 @@ Linux 图形界面需要可用的桌面环境及 Qt/X11 或 Wayland 运行库。
 
 ### 2.2 上架专辑
 
+> [!WARNING]
+`Ongaku-Risu` 仅接受 `.flac` 和 `.mp3` 音频格式。
+
 **A. 准备步骤**
 1. 作为样例，下载两张专辑  
 [劇場版 星降る学園のクロニクル ～永遠のプラネタリウム～ 主題歌＆ボーカル集.zip](https://github.com/honoka-ishikawa-9/orisu/releases/download/qucik-start-example/Hoshifuru-Gakuen-Moive-Theme-Song.zip)  

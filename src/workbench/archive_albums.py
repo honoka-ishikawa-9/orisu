@@ -3,8 +3,8 @@ from pathlib import Path
 
 from src.core.console import c_print, c_ask
 from src.core.i18n import g_i18n
-from src.core.kanban import Kanban
-from src.core.settings import g_settings
+from src.core.kanban import Kanban, ThemeKanban
+from src.core.settings import g_settings, SETTINGS_FILE
 from src.core.storage import ARCHIVE_EXTS
 from src.external import make_archive, add_to_archive, require_winrar, require_7z
 
@@ -12,9 +12,24 @@ OPERATION_TITLE = g_i18n.CLI_20251221_202001
 
 
 def archive_albums() -> None:
+    if not g_settings.metadata_directory or not g_settings.resource_directory:
+        c_print(g_i18n.CLI_20251221_202222.format(SETTINGS_FILE.absolute()))
+        return
+
+    theme_name = c_ask(g_i18n.CLI_20251221_202223, default="")
+
+    if theme_name:
+        mdf = next((f for f in Path(g_settings.metadata_directory).rglob("*")
+                    if f.is_file() and f.suffix.lower() == ".toml" and f.stem == theme_name), None)
+        if not mdf:
+            c_print(g_i18n.CLI_20251221_202224)
+            return
+        res_dir = Path(g_settings.resource_directory, mdf.relative_to(g_settings.metadata_directory).with_suffix(""))
+
     arch_ext = c_ask(g_i18n.CLI_20251221_202666, choices=ARCHIVE_EXTS, default=".rar")
 
-    arch_files = [f for f in Path(g_settings.resource_directory).rglob("*") if f.suffix.lower() in ARCHIVE_EXTS]
+    _d = res_dir if theme_name else g_settings.resource_directory
+    arch_files = [f for f in Path(_d).rglob("*") if f.suffix.lower() in ARCHIVE_EXTS]
     if arch_ext == ".rar" or any(f.suffix.lower() == ".rar" for f in arch_files):
         require_winrar(ask_if_not_exist=True)
     if arch_ext == ".7z" or any(f.suffix.lower() == ".7z" for f in arch_files):
@@ -23,12 +38,16 @@ def archive_albums() -> None:
     if not c_ask(g_i18n.CLI_20251221_202128, choices=["Y", "N"], default="Y") == "Y":
         return
 
-    kanban = Kanban(g_settings.metadata_directory, g_settings.resource_directory)
+    if theme_name:
+        tks = [ThemeKanban(str(mdf), str(res_dir))]
+    else:
+        kanban = Kanban(g_settings.metadata_directory, g_settings.resource_directory)
+        tks = kanban.theme_kanbans
 
-    total = sum(1 for tk in kanban.theme_kanbans for ak in tk.album_kanbans if os.path.isdir(ak.album_dir))
+    total = sum(1 for tk in tks for ak in tk.album_kanbans if os.path.isdir(ak.album_dir))
     current = 0
 
-    for tk in kanban.theme_kanbans:
+    for tk in tks:
         for ak in tk.album_kanbans:
             if not os.path.isdir(ak.album_dir):
                 continue

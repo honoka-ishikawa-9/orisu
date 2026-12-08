@@ -149,6 +149,9 @@ def _check_album_links_exist(kanban: Kanban) -> bool:
 
 
 def health_check() -> tuple[bool, Kanban]:
+    if not g_settings.metadata_directory or not g_settings.resource_directory:
+        raise RuntimeError("No metadata_directory or resource_directory in settings.")
+
     require_pngquant(ask_if_not_exist=True)
     require_ffmpeg(ask_if_not_exist=True)
 

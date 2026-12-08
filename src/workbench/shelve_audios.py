@@ -82,8 +82,7 @@ def _clean_no_audio_dir(parent_dir: Path) -> None:
 
 
 def shelve_audios() -> None:
-    if (not g_settings.metadata_directory or not g_settings.resource_directory
-        or not os.path.isdir(g_settings.metadata_directory)):
+    if not g_settings.metadata_directory or not g_settings.resource_directory:
         c_print(g_i18n.CLI_20251204_190999.format(SETTINGS_FILE.absolute()))
         return
 
