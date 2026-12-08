@@ -18,6 +18,7 @@ _LOG_LEVELS = (logging.DEBUG, logging.INFO, logging.WARNING)
 _LANGUAGES = ("en", "zh", "ja", "ko", "es", "fr", "de", "it", "pt", "ru")
 _UI_COLOR_THEMES = ("light", "dark")
 _UI_FONT_SIZES = tuple(range(8, 16))
+_ALBUM_STEMNAME_FMTS = ("[{catalognumber}] [{date}] {album} [{trackcounts}]", "[{date}] [{catalognumber}] {album} [{trackcounts}]")
 
 _converter = Converter()
 empty_if_not_file = lambda p: "" if (p and not os.path.isfile(p)) else p
@@ -39,6 +40,7 @@ class _Settings:
     cov_country: str = field(default="jp", validator=validators.instance_of(str))
 
     log_level: int = field(default=logging.INFO, validator=validators.in_(_LOG_LEVELS))
+    album_stemname_fmt: str = field(default="[{catalognumber}] [{date}] {album} [{trackcounts}]", validator=validators.in_(_ALBUM_STEMNAME_FMTS))
 
     ffmpeg_bin_path: str = field(default="", validator=validators.instance_of(str), converter=empty_if_not_file)
     pngquant_bin_path: str = field(default="", validator=validators.instance_of(str), converter=empty_if_not_file)

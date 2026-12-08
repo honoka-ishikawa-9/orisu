@@ -11,6 +11,7 @@ from cattrs import Converter
 from pathlib import Path
 
 from src.core.basemodels import Album, TrackMark
+from src.core.settings import g_settings
 from src.utils import legalize_filename, dump_toml
 
 # accepted audio file format
@@ -18,9 +19,6 @@ AUDIO_EXTS = {".mp3", ".flac"}
 
 # accepted album archive file format
 ARCHIVE_EXTS = {".rar", ".zip", ".7z"}
-
-# stemname format of album directory/archive path
-ALBUM_STEMNAME_FMT = "[{catalognumber}] [{date}] {album} [{trackcounts}]"
 
 # stemname format of audio path
 TRACK_STEMNAME_FMT = "{tracknumber}. {title}"
@@ -33,9 +31,9 @@ MAX_COVER_FILESIZE = 16 * 1024 * 1024
 
 def album_stemname(album: Album) -> str:
     """
-    Return the stemname for the given album as defined in `ALBUM_STEMNAME_FMT`. 
+    Return the stemname for the given album as defined in `g_settings.album_stemname_fmt`. 
     """
-    name = ALBUM_STEMNAME_FMT.format(catalognumber=album.catalognumber, date=album.date, 
+    name = g_settings.album_stemname_fmt.format(catalognumber=album.catalognumber, date=album.date, 
                                  album=album.album, trackcounts=len(album.tracks))
     name = legalize_filename(name)
     return name
