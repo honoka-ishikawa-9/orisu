@@ -1,4 +1,3 @@
-import atexit
 import psycopg
 import time
 from psycopg.rows import tuple_row

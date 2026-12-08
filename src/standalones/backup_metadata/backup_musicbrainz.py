@@ -20,11 +20,13 @@ def _read_musicbrainz_tar_dump(tar_file ) -> Generator[str, None, None]:
     -O              extract files to standard output
     -f              use archive file or device ARCHIVE
     """
-    _tar_exe = with_persistent_cache(c_ask, "Please input tar executable full path")
+    _tar_exe = with_persistent_cache(c_ask, "Please input tar executable full path", return_type=Path)
+    os.chdir(_tar_exe.parent)
+    _tar_exe = str(_tar_exe)
     tar_file = str(tar_file)
     x = os.path.basename(tar_file).split(".")[0]
     cmd = [_tar_exe]
-    if sys.platform.startswith("win"):
+    if sys.platform == "win32":
         cmd.append("--force-local")
     cmd.extend(["-xOf", tar_file, f"mbdump/{x}"])
     process = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding="utf-8")
@@ -81,7 +83,7 @@ if __name__ == "__main__":
 
     recording_tar, release_tar = parent_directory / "recording.tar.xz", parent_directory / "release.tar.xz"
 
-    album_db = AlbumDatabase(ALBUM_DB_PGDATA.format(MusicBrainzScraper.NAME), MUSICBRAINZ_PORT, MusicBrainzScraper.NAME)
+    album_db = AlbumDatabase(ALBUM_DB_PGDATA.format(dbname=MusicBrainzScraper.NAME), MUSICBRAINZ_PORT, MusicBrainzScraper.NAME)
 
     _raw_to_album(recording_tar, release_tar, album_db)
 

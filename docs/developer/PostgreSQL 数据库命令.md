@@ -5,12 +5,10 @@
 ```sh
 # 命令行 字符编码 UTF-8
 chcp 65001
-cd "E:\tool\postgresql-18.6\bin"
+cd /d "E:\tool\postgresql-18.6\bin"
 set PGCLIENTENCODING=UTF8
 
 
-# 初始化 数据目录
-initdb --auth=trust --encoding=UTF8 --no-locale --nosync
 
 # 启动数据库
 pg_ctl start
@@ -117,9 +115,10 @@ WHERE catalognumber = '' OR date = '' OR album = '' OR _tracks_count = 0;
 ## 备份恢复
 
 ```sh
-pg_dump -Fc -f d:/musicbrainz.dump musicbrainz
+pg_dump -U postgres -p 55435 -Fc -f E:/my/orisu/database/raw_vgmdb.dump vgmdb
 
-pg_restore -h hostname -U username -d musicbrainz musicbrainz.dump
+pg_restore -U postgres -p 55435 -d vgmdb E:/my/orisu/database/raw_vgmdb.dump
+
 ```
 
 

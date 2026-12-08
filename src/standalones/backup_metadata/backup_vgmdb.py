@@ -1,16 +1,22 @@
 import itertools
 from concurrent.futures import ThreadPoolExecutor
 
-from standalones.backup_metadata.raw_database import RawDatabase
+from src.standalones.backup_metadata.raw_database import RawDatabase
 from src.workbench.scrape_metadata.album_database import AlbumDatabase
 from src.workbench.scrape_metadata.scrape_metadata import VGMDB_PORT, ALBUM_DB_PGDATA
-from scrapers import VGMdbScraper
-from src.core.console import with_track, c_ask
+from src.scrapers import VGMdbScraper
+from src.core.console import with_track, c_print
+from src.core.i18n import g_i18n
+from src.utils import read_clipboard
 
 
 def _download_pages(raw_db: RawDatabase) -> None:
-    curl_json = c_ask("Please input one line curl json")
-    scraper = VGMdbScraper(curl_json)
+    keywords = ["vgmdb.net", "cf_clearance"]
+    c_print(g_i18n.CLI_20260811_083100.format("vgmdb.net"))
+    curl = read_clipboard(keywords, block=True).replace("\\", "").replace("\n", " ")
+    c_print(g_i18n.CLI_20260307_106988)
+
+    scraper = VGMdbScraper(curl)
 
     # dont use cache
     scraper.use_cache = False
@@ -30,7 +36,7 @@ def _download_pages(raw_db: RawDatabase) -> None:
 
 
 def _raw_to_album(raw_db: RawDatabase, album_db: AlbumDatabase) -> None:
-    scraper = VGMdbScraper('{"headers": {}, "cookies": {}}')
+    scraper = VGMdbScraper("curl -X GET 'https://api.example.com'")
 
     missing_ids = set(raw_db.select_source_ids()) - set(album_db.select_source_ids())
     if not missing_ids:
@@ -51,8 +57,11 @@ if __name__ == "__main__":
     raw_db = RawDatabase(f"./database/raw_{VGMdbScraper.NAME}", 55435, VGMdbScraper.NAME)
     _download_pages(raw_db)
 
-    album_db = AlbumDatabase(ALBUM_DB_PGDATA.format(VGMdbScraper.NAME), VGMDB_PORT, VGMdbScraper.NAME)
+    album_db = AlbumDatabase(ALBUM_DB_PGDATA.format(dbname=VGMdbScraper.NAME), VGMDB_PORT, VGMdbScraper.NAME)
     _raw_to_album(raw_db, album_db)
 
     raw_db.close()
     album_db.close()
+
+
+
