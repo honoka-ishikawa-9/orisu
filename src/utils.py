@@ -22,6 +22,7 @@ else:
     import termios
     import tty
 
+import requests
 import pyperclip
 from PIL import Image
 from mutagen.flac import FLAC, Picture
@@ -31,7 +32,6 @@ from rich.table import Table
 from rich.text import Text
 from rich.progress import Progress, TextColumn, BarColumn, DownloadColumn, TransferSpeedColumn, \
     TimeRemainingColumn
-from littledl import download_file_sync
 
 
 def retry(retries: int = 3, delay: int | float = 5) -> Callable:
@@ -364,19 +364,31 @@ def download_file(url: str, dst_file: str, sha256: str = "") -> None:
     """
     dst_file: Path = Path(dst_file)
     dst_file.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = dst_file.with_name(f"{dst_file.name}.part")
 
     columns = [TextColumn("[bold blue] Download"), BarColumn(), 
                DownloadColumn(), TransferSpeedColumn(), TimeRemainingColumn()]
 
-    with Progress(*columns, transient=True) as progress:
-        task_id = progress.add_task("download", filename=dst_file.name)
+    try:
+        with requests.get(url, stream=True, timeout=10, allow_redirects=True) as resp:
+            resp.raise_for_status()
+            total_size = int(resp.headers.get("Content-Length") or 0)
 
-        def _on_progress(downloaded: int, total: int, speed: float, eta: int):
-            if progress.tasks[task_id].total != total:
-                progress.update(task_id, total=total)
-            progress.update(task_id, completed=downloaded)
+            columns = [TextColumn("[bold blue]{task.fields[filename]}"), BarColumn(), 
+                    DownloadColumn(), TransferSpeedColumn(), TimeRemainingColumn()]
 
-        download_file_sync(url, save_path=str(dst_file.parent), filename=dst_file.name, progress_callback=_on_progress)
+            with Progress(*columns, transient=True) as progress:
+                task_id = progress.add_task("download", filename=dst_file.name, total=total_size if total_size > 0 else None)
+                with open(tmp_path, "wb") as f:
+                    for chunk in resp.iter_content(chunk_size=64*1024):
+                        if chunk:
+                            f.write(chunk)
+                            progress.update(task_id, advance=len(chunk))
+
+        tmp_path.replace(dst_file)
+    except Exception:
+        tmp_path.is_file() and tmp_path.unlink()
+        raise
 
     if not sha256 or compute_file_sha256(dst_file).lower() == sha256.lower():
         return

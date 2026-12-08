@@ -1,6 +1,8 @@
 """
 GUI Application Runtime Context
 """
+
+import os
 import sys
 import json
 from pathlib import Path
@@ -20,9 +22,9 @@ executable = Path(sys.argv[0]).resolve()
 class _AppContext(QObject):
 
     if executable.suffix == ".py":
-        ASSETS_DIRECTORY = "./assets"
+        ASSETS_DIRECTORY = os.path.abspath("./assets")
     else:
-        ASSETS_DIRECTORY = "./_internal/_assets"
+        ASSETS_DIRECTORY = os.path.abspath("./_internal/_assets")
 
     kanban_changed = Signal()
     pinned_tk_changed = Signal()

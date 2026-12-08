@@ -13,7 +13,7 @@ from src.core.settings import g_settings, save_g_settings
 from src.utils import download_file
 
 
-BIN_DIRECTORY = "./bin"
+BIN_DIRECTORY = os.path.abspath("./bin")
 
 
 def run_subprocess(cmd: list[str], stdout=subprocess.PIPE, stderr=subprocess.PIPE, 
@@ -101,6 +101,8 @@ def require_ffmpeg(ask_if_not_exist: bool = False) -> str:
 
         c_print(g_i18n.CLI_20261208_190802.format(url, p))
         download_file(url, p, sha256)
+        c_print(g_i18n.CLI_20261208_190803)
+
 
         if sys.platform != "win32":
             mode = os.stat(p).st_mode
@@ -183,6 +185,7 @@ def require_pngquant(ask_if_not_exist: bool = False) -> str:
 
         c_print(g_i18n.CLI_20261208_190802.format(url, p))
         download_file(url, p, sha256)
+        c_print(g_i18n.CLI_20261208_190803)
 
         if sys.platform != "win32":
             mode = os.stat(p).st_mode
@@ -550,8 +553,10 @@ def require_pg_ctl(ask_if_not_exist: bool = False) -> str:
 
         c_print(g_i18n.CLI_20261208_190802.format(url, downpath))
         download_file(url, downpath, sha256)
+        c_print(g_i18n.CLI_20261208_190803)
 
         _extract_7z(downpath, os.path.join(BIN_DIRECTORY, "postgresql"))
+        c_print(g_i18n.CLI_20261208_190804)
         os.unlink(downpath)
 
         if sys.platform != "win32":

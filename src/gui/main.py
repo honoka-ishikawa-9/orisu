@@ -59,14 +59,14 @@ if __name__ == "__main__":
         health_check_path = "health_check.exe" if sys.platform.startswith("win") else "health_check"
         process = subprocess.run([health_check_path])
         if process.returncode == 0:
-            # health_check succeeded
+            # health_check passed
             _kanban = pickle.loads(Path("./tmp/kanban").read_bytes())
             Path("./tmp/kanban").unlink()
         elif process.returncode == 2:
-            # health_check failed, but program was running normally
+            # health_check not passed
             _kanban = Kanban(g_settings.metadata_directory, g_settings.resource_directory)
         else:
-            # health_check program raise exception
+            # health_check raise exception
             sys.exit(0)
 
     main_window = MainWindow()

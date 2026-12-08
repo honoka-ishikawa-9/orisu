@@ -22,7 +22,8 @@ from src.core.i18n import g_i18n
 from src.core.kanban import Kanban, cached_arch_stats
 from src.core.settings import g_settings
 from src.core.storage import MAX_COVER_FILESIZE, ARCHIVE_EXTS
-from src.external import compress_png_file, read_archive, add_to_archive, require_7z, require_winrar, require_pngquant
+from src.external import compress_png_file, read_archive, add_to_archive, require_7z, require_winrar, \
+    require_pngquant, require_ffmpeg
 from src.utils import read_keyboard
 from src.core.logger import init_logger
 from src.update import check_updatable, update
@@ -149,6 +150,7 @@ def _check_album_links_exist(kanban: Kanban) -> bool:
 
 def health_check() -> tuple[bool, Kanban]:
     require_pngquant(ask_if_not_exist=True)
+    require_ffmpeg(ask_if_not_exist=True)
 
     c_print(g_i18n.CLI_20260805_090000)
 
@@ -189,6 +191,9 @@ if __name__ == "__main__":
         sys.exit(0)
 
     result, kanban = health_check()
+    # returncode  0 if health_check passed
+    # returncode  2 if health_check not passed
+    # returncode -1 if health_check raise exception
     if result:
         Path("./tmp").mkdir(exist_ok=True, parents=True)
         Path("./tmp/kanban").write_bytes(pickle.dumps(kanban))

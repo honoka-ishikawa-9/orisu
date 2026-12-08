@@ -12,7 +12,7 @@ from cattrs import Converter
 from pathlib import Path
 
 
-SETTINGS_FILE = Path("./settings.json")
+SETTINGS_FILE = Path("./settings.json").absolute()
 
 _LOG_LEVELS = (logging.DEBUG, logging.INFO, logging.WARNING)
 _LANGUAGES = ("en", "zh", "ja", "ko", "es", "fr", "de", "it", "pt", "ru")

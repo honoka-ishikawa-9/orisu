@@ -69,6 +69,7 @@ def update() -> bool:
     asset_file = Path("tmp", download_url.split("/")[-1])
     c_print(g_i18n.CLI_20261201205307.format(download_url, asset_file.absolute()))
     download_file(download_url, asset_file)
+    c_print(g_i18n.CLI_20261201205356)
 
     dst_dir = executable.parent.parent / asset_file.stem
     if dst_dir.is_dir():

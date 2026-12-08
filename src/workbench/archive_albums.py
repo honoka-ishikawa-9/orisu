@@ -1,5 +1,4 @@
 import os
-import shutil
 from pathlib import Path
 
 from src.core.console import c_print, c_ask
