@@ -15,6 +15,13 @@ from pathlib import Path
 from threading import Lock
 from typing import Callable, Mapping, Any, Optional, Union
 
+if sys.platform.startswith("win"):
+    import msvcrt
+else:
+    import select
+    import termios
+    import tty
+
 import av
 import requests
 import pyperclip
@@ -32,13 +39,6 @@ from rich.progress import (
     TimeRemainingColumn,
     TransferSpeedColumn,
 )
-
-if sys.platform.startswith("win"):
-    import msvcrt
-else:
-    import select
-    import termios
-    import tty
 
 
 def retry(retries: int = 3, delay: int | float = 5) -> Callable:

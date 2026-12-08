@@ -10,7 +10,7 @@
   <a href="https://github.com/honoka-ishikawa-9/orisu/releases/latest">
     <img src="https://img.shields.io/github/v/release/honoka-ishikawa-9/orisu?color=brightgreen&label=Latest&style=for-the-badge" alt="Latest release">
   </a>
-  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-333333?style=for-the-badge" alt="Platform">
+  <img src="https://img.shields.io/badge/Platform-Win%7CmacOS%7CLinux-333333?style=for-the-badge" alt="Platform">
   <img src="https://img.shields.io/badge/Python-3.15-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.15">
   <img src="https://img.shields.io/badge/Qt6-41CD52?style=for-the-badge&logo=qt&logoColor=white" alt="PySide6 / Qt6">
 </p>
