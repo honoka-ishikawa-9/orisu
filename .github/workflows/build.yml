@@ -146,6 +146,8 @@ jobs:
           fi
         done
 
+        find pyinstaller/dist/orisu -xtype l -print -delete
+
     - name: Package (Windows)
       if: runner.os == 'Windows'
       shell: pwsh
