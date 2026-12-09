@@ -1,7 +1,8 @@
 import re
+from typing import Any, Union, Optional
+
 from PySide6.QtCore import (QModelIndex, Qt, QAbstractItemModel, QObject, QTimer,
                             QPersistentModelIndex)
-from typing import Any, Union, Optional
 
 
 class CustomTableItemModel(QAbstractItemModel):

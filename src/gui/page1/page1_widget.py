@@ -1,17 +1,18 @@
-from PySide6.QtCore import Qt, QModelIndex
-from PySide6.QtGui import QShortcut, QAction
-from PySide6.QtWidgets import QWidget, QGridLayout, QLineEdit, QMenu, QApplication
-from humanize import naturalsize
 from typing import Optional
 
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QShortcut
+from PySide6.QtWidgets import QWidget, QGridLayout, QLineEdit, QMenu, QApplication
+from humanize import naturalsize
+
 from src.core.basemodels import TrackMark
-from src.infra.i18n import g_i18n
 from src.core.kanban import ResourceState
 from src.gui.app_context import app_context
 from src.gui.main_window_notify import show_dialog_msg, show_dialog_long_msg
 from src.gui.page1.theme_table_view import ThemeTableView
-from src.gui.settings_window import SettingsWindow
 from src.gui.page_search.page_search_dialog import PageSearchDialog
+from src.gui.settings_window import SettingsWindow
+from src.infra.i18n import g_i18n
 
 
 class Page1Widget(QWidget):

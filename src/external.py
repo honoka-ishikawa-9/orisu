@@ -2,12 +2,12 @@ import os
 import subprocess
 import sys
 import tempfile
-from pathlib import Path
 import zipfile
+from pathlib import Path
 from typing import Optional, Union
 
-from src.constants import BIN_DIRECTORY, TMP_DIRECTORY
 from src.console import c_ask, c_print
+from src.constants import BIN_DIRECTORY, TMP_DIRECTORY
 from src.infra.i18n import g_i18n
 from src.infra.logger import logger
 from src.infra.settings import g_settings, save_g_settings

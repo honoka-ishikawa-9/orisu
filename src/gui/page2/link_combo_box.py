@@ -1,11 +1,12 @@
 import webbrowser
+from typing import Optional
+
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QWheelEvent
 from PySide6.QtWidgets import QWidget, QComboBox
-from typing import Optional
 
-from src.infra.i18n import g_i18n
 from src.gui.app_context import app_context
+from src.infra.i18n import g_i18n
 
 
 class LinkComboBox(QComboBox):

@@ -1,18 +1,18 @@
 import operator
-import os
 import re
-from PySide6.QtCore import QRect, QModelIndex, Qt, QObject, QPersistentModelIndex
-from PySide6.QtGui import QPainter, QAction, QBrush
-from PySide6.QtWidgets import (QFrame, QStyledItemDelegate, QWidget,
-                               QStyleOptionViewItem, QTableView, QHeaderView, QAbstractItemView, QStyle, )
 from pathlib import Path
 from typing import Any, Optional, Union
 
-from src.infra.i18n import g_i18n
+from PySide6.QtCore import QRect, QModelIndex, Qt, QObject, QPersistentModelIndex
+from PySide6.QtGui import QPainter, QBrush
+from PySide6.QtWidgets import (QFrame, QStyledItemDelegate, QWidget,
+                               QStyleOptionViewItem, QTableView, QHeaderView, QAbstractItemView, QStyle, )
+
 from src.external import open_in_explorer
 from src.gui.app_context import app_context
 from src.gui.color_theme import current_theme
 from src.gui.components.custom_table_item_model import CustomTableItemModel
+from src.infra.i18n import g_i18n
 
 
 class ThemeTableItemModel(CustomTableItemModel):

@@ -3,15 +3,15 @@ Console I/O Module.
 """
 
 import json
-import sys
 import subprocess
+import sys
 from pathlib import Path
+from typing import Optional, Any, Type, Iterable
+
 from rich.console import Console
 from rich.progress import Progress, BarColumn, TextColumn, TimeElapsedColumn, \
     TaskProgressColumn, TimeRemainingColumn, MofNCompleteColumn
 from rich.prompt import Prompt
-from typing import Optional, Any, Type, Iterable
-
 
 # log_path=False, the output of console.log() will no longer display the caller filepath
 console = Console(log_path=False)

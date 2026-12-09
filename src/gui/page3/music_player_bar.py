@@ -1,15 +1,15 @@
+from typing import Optional
+
 from PySide6.QtCore import Qt, QTime, QUrl, Signal
 from PySide6.QtGui import QMouseEvent, QIcon
 from PySide6.QtMultimedia import QMediaPlayer, QAudioOutput
 from PySide6.QtWidgets import (QWidget, QSlider, QLabel, QPushButton, QHBoxLayout, QVBoxLayout,
                                QStyle, )
-from typing import Optional
 
 from src.constants import ASSETS_DIRECTORY
+from src.gui.color_theme import BUTTON_QSS
 from src.infra.i18n import g_i18n
 from src.infra.settings import g_settings
-from src.gui.color_theme import BUTTON_QSS
-from src.gui.app_context import app_context
 
 
 class ClickableSlider(QSlider):

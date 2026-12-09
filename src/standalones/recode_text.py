@@ -1,5 +1,5 @@
-from pathlib import Path
 import sys
+from pathlib import Path
 
 # append path for import
 if __name__ == "__main__" and Path(sys.argv[0]).suffix.lower() == ".py":

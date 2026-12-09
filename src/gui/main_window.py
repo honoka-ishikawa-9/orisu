@@ -1,17 +1,18 @@
+from typing import Optional
+
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QShortcut, QIcon
 from PySide6.QtWidgets import QWidget, QPushButton, QVBoxLayout, QStackedWidget
-from typing import Optional
 
 from src.constants import ASSETS_DIRECTORY
-from src.infra.i18n import g_i18n
-from src.infra.settings import g_settings
 from src.gui.app_context import app_context
 from src.gui.color_theme import BUTTON_QSS
 from src.gui.helpers import with_busy_cursor
 from src.gui.page1.page1_widget import Page1Widget
 from src.gui.page2.page2_widget import Page2Widget
 from src.gui.page3.page3_widget import Page3Widget
+from src.infra.i18n import g_i18n
+from src.infra.settings import g_settings
 
 
 class MainWindow(QWidget):

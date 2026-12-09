@@ -1,13 +1,13 @@
 import itertools
 from concurrent.futures import ThreadPoolExecutor
 
+from src.console import with_track, c_print
 from src.constants import DATABASE_DIRECTORY
+from src.scrapers import DojinMusicInfoScraper
 from src.standalones.backup_metadata.raw_database import RawDatabase
+from src.utils import read_clipboard
 from src.workbench.scrape_metadata.album_database import AlbumDatabase
 from src.workbench.scrape_metadata.scrape_metadata import DOUJINMUSICINFO_PORT, ALBUM_DB_PGDATA
-from src.scrapers import DojinMusicInfoScraper
-from src.console import with_track, c_print
-from src.utils import read_clipboard
 
 
 def _download_pages(raw_db: RawDatabase) -> None:

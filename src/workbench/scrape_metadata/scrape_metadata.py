@@ -2,18 +2,18 @@ import itertools
 from datetime import datetime
 from pathlib import Path
 
+from src.console import c_print, c_ask, with_track
 from src.constants import TMP_DIRECTORY
 from src.core.basemodels import Album
-from src.console import c_print, c_ask, with_track
+from src.core.storage import dump_albums_to_toml, load_albums_from_toml
 from src.infra.i18n import g_i18n
 from src.infra.settings import g_settings, save_g_settings
-from src.core.storage import dump_albums_to_toml, load_albums_from_toml
-from src.utils import read_clipboard
-from src.workbench.scrape_metadata._require_album_db import _require_album_db
-from src.workbench.scrape_metadata._patch_vgmdb_albums import _patch_vgmdb_albums
 from src.scrapers import (VGMdbScraper, MusicBrainzScraper, DojinMusicInfoScraper, LastFMScraper,
                           QQMusicScraper, NeteaseCloudMusicScraper, AppleMusicScraper, VocaDBScraper,
                           SpotifyScraper, AmzazonMusicScraper)
+from src.utils import read_clipboard
+from src.workbench.scrape_metadata._patch_vgmdb_albums import _patch_vgmdb_albums
+from src.workbench.scrape_metadata._require_album_db import _require_album_db
 
 
 def _scrape_vgmdb(urls: list[str], existing_albums: list[Album]) -> list[Album]:

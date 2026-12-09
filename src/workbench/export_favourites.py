@@ -4,19 +4,18 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from src.core.basemodels import TrackMark
-from src.infra.cache import with_persistent_cache
 from src.console import c_print, c_ask, create_progress, console
-from src.infra.i18n import g_i18n
+from src.core.basemodels import TrackMark
 from src.core.kanban import Kanban, MetadataState, ResourceState
-from src.infra.logger import logger
 from src.core.storage import AUDIO_EXTS
 from src.external import calculate_archive_audio_md5, calculate_audio_md5
-from src.workbench.health_check import health_check
+from src.infra.cache import with_persistent_cache
+from src.infra.i18n import g_i18n
+from src.infra.logger import logger
 from src.utils import write_audio_tags, read_audio_tags, read_audio_cover
+from src.workbench.health_check import health_check
 
-
-cached_calculate_audio_md5 = lambda a: with_persistent_cache(calculate_audio_md5, os.path.normpath(a), 
+cached_calculate_audio_md5 = lambda a: with_persistent_cache(calculate_audio_md5, os.path.normpath(a),
                                                              extra_key=os.stat(a).st_mtime)
 cached_calculate_arch_audio_md5 = lambda dstarch, filename: with_persistent_cache(calculate_archive_audio_md5, os.path.normpath(dstarch), filename, 
                                                                                 extra_key=os.stat(dstarch).st_mtime)

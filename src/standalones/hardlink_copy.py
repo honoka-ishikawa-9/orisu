@@ -1,11 +1,12 @@
 import filecmp
 import json
-import mmh3
-import sys
 import shutil
+import sys
 import time
 from datetime import datetime
 from pathlib import Path
+
+import mmh3
 
 # append path for import
 if __name__ == "__main__" and Path(sys.argv[0]).suffix.lower() == ".py":

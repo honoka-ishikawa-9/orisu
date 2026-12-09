@@ -1,15 +1,15 @@
 import os
 import os
-import pyperclip
 import shutil
-from PySide6.QtCore import Qt, QTimer, QUrl
-from PySide6.QtGui import QShortcut, QAction, QDesktopServices, QDragEnterEvent, QDropEvent
-from PySide6.QtWidgets import QGridLayout, QLineEdit, QWidget, QMenu, QDialog, QApplication
 from pathlib import Path
 from typing import Optional
 
+import pyperclip
+from PySide6.QtCore import Qt, QUrl
+from PySide6.QtGui import QShortcut, QDesktopServices, QDragEnterEvent, QDropEvent
+from PySide6.QtWidgets import QGridLayout, QLineEdit, QWidget, QMenu, QDialog, QApplication
+
 from src.core.basemodel_similarity import tracks_assignment
-from src.infra.i18n import g_i18n
 from src.core.kanban import AlbumKanban
 from src.core.storage import COVER_FILENAME, AUDIO_EXTS, track_stemnames, MAX_COVER_FILESIZE, album_stemname
 from src.external import compress_png_file
@@ -21,8 +21,9 @@ from src.gui.page2.album_table_view import AlbumTableView
 from src.gui.page2.cover_label import CoverLabel
 from src.gui.page2.link_combo_box import LinkComboBox
 from src.gui.page2.track_table_view import TrackTableView
-from src.workbench._common import guess_track
+from src.infra.i18n import g_i18n
 from src.utils import convert_to_png, PILLOW_IMG_EXTS
+from src.workbench._common import guess_track
 
 
 class Page2Widget(QWidget):

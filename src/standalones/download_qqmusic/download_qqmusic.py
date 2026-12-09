@@ -1,9 +1,9 @@
 import sys
-import requests
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from pathlib import Path
 from typing import Literal
+
+import requests
 
 # append path for import
 if __name__ == "__main__" and Path(sys.argv[0]).suffix.lower() == ".py":

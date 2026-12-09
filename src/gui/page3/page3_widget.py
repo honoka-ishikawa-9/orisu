@@ -1,18 +1,19 @@
-from PySide6.QtCore import Qt, QModelIndex, QTimer
-from PySide6.QtGui import QKeySequence, QShortcut
-from PySide6.QtWidgets import QWidget, QGridLayout, QLineEdit, QMenu
 from pathlib import Path
 from typing import Literal, Optional
 
+from PySide6.QtCore import Qt, QModelIndex
+from PySide6.QtGui import QKeySequence, QShortcut
+from PySide6.QtWidgets import QWidget, QGridLayout, QLineEdit, QMenu
+
 from src.constants import TMP_DIRECTORY
 from src.core.basemodels import TrackMark
-from src.infra.i18n import g_i18n
 from src.core.kanban import ResourceState
 from src.external import convert_audio_bytes_to_wav
 from src.gui.app_context import app_context
 from src.gui.helpers import with_busy_cursor
 from src.gui.page3.music_player_bar import MusicPlayerBar
 from src.gui.page3.play_table_view import PlayTableView
+from src.infra.i18n import g_i18n
 
 
 class Page3Widget(QWidget):

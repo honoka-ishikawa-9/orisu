@@ -1,23 +1,24 @@
 import os
 import re
 import webbrowser
-from PySide6.QtCore import QRect, QModelIndex, Qt, QObject, Signal, QMimeData, QPersistentModelIndex
-from PySide6.QtGui import QPainter, QDragEnterEvent, QDropEvent, QAction, QPainterPath, QBrush, QFont
-from PySide6.QtWidgets import (QFrame, QStyledItemDelegate, QWidget, QStyleOptionViewItem, QTableView, QHeaderView,
-                               QAbstractItemView, QStyle, QApplication)
 from typing import Any, Optional, Union
 from urllib.parse import quote
 
+from PySide6.QtCore import QRect, QModelIndex, Qt, QObject, QPersistentModelIndex
+from PySide6.QtGui import QPainter, QAction, QPainterPath, QBrush
+from PySide6.QtWidgets import (QFrame, QStyledItemDelegate, QWidget, QStyleOptionViewItem, QTableView, QHeaderView,
+                               QStyle, QApplication)
+
 from src.core.basemodels import TrackMark
-from src.infra.i18n import g_i18n
 from src.core.kanban import ResourceState, MetadataState
-from src.infra.settings import g_settings
 from src.core.storage import dump_albums_to_toml
 from src.external import open_in_explorer
 from src.gui.app_context import app_context
 from src.gui.color_theme import current_theme
 from src.gui.components.custom_table_item_model import CustomTableItemModel
 from src.gui.main_window_notify import show_question_long_msg
+from src.infra.i18n import g_i18n
+from src.infra.settings import g_settings
 
 
 class AlbumTableItemModel(CustomTableItemModel):

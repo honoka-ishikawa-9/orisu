@@ -1,12 +1,12 @@
-import platform
-import sys
 import os
+import platform
 import shutil
-from datetime import datetime
-from pathlib import Path
-from functools import cache
-from threading import Thread
 import subprocess
+import sys
+from datetime import datetime
+from functools import cache
+from pathlib import Path
+from threading import Thread
 
 import requests
 

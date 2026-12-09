@@ -4,14 +4,13 @@ from typing import Optional
 
 import requests
 
-from src.constants import DATABASE_DIRECTORY, TMP_DIRECTORY
 from src.console import c_print, c_ask
-from src.infra.i18n import g_i18n
+from src.constants import DATABASE_DIRECTORY, TMP_DIRECTORY
 from src.external import init_pgdata, pg_ctl_start, pg_drop_database, pg_restore_dump, \
     require_pg_ctl, pg_ctl_stop
+from src.infra.i18n import g_i18n
 from src.utils import download_file
 from src.workbench.scrape_metadata.album_database import AlbumDatabase
-
 
 ALBUM_DB_PGDATA = Path(DATABASE_DIRECTORY, "album_database")
 ALBUM_DB_INFO_FILE = Path(ALBUM_DB_PGDATA, "album_database.json")

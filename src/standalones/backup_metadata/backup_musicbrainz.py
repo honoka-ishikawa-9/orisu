@@ -1,16 +1,17 @@
-import orjson
 import os
-import sys
 import subprocess
+import sys
 from pathlib import Path
 from typing import Generator
 
-from src.workbench.scrape_metadata.album_database import AlbumDatabase
-from src.workbench.scrape_metadata.scrape_metadata import MUSICBRAINZ_PORT, ALBUM_DB_PGDATA
+import orjson
+
+from src.console import c_ask, create_progress
 from src.core.basemodels import Album
 from src.infra.cache import with_persistent_cache
-from src.console import c_ask, create_progress
 from src.scrapers.musicbrainz_scraper import MusicBrainzScraper
+from src.workbench.scrape_metadata.album_database import AlbumDatabase
+from src.workbench.scrape_metadata.scrape_metadata import MUSICBRAINZ_PORT, ALBUM_DB_PGDATA
 
 
 def _read_musicbrainz_tar_dump(tar_file: Path) -> Generator[str, None, None]:

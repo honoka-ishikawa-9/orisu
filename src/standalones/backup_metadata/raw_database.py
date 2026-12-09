@@ -1,9 +1,10 @@
-import psycopg
 import time
+
+import psycopg
 from psycopg.rows import tuple_row
 
-from src.infra.logger import logger
 from src.external import init_pgdata, pg_ctl_start
+from src.infra.logger import logger
 
 
 class RawDatabase:

@@ -2,9 +2,10 @@
 Multi Languages Message Module.
 """
 
-import rtoml
 from pathlib import Path
 from types import SimpleNamespace
+
+import rtoml
 
 from src.constants import LOCALES_DIRECTORY
 

@@ -4,8 +4,9 @@ Persistent Cache Module.
 
 import hashlib
 import os
-from diskcache import Cache
 from typing import Callable, Any
+
+from diskcache import Cache
 
 from src.constants import CACHES_DIRECTORY
 

@@ -4,9 +4,10 @@ This module defines the similarity algorithm between data models.
 
 import re
 from datetime import datetime
+
+from lap import lapjv
 from numpy import ndarray, asarray, full, arange, ascontiguousarray, float64
 from rapidfuzz import fuzz, distance
-from lap import lapjv
 
 from src.core.basemodels import Album, Track
 

@@ -5,10 +5,10 @@ and irrelevant to this project.
 """
 
 import difflib
+import hashlib
 import os
 import sys
 import time
-import hashlib
 from functools import wraps
 from io import BytesIO
 from pathlib import Path

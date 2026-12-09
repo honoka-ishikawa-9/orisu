@@ -9,7 +9,6 @@ from pathlib import Path
 
 from src.constants import LOG_DIRECTORY
 
-
 _MAX_LOG_FILE_SIZE = 10 * 1024 * 1024
 _LOG_FMT = "[%(asctime)s][%(levelname)s] %(message)s [%(funcName)s, %(filename)s, line %(lineno)d][process %(process)d, thread %(thread)d]"
 

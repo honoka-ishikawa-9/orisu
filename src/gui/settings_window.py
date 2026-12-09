@@ -1,10 +1,11 @@
+from typing import Optional
+
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QComboBox, QFileDialog, QFormLayout, QGroupBox, QHBoxLayout,
-    QLineEdit, QMainWindow, QPushButton, QScrollArea, QSpinBox,
+    QLineEdit, QPushButton, QScrollArea, QSpinBox,
     QVBoxLayout, QWidget, QLabel, QCheckBox, QDialog
 )
-from typing import Optional
 
 from src.infra.i18n import g_i18n, _load_i18n
 from src.infra.settings import g_settings, _LANGUAGES, \

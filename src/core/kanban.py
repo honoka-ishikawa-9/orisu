@@ -3,20 +3,20 @@ Kanban Module.
 """
 
 import os
-from attrs import define, field, validators
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from enum import IntEnum, IntFlag
 from functools import cached_property
 from pathlib import Path
 from typing import Optional, Callable
-from collections import defaultdict
+
+from attrs import define, field, validators
 
 from src.core.basemodels import Album, TrackMark
-from src.infra.cache import with_persistent_cache
 from src.core.storage import album_stemname, track_stemnames, dump_albums_to_toml, load_albums_from_toml, \
     COVER_FILENAME, ARCHIVE_EXTS, AUDIO_EXTS
 from src.external import read_archive, stat_archive
-
+from src.infra.cache import with_persistent_cache
 
 cached_arch_stats: Callable[[str], dict[str, os.stat_result]] = lambda dstrar: with_persistent_cache(stat_archive, os.path.normpath(dstrar), extra_key=os.stat(dstrar).st_mtime)
 
