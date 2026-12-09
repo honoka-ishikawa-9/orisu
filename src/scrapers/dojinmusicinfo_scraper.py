@@ -21,19 +21,26 @@ class DojinMusicInfoScraper(_Scraper):
 
     def __init__(self, curl_command: str) -> None:
         """
-        :param curl_command: single line curl (bash) command
+        :param curl_command: curl (bash) command
         """
         super().__init__()
+        curl_command = curl_command.replace("\\", "").replace("\n", " ")
         context = uncurl.parse_context(curl_command)
-        self.headers, self.cookies = context.headers, context.cookies
-        self.headers.pop("cookie", None)
+
+        m = re.search(r"-b '([^']*)'", curl_command)
+        if not m:
+            raise RuntimeError("Not found '-b cookie'.")
+        cookie_str = m.group(1).strip()
+        context.headers["Cookie"] = cookie_str
+
+        self.headers = context.headers
 
     def _get_page_content(self, url: str) -> str:
         """
         获取 url 页面内容。
         """
         logger.info(f"Will get page. {url}")
-        resp = self._scraper_get(url, headers=self.headers, cookies=self.cookies)
+        resp = self._scraper_get(url, headers=self.headers)
 
         keyword = "同人音楽info"
         if keyword not in resp.text:

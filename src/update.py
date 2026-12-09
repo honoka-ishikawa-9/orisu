@@ -27,13 +27,13 @@ from src.standalones.hardlink_copy import _hardlink_copy_dir
 from src.external import require_7z, _extract_7z
 
 
-_LATEST_RELEASE_PAGE = "https://github.com/honoka-ishikawa-9/orisu/releases/latest"
-
-
 @cache
 def _get_latest_version() -> tuple[str, str]:
-    resp = requests.get(_LATEST_RELEASE_PAGE, allow_redirects=True, timeout=5)
-    final_url = resp.url or _LATEST_RELEASE_PAGE
+    try:
+        resp = requests.get("https://github.com/honoka-ishikawa-9/orisu/releases/latest", allow_redirects=True, timeout=3)
+    except Exception:
+        return "", ""
+    final_url = resp.url
     if not "/releases/tag/" in final_url:
         raise RuntimeError("Failed to redirect to latest release page.")
     tag_name = final_url.split("/releases/tag/")[1].split("/")[0]
@@ -47,7 +47,7 @@ def _get_latest_version() -> tuple[str, str]:
 
 def check_updatable() -> bool:
     latest_version, _ = _get_latest_version()
-    return __version__ != latest_version
+    return not latest_version or __version__ != latest_version
 
 
 def update() -> bool:
@@ -55,7 +55,7 @@ def update() -> bool:
     Return True if update successfully.
     """
     latest_version, _ = _get_latest_version()
-    if __version__ == latest_version:
+    if not latest_version or __version__ == latest_version:
         c_print(g_i18n.CLI_20261201205309.format(__version__))
         return False
 

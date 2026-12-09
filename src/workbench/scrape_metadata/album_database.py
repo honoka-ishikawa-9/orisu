@@ -47,8 +47,18 @@ class AlbumDatabase:
                "_date_int", "_tracks_count", "_track_titles", "_track_artists"]
 
     def __init__(self, pgdata: str, port: int, dbname: str, auto_create: bool = True) -> None:
+        """
+        :param pgdata: 
+        :param port: 
+        :param dbname: 
+        :param auto_create: if True and not connect to postgres, will auto create the database and album table
+        """
+
         init_pgdata(pgdata, port=port)
         pg_ctl_start(pgdata)
+
+        if dbname == "postgres":
+            return
 
         # create database if not exist
         _conn = psycopg.connect(user="postgres", dbname="postgres", port=port)

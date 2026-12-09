@@ -94,7 +94,7 @@ def require_ffmpeg(ask_if_not_exist: bool = False) -> str:
         url = base + _n[sys.platform]
         _s = {"win32": "3ab4a9c404504ebff6662d6a48661db952f88ee7fb7d5949a711cad7a763b2cf", "darwin": "1e3026f19f8b8d67c5fa0987aa3bac376d45c7b0e0485dc22515fc011546f8c2"}
         sha256 = _s[sys.platform]
-        downpath = os.path.join(BIN_DIRECTORY, _n[sys.platform])
+        downpath = os.path.join("tmp", _n[sys.platform])
 
         c_print(g_i18n.CLI_20261208_190802.format(url, downpath))
         download_file(url, downpath, sha256)
@@ -180,7 +180,7 @@ def require_pngquant(ask_if_not_exist: bool = False) -> str:
         url = base + _n[sys.platform]
         _s = {"win32": "7aadad6a50aa5c40cfcb20f9478c92f6030360a3424bc262ce383dc1e97fb86a", "darwin": "00d3e980ab3c3c39a9df1069b406f4e5013b97394988f66d8356d4d7d05f011c", "linux": "083fb25467068f5840865f961baede2fe563d48f28a750ff1ee4eac1ff5f5756"}
         sha256 = _s[sys.platform]
-        downpath = os.path.join(BIN_DIRECTORY, _n[sys.platform])
+        downpath = os.path.join("tmp", _n[sys.platform])
 
         c_print(g_i18n.CLI_20261208_190802.format(url, downpath))
         download_file(url, downpath, sha256)
@@ -551,7 +551,7 @@ def require_pg_ctl(ask_if_not_exist: bool = False) -> str:
         url = base + _n[sys.platform]
         _s = {"win32": "3022aacafe4af228f1c8c04032c2e6408501e0f3e5184d1cacced10a61d5172f", "darwin": "f02f3df4dc99f1805151fa88e75a07e4802a1b13b865cd100c76f1880e8e3fa7"}
         sha256 = _s[sys.platform]
-        downpath = os.path.join(BIN_DIRECTORY, _n[sys.platform])
+        downpath = os.path.join("tmp", _n[sys.platform])
 
         c_print(g_i18n.CLI_20261208_190802.format(url, downpath))
         download_file(url, downpath, sha256)
@@ -665,6 +665,25 @@ def pg_ctl_stop(pgdata: str, stopped_ok: bool = True) -> None:
     run_subprocess(cmd)
 
 
+def pg_drop_database(dbname: str, port: int) -> None:
+    """
+    Drop the database if it exists.
+
+    :param dbname: Database to drop
+    :param port: Port of the running postgres server
+
+    --if-exists     Do not error if the database does not exist
+    --force         Terminate existing connections before dropping
+    --username      Connect as this user
+    """
+    logger.info(f"Drop database if exists. {dbname}")
+
+    cmd = [str(Path(require_pg_ctl()).with_stem("psql")), "-U", "postgres", 
+           "-p", str(port), "-d", "postgres",
+           "-c", f'DROP DATABASE IF EXISTS "{dbname}" WITH (FORCE)']
+    run_subprocess(cmd)
+
+
 def pg_restore_dump(dmp_file: str, port: int) -> None:
     """
     Restore a dump file into PostgreSQL.
@@ -679,7 +698,7 @@ def pg_restore_dump(dmp_file: str, port: int) -> None:
     logger.info(f"Restore dump. {dmp_file, port}")
 
     cmd = [str(Path(require_pg_ctl()).with_stem("pg_restore")), "-U", "postgres", 
-           "-p", str(port), "-d", "postgres", dmp_file]
+           "-p", str(port), "-d", "postgres", "--create", dmp_file]
     run_subprocess(cmd)
 
 

@@ -43,7 +43,7 @@ if __name__ == "__main__":
     if not (sys.stdin is not None and sys.stdin.isatty()):
         raise RuntimeError("Must run in terminal.")
 
-    if check_updatable() and update():
+    if not executable.suffix == ".py" and check_updatable() and update():
         sys.exit(0)
 
     titles, operations = list(title2operation.keys()), list(title2operation.values())

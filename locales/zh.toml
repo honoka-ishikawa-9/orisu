@@ -236,9 +236,9 @@ CLI_20260307_103501 = '''
         artist 页面，例如：https://vgmdb.net/artist/46
         搜索页面，例如：https://vgmdb.net/search?q=Yosuga+no+Sora&type=
     [cyan bold]支持的 MusicBrainz url[/]
-        artist 页面，例如：https://beta.musicbrainz.org/artist/f960979c-fc79-4cef-8cf5-fda334e11445
-        release 页面，例如：https://beta.musicbrainz.org/release/47956ed3-7052-404b-a36f-973db7631974
-        release-group 页面，例如：https://beta.musicbrainz.org/release-group/4762eae1-09d8-4552-bf4c-95d87c992576
+        artist 页面，例如：https://musicbrainz.org/artist/f960979c-fc79-4cef-8cf5-fda334e11445
+        release 页面，例如：https://musicbrainz.org/release/47956ed3-7052-404b-a36f-973db7631974
+        release-group 页面，例如：https://musicbrainz.org/release-group/4762eae1-09d8-4552-bf4c-95d87c992576
         series 页面，例如：
     [cyan bold]支持的 同人音楽info url[/]
         artist 页面，例如：https://www.dojin-music.info/artist/370
@@ -280,10 +280,32 @@ CLI_20260811_083100 = '''
 CLI_20260307_106988 = '已获得 curl 信息。'
 CLI_20260307_103504 = '总共获取 {} 个专辑元数据。'
 CLI_20260307_103506 = '请确认 是否开始补全来自于 VGMDB 的 {} 个专辑元数据'
-CLI_20260307_103444 = '没有本地 MusicBrainz 数据库，无法补全来自于 VGMDB 的专辑元数据。'
-CLI_20260331_075205 = '已补全来自于 VGMDB 的 {} 个专辑元数据，总共 {} 个。'
 CLI_20260307_103789 = '请填写配置文件中的 lastfm_api_key 。{}'
 CLI_20260307_103505 = '已保存 {} 个专辑元数据至 {} 。'
+
+# === src\workbench\scrape_metadata\_patch_vgmdb_albums.py ===
+
+CLI_20260307_103444 = '没有本地 MusicBrainz 数据库，无法补全来自于 VGMDB 的专辑元数据。'
+CLI_20260331_075205 = '已补全来自于 VGMDB 的 {} 个专辑元数据，总共 {} 个。'
+
+# === src\workbench\scrape_metadata\_require_album_db.py ===
+
+CLI_20261209_091905 = '当前 {} 数据库版本：{}'
+CLI_20261209_091906 = '最新 {} 数据库版本：{}'
+CLI_20261209_091907 = '请确认 是否下载最新版本'
+CLI_20261209_091908 = '''
+请确认 是否创建本地 {} 数据库
+需要花费 10~30 分钟。创建完成后将会提高抓取速度。
+'''
+CLI_20261209_091900 = '''
+下载 {}
+至 {}
+（如果下载缓慢，可以手动下载文件至指定位置。）
+'''
+CLI_20261209_091901 = '✅️ 下载完成。'
+CLI_20261209_091903 = '✅️ 已删除旧数据库。 {}'
+CLI_20261209_091902 = '正在导入 {} 数据库...'
+CLI_20261209_091904 = '导入 {} 数据库完成，版本： {}'
 
 
 # =============================================================================

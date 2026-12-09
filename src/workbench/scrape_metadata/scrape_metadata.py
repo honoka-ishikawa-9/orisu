@@ -1,28 +1,21 @@
-import os
 import itertools
 from datetime import datetime
 from pathlib import Path
 
-from src.core.basemodel_similarity import date_str_to_int, extract_track_titles
 from src.core.basemodels import Album
 from src.core.console import c_print, c_ask, with_track
 from src.core.i18n import g_i18n
 from src.core.settings import g_settings, save_g_settings
 from src.core.storage import dump_albums_to_toml, load_albums_from_toml
 from src.utils import read_clipboard
-from src.external import is_pgdata_inited, require_initdb, require_pg_ctl
-from src.workbench._common import interactively_match_albums
-from src.workbench.scrape_metadata.album_database import AlbumDatabase
+from src.workbench.scrape_metadata._require_album_db import _require_album_db
+from src.workbench.scrape_metadata._patch_vgmdb_albums import _patch_vgmdb_albums
 from src.scrapers import (VGMdbScraper, MusicBrainzScraper, DojinMusicInfoScraper, LastFMScraper,
                           QQMusicScraper, NeteaseCloudMusicScraper, AppleMusicScraper, VocaDBScraper,
                           SpotifyScraper, AmzazonMusicScraper)
 
-OPERATION_TITLE = g_i18n.CLI_20260307_103500
 
-ALBUM_DB_PGDATA = os.path.abspath("./database/album_{dbname}")
-DOUJINMUSICINFO_PORT = 55434
-VGMDB_PORT = 55436
-MUSICBRAINZ_PORT = 55437
+OPERATION_TITLE = g_i18n.CLI_20260307_103500
 
 
 def _scrape_vgmdb(urls: list[str], existing_albums: list[Album]) -> list[Album]:
@@ -56,9 +49,7 @@ def _scrape_vgmdb(urls: list[str], existing_albums: list[Album]) -> list[Album]:
     if not a_ids:
         return []
 
-    database, pgdata = None, ALBUM_DB_PGDATA.format(dbname=VGMdbScraper.NAME)
-    if is_pgdata_inited(pgdata):
-        database = AlbumDatabase(pgdata, VGMDB_PORT, VGMdbScraper.NAME)
+    database = _require_album_db(VGMdbScraper.NAME)
 
     new_albums = []
     for a_id in with_track(a_ids, desc=f"scrape {scraper.NAME}"):
@@ -72,43 +63,8 @@ def _scrape_vgmdb(urls: list[str], existing_albums: list[Album]) -> list[Album]:
     return new_albums
 
 
-def _patch_vgmdb_albums(albums: list[Album]) -> None:
-    pgdata = ALBUM_DB_PGDATA.format(dbname=MusicBrainzScraper.NAME)
-    if not is_pgdata_inited(pgdata):
-        c_print(g_i18n.CLI_20260307_103444)
-        return
-
-    database = AlbumDatabase(pgdata, MUSICBRAINZ_PORT, MusicBrainzScraper.NAME)
-
-    similars = []
-
-    for a in with_track(albums, desc="search similar"):
-        filter_params = [None, a.catalognumber, a.date, a.album, date_str_to_int(a.date), len(a.tracks), None, None]
-        order_params = [a.catalognumber, a.album, extract_track_titles(a), None]
-        #  when catalognumber is the same， track count can be different
-        tmp = database.select_albums(*[p if int(b) else None for p, b in zip(filter_params, "01000000")], *order_params)
-        tmp += database.select_albums(*[p if int(b) else None for p, b in zip(filter_params, "00100100")], *order_params) or \
-            database.select_albums(*[p if int(b) else None for p, b in zip(filter_params, "00001100")], *order_params)
-        similars.append(tmp)
-
-    a2candidates = {a: cs for a, cs in zip(albums, similars)}
-    matched = interactively_match_albums(a2candidates)
-
-    for a1, j in matched.items():
-        a2 = a2candidates[a1][j]
-        for field in ["catalognumber", "date", "album"]:
-            if not getattr(a1, field) and getattr(a2, field):
-                setattr(a1, field, getattr(a2, field))
-        if a2.tracks:
-            a1.tracks = a2.tracks
-        a1.links = a1.links + a2.links
-
-    c_print(g_i18n.CLI_20260331_075205.format(len(matched), len(albums)))
-    database.close()
-
-
 def _scrape_musicbrainz(urls: list[str], existing_albums: list[Album]) -> list[Album]:
-    urls = [u for u in urls if u.startswith(MusicBrainzScraper.PAGE_ROOT_URL) or u.startswith(MusicBrainzScraper.PAGE_ROOT_URL)]
+    urls = [u for u in urls if u.startswith(MusicBrainzScraper.PAGE_ROOT_URL) or u.startswith(MusicBrainzScraper.BETA_PAGE_ROOT_URL)]
     if not urls:
         return []
 
@@ -131,9 +87,7 @@ def _scrape_musicbrainz(urls: list[str], existing_albums: list[Album]) -> list[A
     if not r_ids:
         return []
 
-    database, pgdata = None, ALBUM_DB_PGDATA.format(dbname=MusicBrainzScraper.NAME)
-    if is_pgdata_inited(pgdata):
-        database = AlbumDatabase(pgdata, MUSICBRAINZ_PORT, MusicBrainzScraper.NAME)
+    database = _require_album_db(MusicBrainzScraper.NAME)
 
     new_albums = []
     for r_id in with_track(r_ids, desc=f"scrape {scraper.NAME}"):
@@ -176,9 +130,7 @@ def _scrape_dojinmusicinfo(urls: list[str], existing_albums: list[Album]) -> lis
     if not cd_ids:
         return []
 
-    database, pgdata = None, ALBUM_DB_PGDATA.format(dbname=DojinMusicInfoScraper.NAME)
-    if is_pgdata_inited(pgdata):
-        database = AlbumDatabase(pgdata, DOUJINMUSICINFO_PORT, DojinMusicInfoScraper.NAME)
+    database = _require_album_db(DojinMusicInfoScraper.NAME)
 
     new_albums = []
     for cd_id in with_track(cd_ids, desc=f"scrape {scraper.NAME}"):
@@ -401,9 +353,6 @@ def _scrape_vocadb(urls: list[str], existing_albums: list[Album]) -> list[Album]
 
 
 def scrape_metadata():
-    require_pg_ctl(ask_if_not_exist=True)
-    require_initdb(ask_if_not_exist=True)
-
     input_urls = c_ask(g_i18n.CLI_20260307_103501, return_type=str, markup=True)
     input_path = c_ask(g_i18n.CLI_20260307_103502, default=Path("./tmp"), return_type=Path)
 

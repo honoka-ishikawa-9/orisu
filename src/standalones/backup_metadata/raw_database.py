@@ -18,8 +18,18 @@ class RawDatabase:
     """
 
     def __init__(self, pgdata: str, port: int, dbname: str, auto_create: bool = True) -> None:
+        """
+        :param pgdata: 
+        :param port: 
+        :param dbname: 
+        :param auto_create: if True and not connect to postgres, will auto create the database and raw table
+        """
+
         init_pgdata(pgdata, port=port)
         pg_ctl_start(pgdata)
+
+        if dbname == "postgres":
+            return
 
         # create database
         _conn = psycopg.connect(user="postgres", dbname="postgres", port=port)

@@ -1,3 +1,4 @@
+import re
 import uncurl
 
 from src.core.basemodels import Album, Track
@@ -14,12 +15,19 @@ class AmzazonMusicScraper(_Scraper):
 
     def __init__(self, curl_command: str) -> None:
         """
-        :param curl_command: single line curl (bash) command
+        :param curl_command: curl (bash) command
         """
         super().__init__()
+        curl_command = curl_command.replace("\\", "").replace("\n", " ")
         context = uncurl.parse_context(curl_command)
-        self.headers, self.cookies = context.headers, context.cookies
-        self.headers.pop("cookie", None)
+
+        m = re.search(r"-b '([^']*)'", curl_command)
+        if not m:
+            raise RuntimeError("Not found '-b cookie'.")
+        cookie_str = m.group(1).strip()
+        context.headers["Cookie"] = cookie_str
+
+        self.headers = context.headers
 
     def get_album_ids_by_artist_id(self, artist_id: str) -> set[str]:
         logger.info(f"Will get artist. {artist_id}")
@@ -48,7 +56,7 @@ class AmzazonMusicScraper(_Scraper):
         page = 1
 
         while True:
-            resp = self._scraper_post(url, json=payload, headers=self.headers, cookies=self.cookies).json()
+            resp = self._scraper_post(url, json=payload, headers=self.headers).json()
             a_ids = [a["node"]["id"] for a in resp["data"]["artist"]["releases"]["edges"]]
             album_ids.update(a_ids)
             logger.info(f"page {page} has {len(a_ids)} album ids.")
@@ -89,7 +97,7 @@ class AmzazonMusicScraper(_Scraper):
             }
         }
 
-        resp = self._scraper_post(url, json=payload, headers=self.headers, cookies=self.cookies).json()
+        resp = self._scraper_post(url, json=payload, headers=self.headers).json()
 
         tracks = [Track(tracknumber=t["node"]["trackNumber"], title=t["node"]["title"], artist=",".join(a["node"]["name"] for a in t["node"]["contributingArtists"]["edges"])) 
                   for t in resp["data"]["album"]["tracksConnection"]["edges"]]
