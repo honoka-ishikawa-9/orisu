@@ -374,13 +374,18 @@ def download_file(url: str, dst_file: str, sha256: str = "") -> None:
             resp.raise_for_status()
             total_size = int(resp.headers.get("Content-Length") or 0)
 
+            # return if file exist
+            if dst_file.is_file() and dst_file.stat().st_size == total_size \
+                and (not sha256 or compute_file_sha256(dst_file).lower() == sha256.lower()):
+                return
+
             columns = [TextColumn("[bold blue]{task.fields[filename]}"), BarColumn(), 
                     DownloadColumn(), TransferSpeedColumn(), TimeRemainingColumn()]
 
             with Progress(*columns, transient=True) as progress:
                 task_id = progress.add_task("download", filename=dst_file.name, total=total_size if total_size > 0 else None)
                 with open(tmp_path, "wb") as f:
-                    for chunk in resp.iter_content(chunk_size=64*1024):
+                    for chunk in resp.iter_content(chunk_size=1*1024*1024):
                         if chunk:
                             f.write(chunk)
                             progress.update(task_id, advance=len(chunk))

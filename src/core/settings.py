@@ -12,6 +12,8 @@ from cattrs import Converter
 from pathlib import Path
 
 
+BIN_DIRECTORY = os.path.abspath("./bin")
+
 SETTINGS_FILE = Path("./settings.json").absolute()
 
 _LOG_LEVELS = (logging.DEBUG, logging.INFO, logging.WARNING)
@@ -40,7 +42,8 @@ class _Settings:
     cov_country: str = field(default="jp", validator=validators.instance_of(str))
 
     log_level: int = field(default=logging.INFO, validator=validators.in_(_LOG_LEVELS))
-    album_stemname_fmt: str = field(default="[{catalognumber}] [{date}] {album} [{trackcounts}]", validator=validators.in_(_ALBUM_STEMNAME_FMTS))
+    album_stemname_fmt: str = field(default="[{catalognumber}] [{date}] {album} [{trackcounts}]", 
+                                    validator=validators.in_(_ALBUM_STEMNAME_FMTS))
 
     ffmpeg_bin_path: str = field(default="", validator=validators.instance_of(str), converter=empty_if_not_file)
     pngquant_bin_path: str = field(default="", validator=validators.instance_of(str), converter=empty_if_not_file)
@@ -79,13 +82,23 @@ def _load_settings() -> _Settings:
         print(f"Failed to parse settings file. {e}")
         return _Settings()
 
-    # if external dependency already installed on the system
+    # detect if external dependency are already installed on the system
     if not settings.sevenz_bin_path:
         settings.sevenz_bin_path = shutil.which("7z") or shutil.which("7zz") or ""
     if not settings.sevenz_bin_path and sys.platform == "win32":
         settings.sevenz_bin_path = "C:/Program Files/7-Zip/7z.exe"
     if not settings.pngquant_bin_path:
         settings.pngquant_bin_path = shutil.which("pngquant") or ""
+    if not settings.ffmpeg_bin_path:
+        settings.pngquant_bin_path = shutil.which("ffmpeg") or ""
+
+    # detect if external dependency are in BIN_DIRECTORY
+    if not settings.pngquant_bin_path:
+        settings.pngquant_bin_path = os.path.join(BIN_DIRECTORY, "pngquant.exe" if sys.platform == "win32" else "pngquant")
+    if not settings.ffmpeg_bin_path:
+        os.path.join(BIN_DIRECTORY, "ffmpeg.exe" if sys.platform == "win32" else "ffmpeg")
+    if not settings.pgctl_bin_path:
+        os.path.join(BIN_DIRECTORY, "postgresql", "bin", "pg_ctl.exe" if sys.platform == "win32" else "pg_ctl")
 
     return settings
 

@@ -9,11 +9,8 @@ from typing import Optional, Union
 from src.core.console import c_ask, c_print
 from src.core.i18n import g_i18n
 from src.core.logger import logger
-from src.core.settings import g_settings, save_g_settings
+from src.core.settings import g_settings, save_g_settings, BIN_DIRECTORY
 from src.utils import download_file
-
-
-BIN_DIRECTORY = os.path.abspath("./bin")
 
 
 def run_subprocess(cmd: list[str], stdout=subprocess.PIPE, stderr=subprocess.PIPE, 
@@ -541,7 +538,7 @@ def require_pg_ctl(ask_if_not_exist: bool = False) -> str:
 
     # download or ask
     if sys.platform in ["win32", "darwin"] \
-        and c_ask(g_i18n.CLI_20261208_190800.format("PostgreSQL"), choices=["Y", "N"], default="Y") == "Y":
+        and c_ask(g_i18n.CLI_20261208_190800.format("PostgreSQL 19.0"), choices=["Y", "N"], default="Y") == "Y":
         require_7z(ask_if_not_exist=True)
 
         base = "https://github.com/honoka-ishikawa-9/orisu/releases/download/external-dependency-release/"
@@ -568,24 +565,10 @@ def require_pg_ctl(ask_if_not_exist: bool = False) -> str:
     else:
         p = ""
         while not (p and os.path.isfile(p)):
-            p = c_ask(g_i18n.CLI_20261208_190801.format("pg_ctl")).strip(" '\"")
+            p = c_ask(g_i18n.CLI_20261208_190801.format("PostgreSQL 19.0 pg_ctl")).strip(" '\"")
 
     g_settings.pgctl_bin_path = p
     save_g_settings()
-    return p
-
-
-def require_initdb(ask_if_not_exist: bool = False) -> str:
-    """
-    :return p: binary filepath
-    :raise FileNotFoundError: if binary file not exist and not `ask_if_not_exist`
-    """
-    x = require_pg_ctl(ask_if_not_exist)
-    p = str(Path(x).with_stem("initdb"))
-
-    if not os.path.isfile(p):
-        raise FileNotFoundError("PostgreSQL initdb executable not found.")
-
     return p
 
 
@@ -627,9 +610,9 @@ def init_pgdata(pgdata: str, port: Optional[int] = None, inited_ok: bool = True)
 
     logger.info(f"Init pgdata. {pgdata}")
 
-    cmd = [require_initdb(), "--auth=trust", "--encoding=UTF8", "--no-locale", "--nosync", 
-           "--username=postgres", "-D", pgdata]
-    run_subprocess(cmd, encoding="utf-8")
+    cmd = [str(Path(require_pg_ctl()).with_stem("initdb")), "--auth=trust", "--encoding=UTF8", "--no-locale", 
+           "--nosync", "--username=postgres", "-D", pgdata]
+    run_subprocess(cmd)
 
     if port:
         with Path(pgdata, "postgresql.conf").open("a", encoding="utf-8") as f:
@@ -654,7 +637,7 @@ def pg_ctl_start(pgdata: str, started_ok: bool = True) -> None:
 
     cmd = [require_pg_ctl(), "--silent", "-D", pgdata, "start"]
     # don't let postgres process inherit the output pipeline
-    run_subprocess(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, encoding="utf-8")
+    run_subprocess(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def pg_ctl_stop(pgdata: str, stopped_ok: bool = True) -> None:
@@ -674,7 +657,25 @@ def pg_ctl_stop(pgdata: str, stopped_ok: bool = True) -> None:
     logger.info(f"Stop postgres. {pgdata}")
 
     cmd = [require_pg_ctl(), "--silent", "-D", pgdata, "stop"]
-    run_subprocess(cmd, encoding="utf-8")
+    run_subprocess(cmd)
+
+
+def pg_restore_dump(dmp_file: str, port: int) -> None:
+    """
+    Restore a dump file into PostgreSQL.
+
+    :param dump_path: 
+    :param port: Port of the running postgres server
+    """
+    dmp_file = os.path.abspath(dmp_file)
+    if not os.path.isfile(dmp_file):
+        raise RuntimeError(f"Dump file not found. {dmp_file}")
+
+    logger.info(f"Restore dump. {dmp_file, port}")
+
+    cmd = [str(Path(require_pg_ctl()).with_stem("pg_restore")), "-U", "postgres", 
+           "-p", str(port), "-d", "postgres", dmp_file]
+    run_subprocess(cmd)
 
 
 # =============================================================================
