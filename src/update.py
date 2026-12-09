@@ -66,8 +66,8 @@ def update() -> bool:
         return False
 
     _, download_url = _get_latest_version()
-    asset_file = Path("tmp", download_url.split("/")[-1])
-    c_print(g_i18n.CLI_20261201205307.format(download_url, asset_file.absolute()))
+    asset_file = Path("tmp", download_url.split("/")[-1]).absolute()
+    c_print(g_i18n.CLI_20261201205307.format(download_url, asset_file))
     download_file(download_url, asset_file)
     c_print(g_i18n.CLI_20261201205356)
 

@@ -377,6 +377,7 @@ def download_file(url: str, dst_file: str, sha256: str = "") -> None:
             # return if file exist
             if dst_file.is_file() and dst_file.stat().st_size == total_size \
                 and (not sha256 or compute_file_sha256(dst_file).lower() == sha256.lower()):
+                tmp_path.is_file() and tmp_path.unlink()
                 return
 
             columns = [TextColumn("[bold blue]{task.fields[filename]}"), BarColumn(), 
