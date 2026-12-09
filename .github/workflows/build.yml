@@ -103,7 +103,7 @@ jobs:
         cp -R assets/. pyinstaller/dist/orisu/_internal/_assets/
         cp -R locales/. pyinstaller/dist/orisu/_internal/_locales/
 
-    - name: Trim Pyinstaller dist
+    - name: Trim Pyinstaller dist (Windows)
       if: runner.os == 'Windows'
       shell: pwsh
       run: |
@@ -125,6 +125,26 @@ jobs:
             Write-Host "Skip (not found): $path"
           }
         }
+
+    - name: Trim Pyinstaller dist (macOS)
+      if: runner.os == 'macOS'
+      shell: bash
+      run: |
+        base="pyinstaller/dist/orisu/_internal/PySide6/Qt/lib"
+        targets=(
+          "QtPdf.framework"
+          "QtQuick.framework"
+          "QtQml.framework"
+        )
+        for item in "${targets[@]}"; do
+          path="$base/$item"
+          if [ -e "$path" ]; then
+            rm -rf "$path"
+            echo "Removed: $path"
+          else
+            echo "Skip (not found): $path"
+          fi
+        done
 
     - name: Package (Windows)
       if: runner.os == 'Windows'
