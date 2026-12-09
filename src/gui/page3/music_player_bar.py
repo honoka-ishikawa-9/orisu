@@ -5,6 +5,7 @@ from PySide6.QtWidgets import (QWidget, QSlider, QLabel, QPushButton, QHBoxLayou
                                QStyle, )
 from typing import Optional
 
+from src.constants import ASSETS_DIRECTORY
 from src.core.i18n import g_i18n
 from src.core.settings import g_settings
 from src.gui.color_theme import BUTTON_QSS
@@ -36,18 +37,18 @@ class MusicPlayerBar(QWidget):
         self.time_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.time_label.setFixedSize(fh * 6, fh * 1.5)
 
-        self.next_btn = QPushButton(QIcon(f"{app_context.ASSETS_DIRECTORY}/{g_settings.ui_color_theme}/play_next.png"), "")
+        self.next_btn = QPushButton(QIcon(f"{ASSETS_DIRECTORY}/{g_settings.ui_color_theme}/play_next.png"), "")
         self.next_btn.setToolTip(g_i18n.UI_20260101_112222)
         self.next_btn.setFixedSize(fh * 1.5, fh * 1.5)
         self.next_btn.setIconSize(self.next_btn.size())
 
-        self.prev_btn = QPushButton(QIcon(f"{app_context.ASSETS_DIRECTORY}/{g_settings.ui_color_theme}/play_prev.png"), "")
+        self.prev_btn = QPushButton(QIcon(f"{ASSETS_DIRECTORY}/{g_settings.ui_color_theme}/play_prev.png"), "")
         self.prev_btn.setToolTip(g_i18n.UI_20260101_112224)
         self.prev_btn.setFixedSize(fh * 1.5, fh * 1.5)
         self.prev_btn.setIconSize(self.prev_btn.size())
 
-        self.play_btn_icons = [QIcon(f"{app_context.ASSETS_DIRECTORY}/{g_settings.ui_color_theme}/play.png"), 
-                               QIcon(f"{app_context.ASSETS_DIRECTORY}/{g_settings.ui_color_theme}/pause.png")]
+        self.play_btn_icons = [QIcon(f"{ASSETS_DIRECTORY}/{g_settings.ui_color_theme}/play.png"), 
+                               QIcon(f"{ASSETS_DIRECTORY}/{g_settings.ui_color_theme}/pause.png")]
         self.play_btn = QPushButton()
         self.play_btn.setToolTip(g_i18n.UI_20260101_112225)
         self.play_btn.setIcon(self.play_btn_icons[0])

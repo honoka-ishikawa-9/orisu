@@ -1,6 +1,5 @@
 import filecmp
 import json
-import os
 import mmh3
 import sys
 import shutil
@@ -8,15 +7,9 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-executable = Path(sys.argv[0]).resolve()
-
-# if run as the main program
-# change the current working directory and append path for import
-if __name__ == "__main__":
-    sys.path[0] = os.environ["PYTHONPATH"] = str(Path(__file__).parent.parent.parent)
-    os.chdir(Path(__file__).parent.parent.parent)
-else:
-    os.chdir(executable.parent)
+# append path for import
+if __name__ == "__main__" and Path(sys.argv[0]).suffix.lower() == ".py":
+    sys.path[0] = str(Path(__file__).parent.parent.parent)
 
 from src.core.console import c_print, c_ask, with_track
 from src.core.i18n import g_i18n

@@ -1,9 +1,6 @@
-import re
-import uncurl
-
 from src.core.basemodels import Album, Track
 from src.core.logger import logger
-from src.scrapers._scraper import _Scraper
+from src.scrapers._scraper import _Scraper, extract_headers_of_curl
 
 
 class AmzazonMusicScraper(_Scraper):
@@ -18,16 +15,7 @@ class AmzazonMusicScraper(_Scraper):
         :param curl_command: curl (bash) command
         """
         super().__init__()
-        curl_command = curl_command.replace("\\", "").replace("\n", " ")
-        context = uncurl.parse_context(curl_command)
-
-        m = re.search(r"-b '([^']*)'", curl_command)
-        if not m:
-            raise RuntimeError("Not found '-b cookie'.")
-        cookie_str = m.group(1).strip()
-        context.headers["Cookie"] = cookie_str
-
-        self.headers = context.headers
+        self.headers = extract_headers_of_curl(curl_command)
 
     def get_album_ids_by_artist_id(self, artist_id: str) -> set[str]:
         logger.info(f"Will get artist. {artist_id}")

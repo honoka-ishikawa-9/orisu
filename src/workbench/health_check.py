@@ -7,17 +7,11 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-executable = Path(sys.argv[0]).resolve()
+# append path for import
+if __name__ == "__main__" and Path(sys.argv[0]).suffix.lower() == ".py":
+    sys.path[0] = str(Path(__file__).parent.parent.parent)
 
-# if run as the main program
-# change the current working directory and append path for import
-if __name__ == "__main__":
-    if executable.suffix == ".py":
-        sys.path[0] = os.environ["PYTHONPATH"] = str(Path(__file__).parent.parent.parent)
-        os.chdir(Path(__file__).parent.parent.parent)
-    else:
-        os.chdir(executable.parent)
-
+from src.constants import TMP_DIRECTORY
 from src.core.console import c_print, c_ask, create_progress, with_track
 from src.core.i18n import g_i18n
 from src.core.kanban import Kanban, cached_arch_stats
@@ -26,7 +20,7 @@ from src.core.storage import MAX_COVER_FILESIZE, ARCHIVE_EXTS
 from src.external import compress_png_file, read_archive, add_to_archive, require_7z, require_winrar, \
     require_pngquant, require_ffmpeg
 from src.utils import read_keyboard
-from src.core.logger import init_logger
+from src.core.logger import set_logger
 
 
 def _build_archive_cache() -> None:
@@ -184,7 +178,7 @@ def health_check() -> tuple[bool, Kanban]:
 
 
 if __name__ == "__main__":
-    init_logger("health_check", g_settings.log_level)
+    set_logger("health_check", g_settings.log_level)
 
     # must in a terminal
     if not (sys.stdin is not None and sys.stdin.isatty()):
@@ -192,8 +186,8 @@ if __name__ == "__main__":
 
     _, kanban = health_check()
 
-    Path("tmp").mkdir(exist_ok=True, parents=True)
-    Path("tmp/kanban").write_bytes(pickle.dumps(kanban))
+    TMP_DIRECTORY.mkdir(exist_ok=True, parents=True)
+    Path(TMP_DIRECTORY, "kanban").write_bytes(pickle.dumps(kanban))
     sys.exit(0)
 
 

@@ -5,6 +5,7 @@ from PySide6.QtGui import QShortcut, QIcon
 from PySide6.QtWidgets import QGridLayout, QLineEdit, QDialog, QWidget, QPushButton
 from typing import Optional
 
+from src.constants import ASSETS_DIRECTORY
 from src.core.i18n import g_i18n
 from src.gui.page_search.repo_table_view import RepoTableView
 from src.gui.app_context import app_context
@@ -34,7 +35,7 @@ class PageSearchDialog(QDialog):
         self.author_field.setPlaceholderText(g_i18n.UI_20261203_113506)
         grid_layout.addWidget(self.author_field, 0, 2, 1, 1)
 
-        self.repo_btn = QPushButton(QIcon(f"{app_context.ASSETS_DIRECTORY}/github.png"), "", parent=self)
+        self.repo_btn = QPushButton(QIcon(f"{ASSETS_DIRECTORY}/github.png"), "", parent=self)
         self.repo_btn.setToolTip(g_i18n.UI_20261203_113507)
         self.repo_btn.setFixedSize(fh*1.5, fh*1.5)
         self.repo_btn.setIconSize(self.repo_btn.size())

@@ -1,6 +1,7 @@
 import itertools
 from concurrent.futures import ThreadPoolExecutor
 
+from src.constants import DATABASE_DIRECTORY
 from src.standalones.backup_metadata.raw_database import RawDatabase
 from src.workbench.scrape_metadata.album_database import AlbumDatabase
 from src.workbench.scrape_metadata.scrape_metadata import DOUJINMUSICINFO_PORT, ALBUM_DB_PGDATA
@@ -54,7 +55,7 @@ def _raw_to_album(raw_db: RawDatabase, album_db: AlbumDatabase) -> None:
 
 
 if __name__ == "__main__":
-    raw_db = RawDatabase(f"database/raw_{DojinMusicInfoScraper.NAME}", 55433, DojinMusicInfoScraper.NAME)
+    raw_db = RawDatabase(f"{DATABASE_DIRECTORY}/raw_{DojinMusicInfoScraper.NAME}", 55433, DojinMusicInfoScraper.NAME)
     _download_pages(raw_db)
 
     album_db = AlbumDatabase(ALBUM_DB_PGDATA.format(dbname=DojinMusicInfoScraper.NAME), DOUJINMUSICINFO_PORT, DojinMusicInfoScraper.NAME)

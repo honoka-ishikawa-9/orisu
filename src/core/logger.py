@@ -7,8 +7,9 @@ from datetime import datetime
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
+from src.constants import LOG_DIRECTORY
 
-_LOG_DIRECTORY = os.path.abspath("log")
+
 _MAX_LOG_FILE_SIZE = 10 * 1024 * 1024
 _LOG_FMT = "[%(asctime)s][%(levelname)s] %(message)s [%(funcName)s, %(filename)s, line %(lineno)d][process %(process)d, thread %(thread)d]"
 
@@ -41,13 +42,13 @@ class _CompressedRotatingFileHandler(RotatingFileHandler):
 logger = logging.getLogger("orisu")
 
 
-def init_logger(name: str = "orisu", level: int = logging.INFO) -> None:
+def set_logger(name: str = "orisu", level: int = logging.INFO) -> None:
     global logger
 
     logger.setLevel(level)
 
-    os.makedirs(_LOG_DIRECTORY, exist_ok=True)
-    logfile = os.path.join(_LOG_DIRECTORY, f"{name}.log")
+    os.makedirs(LOG_DIRECTORY, exist_ok=True)
+    logfile = os.path.join(LOG_DIRECTORY, f"{name}.log")
     handler = _CompressedRotatingFileHandler(filename=logfile, mode="a", encoding="utf-8",
                                              maxBytes=_MAX_LOG_FILE_SIZE)
     handler.setFormatter(logging.Formatter(_LOG_FMT))
@@ -56,5 +57,5 @@ def init_logger(name: str = "orisu", level: int = logging.INFO) -> None:
     logger.addHandler(handler)
 
 
-init_logger()
+set_logger()
 

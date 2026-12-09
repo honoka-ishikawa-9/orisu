@@ -16,16 +16,7 @@ from src.core.kanban import Kanban, ThemeKanban, AlbumKanban
 from src.gui.helpers import with_busy_cursor
 
 
-executable = Path(sys.argv[0]).resolve()
-
-
 class _AppContext(QObject):
-
-    if executable.suffix == ".py":
-        ASSETS_DIRECTORY = os.path.abspath("assets")
-    else:
-        ASSETS_DIRECTORY = os.path.abspath("_internal/_assets")
-
     kanban_changed = Signal()
     pinned_tk_changed = Signal()
     pinned_ak_changed = Signal()

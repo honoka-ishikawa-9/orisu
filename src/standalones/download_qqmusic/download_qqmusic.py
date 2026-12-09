@@ -1,4 +1,3 @@
-import os
 import sys
 import requests
 from concurrent.futures import ThreadPoolExecutor
@@ -6,21 +5,15 @@ from pathlib import Path
 from pathlib import Path
 from typing import Literal
 
-executable = Path(sys.argv[0]).resolve()
+# append path for import
+if __name__ == "__main__" and Path(sys.argv[0]).suffix.lower() == ".py":
+    sys.path[0] = str(Path(__file__).parent.parent.parent.parent)
 
-# if run as the main program
-# change the current working directory and append path for import
-if __name__ == "__main__":
-    if executable.suffix == ".py":
-        sys.path[0] = os.environ["PYTHONPATH"] = str(Path(__file__).parent.parent.parent.parent)
-        os.chdir(Path(__file__).parent.parent.parent.parent)
-    else:
-        os.chdir(executable.parent)
-
+from src.constants import TMP_DIRECTORY
 from src.core.console import c_ask, with_track, console, create_progress
 from src.core.i18n import g_i18n
 from src.core.settings import g_settings, save_g_settings
-from src.core.logger import init_logger, logger
+from src.core.logger import set_logger, logger
 from src.core.storage import album_stemname, track_stemnames
 from src.standalones.download_qqmusic.shiqianjiang_music_source import handle_get_music_url
 from src.scrapers import QQMusicScraper, NeteaseCloudMusicScraper
@@ -117,7 +110,7 @@ def _process_one_song(source: Literal["tx", "wy", "kg"], song_info: str, quality
 
 def download_music():
     input_urls = c_ask(g_i18n.CLI_20261102_202800, return_type=str, markup=True)
-    save_dir = c_ask(g_i18n.CLI_20261102_202801, default=Path("tmp"), return_type=Path)
+    save_dir = c_ask(g_i18n.CLI_20261102_202801, default=TMP_DIRECTORY, return_type=Path)
     if not g_settings.shiqianjiang_api_key:
         g_settings.shiqianjiang_api_key = c_ask(g_i18n.CLI_20261102_202802)
         save_g_settings()
@@ -129,6 +122,6 @@ def download_music():
 
 
 if __name__ == "__main__":
-    init_logger("download_music", g_settings.log_level)
+    set_logger("download_music", g_settings.log_level)
 
     download_music()

@@ -33,7 +33,6 @@ def c_print(obj: object, end: str = "\n", markup: bool = False) -> None:
     :param obj: 
     :param end: 
     :param markup: Enable markup.
-
     """
     if isinstance(obj, (tuple, list, dict)):
         s = json.dumps(obj, indent=4, ensure_ascii=False)

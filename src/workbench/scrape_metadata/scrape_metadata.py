@@ -2,6 +2,7 @@ import itertools
 from datetime import datetime
 from pathlib import Path
 
+from src.constants import TMP_DIRECTORY
 from src.core.basemodels import Album
 from src.core.console import c_print, c_ask, with_track
 from src.core.i18n import g_i18n
@@ -354,7 +355,7 @@ def _scrape_vocadb(urls: list[str], existing_albums: list[Album]) -> list[Album]
 
 def scrape_metadata():
     input_urls = c_ask(g_i18n.CLI_20260307_103501, return_type=str, markup=True)
-    input_path = c_ask(g_i18n.CLI_20260307_103502, default=Path("tmp"), return_type=Path)
+    input_path = c_ask(g_i18n.CLI_20260307_103502, default=TMP_DIRECTORY, return_type=Path)
 
     if input_path.is_file():
         metadata_file = input_path

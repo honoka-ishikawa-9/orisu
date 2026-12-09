@@ -1,9 +1,23 @@
+import re
 from typing import Literal
 
 import requests
+import uncurl
 
 from src.core.cache import g_request_cache, _make_key
 from src.utils import retry, RateLimiter
+
+
+def extract_headers_of_curl(curl_command: str) -> dict:
+    curl_command = curl_command.replace("\\", "").replace("\n", " ")
+    context = uncurl.parse_context(curl_command)
+
+    m = re.search(r"-b '([^']*)'", curl_command)
+    if not m:
+        raise RuntimeError("Not found '-b cookie'.")
+    cookie_str = m.group(1).strip()
+    context.headers["Cookie"] = cookie_str
+    return context.headers
 
 
 class _Scraper:

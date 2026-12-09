@@ -1,38 +1,35 @@
-import os
 import pickle
 import subprocess
 import sys
 from pathlib import Path
 
-executable = Path(sys.argv[0]).resolve()
-
-# if run as the main program
-# change the current working directory and append path for import
-if __name__ == "__main__":
-    if executable.suffix == ".py":
-        sys.path[0] = os.environ["PYTHONPATH"] = str(executable.parent.parent.parent)
-        os.chdir(Path(__file__).parent.parent.parent)
-    else:
-        os.chdir(executable.parent)
+# append path for import
+if __name__ == "__main__" and Path(sys.argv[0]).suffix.lower() == ".py":
+    sys.path[0] = str(Path(__file__).parent.parent.parent)
 
 from PySide6.QtWidgets import QApplication
 from PySide6.QtGui import QIcon
 
+from src.constants import ASSETS_DIRECTORY, TMP_DIRECTORY, IS_RUN_FROM_SOURCE
 from src.core.settings import g_settings
-from src.core.logger import init_logger
+from src.core.logger import set_logger
 from src.gui.main_window_notify import init_notifier
 from src.gui.main_window import MainWindow
 from src.gui.color_theme import current_theme
 from src.gui.app_context import app_context
 from src.gui.settings_window import SettingsWindow
 from src.workbench.health_check import health_check
+from src.update import start_check_update_thread
 
 
 if __name__ == "__main__":
-    init_logger("kanban", g_settings.log_level)
+    set_logger("kanban", g_settings.log_level)
+
+    if not IS_RUN_FROM_SOURCE:
+        start_check_update_thread()
 
     app = QApplication([])
-    app.setWindowIcon(QIcon(f"{app_context.ASSETS_DIRECTORY}/icon.png"))
+    app.setWindowIcon(QIcon(f"{ASSETS_DIRECTORY}/icon.png"))
 
     QApplication.setStyle("Fusion")
 
@@ -53,14 +50,14 @@ if __name__ == "__main__":
         sys.exit(0)
 
     # load kanban
-    if executable.suffix == ".py":
+    if IS_RUN_FROM_SOURCE:
         _, _kanban = health_check()
     else:
-        health_check_path = "health_check.exe" if sys.platform == "win32" else "health_check"
-        process = subprocess.run([health_check_path])
+        from src.constants import HEALTH_CHECK_BINARY
+        process = subprocess.run([str(HEALTH_CHECK_BINARY)])
         if process.returncode == 0:
-            _kanban = pickle.loads(Path("tmp/kanban").read_bytes())
-            Path("tmp/kanban").unlink()
+            _kanban = pickle.loads(Path(TMP_DIRECTORY, "kanban").read_bytes())
+            Path(TMP_DIRECTORY, "kanban").unlink()
         else:
             # health_check raise exception,
             # or maybe user manually close the cli

@@ -9,12 +9,9 @@ import shutil
 import sys
 from attrs import define, field, validators, fields
 from cattrs import Converter
-from pathlib import Path
 
+from src.constants import BIN_DIRECTORY, SETTINGS_FILE
 
-BIN_DIRECTORY = os.path.abspath("bin")
-
-SETTINGS_FILE = Path("settings.json").absolute()
 
 _LOG_LEVELS = (logging.DEBUG, logging.INFO, logging.WARNING)
 _LANGUAGES = ("en", "zh", "ja", "ko", "es", "fr", "de", "it", "pt", "ru")

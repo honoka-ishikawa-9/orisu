@@ -1,21 +1,14 @@
-import os
 import sys
 import traceback
 from pathlib import Path
 
-executable = Path(sys.argv[0]).resolve()
+# append path for import
+if __name__ == "__main__" and Path(sys.argv[0]).suffix.lower() == ".py":
+    sys.path[0] = str(Path(__file__).parent.parent.parent)
 
-# if run as the main program
-# change the current working directory and append path for import
-if __name__ == "__main__":
-    if executable.suffix == ".py":
-        sys.path[0] = os.environ["PYTHONPATH"] = str(Path(__file__).parent.parent.parent)
-        os.chdir(Path(__file__).parent.parent.parent)
-    else:
-        os.chdir(executable.parent)
-
+from src.constants import IS_RUN_FROM_SOURCE
 from src.core.console import c_ask, c_print, console, UserInputInterrupt
-from src.core.logger import init_logger, logger
+from src.core.logger import set_logger, logger
 from src.core.settings import g_settings
 from src.update import start_check_update_thread
 
@@ -38,13 +31,13 @@ title2operation[OPERATION_TITLE] = archive_albums
 
 
 if __name__ == "__main__":
-    init_logger("workbench", g_settings.log_level)
+    set_logger("workbench", g_settings.log_level)
 
     # must in a terminal
     if not (sys.stdin is not None and sys.stdin.isatty()):
         raise RuntimeError("Must run in terminal.")
 
-    if not executable.suffix == ".py":
+    if not IS_RUN_FROM_SOURCE:
         start_check_update_thread()
 
     titles, operations = list(title2operation.keys()), list(title2operation.values())

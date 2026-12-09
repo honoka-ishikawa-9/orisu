@@ -3,13 +3,11 @@ import json
 import re
 
 from lxml import etree
-import uncurl
 
 from src.core.basemodels import Album, Disc, Track
-from src.core.exception import OngakuException
 from src.core.logger import logger
 from src.scrapers._common import split_multi_disc_album
-from src.scrapers._scraper import _Scraper
+from src.scrapers._scraper import _Scraper, extract_headers_of_curl
 
 
 class VGMdbScraper(_Scraper):
@@ -26,16 +24,7 @@ class VGMdbScraper(_Scraper):
         :param curl_command: curl (bash) command
         """
         super().__init__()
-        curl_command = curl_command.replace("\\", "").replace("\n", " ")
-        context = uncurl.parse_context(curl_command)
-
-        m = re.search(r"-b '([^']*)'", curl_command)
-        if not m:
-            raise RuntimeError("Not found '-b cookie'.")
-        cookie_str = m.group(1).strip()
-        context.headers["Cookie"] = cookie_str
-
-        self.headers = context.headers
+        self.headers = extract_headers_of_curl(curl_command)
 
     def _get_page_content(self, url: str) -> str:
         """
@@ -48,7 +37,7 @@ class VGMdbScraper(_Scraper):
         if keyword not in resp.text:
             logger.error(f"Response page not contain keyword. {url}")
             logger.debug(resp.text)
-            raise OngakuException("cookies invalid.")
+            raise RuntimeError("cookies invalid.")
 
         return resp.text
 
@@ -184,7 +173,7 @@ class VGMdbScraper(_Scraper):
         logger.info(list(e.tag for e in elements))
         # elements 奇数个 或者 奇数位不是 span 或者 偶数位不是 table
         if len(elements) & 1 or any(e.tag != "table" for e in elements[1::2]) or any(e.tag != "span" for e in elements[::2]):
-            raise OngakuException("Failed to parse tracklist span.")
+            raise RuntimeError("Failed to parse tracklist span.")
 
         discs = []
         for i, (span, table) in enumerate(itertools.batched(elements, 2)):

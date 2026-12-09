@@ -4,6 +4,7 @@ from PySide6.QtWidgets import QWidget, QGridLayout, QLineEdit, QMenu
 from pathlib import Path
 from typing import Literal, Optional
 
+from src.constants import TMP_DIRECTORY
 from src.core.basemodels import TrackMark
 from src.core.i18n import g_i18n
 from src.core.kanban import ResourceState
@@ -162,7 +163,7 @@ class Page3Widget(QWidget):
             return
 
         data = app_context.pinned_tk.album_kanbans[i].read_path_bytes(app_context.pinned_tk.album_kanbans[i].track_paths[j])
-        tmpfile = Path("tmp/kanban_playing.wav")
+        tmpfile = Path(TMP_DIRECTORY, "kanban_playing.wav")
         convert_audio_bytes_to_wav(data, outfile=tmpfile)
         self.music_player_bar.set_media(tmpfile)
 

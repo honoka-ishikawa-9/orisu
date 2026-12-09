@@ -13,26 +13,29 @@ from src.core.console import c_ask, create_progress
 from src.scrapers.musicbrainz_scraper import MusicBrainzScraper
 
 
-def _read_musicbrainz_tar_dump(tar_file ) -> Generator[str, None, None]:
+def _read_musicbrainz_tar_dump(tar_file: Path) -> Generator[str, None, None]:
     """
     --force-local   archive file is local even if it has a colon (Windows path has colon)
     -x              extract files from an archive
     -O              extract files to standard output
     -f              use archive file or device ARCHIVE
     """
-    _tar_exe = with_persistent_cache(c_ask, "Please input tar executable full path", return_type=Path)
+    _tar_exe: Path = with_persistent_cache(c_ask, "Please input tar executable full path", return_type=Path)
+    
+    old_curdir = os.curdir
+    # let tar exe resolve its dependency
     os.chdir(_tar_exe.parent)
-    _tar_exe = str(_tar_exe)
-    tar_file = str(tar_file)
-    x = os.path.basename(tar_file).split(".")[0]
-    cmd = [_tar_exe]
+    x = tar_file.name.split(".")[0]
+    cmd = [str(_tar_exe)]
     if sys.platform == "win32":
         cmd.append("--force-local")
-    cmd.extend(["-xOf", tar_file, f"mbdump/{x}"])
+    cmd.extend(["-xOf", str(tar_file.absolute()), f"mbdump/{x}"])
     process = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding="utf-8")
 
     for line in process.stdout:
         yield line
+
+    os.chdir(old_curdir)
 
 
 def _release_to_albums(recordings: dict, release: dict) -> list[Album]:

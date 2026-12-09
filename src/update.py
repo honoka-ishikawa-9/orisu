@@ -1,4 +1,3 @@
-import os
 import platform
 import sys
 from datetime import datetime
@@ -9,20 +8,14 @@ import subprocess
 
 import requests
 
-executable = Path(sys.argv[0]).resolve()
-
-# if run as the main program
-# change the current working directory and append path for import
-if __name__ == "__main__":
-    if executable.suffix == ".py":
-        sys.path[0] = os.environ["PYTHONPATH"] = str(Path(__file__).parent.parent)
-        os.chdir(Path(__file__).parent.parent)
-    else:
-        os.chdir(executable.parent)
+# append path for import
+if __name__ == "__main__" and Path(sys.argv[0]).suffix.lower() == ".py":
+    sys.path[0] = str(Path(__file__).parent.parent)
 
 from src.core.console import c_ask, c_print
 from src.core.i18n import g_i18n
-from src.core.settings import SETTINGS_FILE
+from src.constants import SETTINGS_FILE, CACHES_DIRECTORY, LOG_DIRECTORY, \
+    DATABASE_DIRECTORY, TMP_DIRECTORY, IS_RUN_FROM_SOURCE
 from src.version import __version__
 from src.utils import read_keyboard, download_file
 from src.standalones.hardlink_copy import _hardlink_copy_dir
@@ -32,7 +25,8 @@ from src.external import require_7z, _extract_7z
 @cache
 def _get_latest_version() -> tuple[str, str]:
     try:
-        resp = requests.get("https://github.com/honoka-ishikawa-9/orisu/releases/latest", allow_redirects=True, timeout=10)
+        resp = requests.get("https://github.com/honoka-ishikawa-9/orisu/releases/latest", 
+                            allow_redirects=True, timeout=10)
     except Exception:
         return "", ""
     final_url = resp.url
@@ -52,15 +46,15 @@ def start_check_update_thread() -> None:
     Start a daemon thread to check update.
     """
     # if run in code, no effect
-    if executable.suffix == ".py":
+    if IS_RUN_FROM_SOURCE:
         return
 
     def _job() -> None:
         latest_version, _ = _get_latest_version()
         if not latest_version or __version__ == latest_version:
             return
-        update_exe = "update.exe" if sys.platform == "win32" else "update"
-        subprocess.run([update_exe])
+        from src.constants import UPDATE_BINARY
+        subprocess.run([str(UPDATE_BINARY)])
 
     t = Thread(target=_job, daemon=True)
     t.start()
@@ -82,28 +76,36 @@ def update() -> bool:
         return False
 
     _, download_url = _get_latest_version()
-    asset_file = Path("tmp", download_url.split("/")[-1]).absolute()
-    c_print(g_i18n.CLI_20261201205307.format(download_url, asset_file))
-    download_file(download_url, asset_file)
+    downpath = Path(TMP_DIRECTORY, download_url.split("/")[-1]).absolute()
+    c_print(g_i18n.CLI_20261201205307.format(download_url, downpath))
+    download_file(download_url, downpath)
     c_print(g_i18n.CLI_20261201205356)
 
-    dst_dir = executable.parent.parent / asset_file.stem
-    if dst_dir.is_dir():
-        dst_dir = dst_dir.with_name(dst_dir.name + datetime.now().strftime("%Y%m%d-%H%M%S"))
+    if IS_RUN_FROM_SOURCE:
+        from src.constants import _PROJECT
+        now_dir = _PROJECT
+    else:
+        from src.constants import _INTERNAL
+        now_dir = _INTERNAL.parent
+
+    new_dir = now_dir.parent / downpath.stem
+
+    if new_dir.is_dir():
+        new_dir = new_dir.with_name(new_dir.name + datetime.now().strftime("%Y%m%d-%H%M%S"))
+
     require_7z(ask_if_not_exist=True)
-    _extract_7z(asset_file, dst_dir)
-    asset_file.unlink()
-    c_print(g_i18n.CLI_20261201205308.format(dst_dir))
+    _extract_7z(downpath, new_dir)
+    downpath.unlink()
+    c_print(g_i18n.CLI_20261201205308.format(new_dir))
 
     c_print(g_i18n.CLI_20261201205303)
-    for directory in ("caches", "database", "log", "tmp"):
-        src_dir = executable.parent / directory
-        if src_dir.is_dir():
-            _hardlink_copy_dir(src_dir, dst_dir / directory)
+    for d in (CACHES_DIRECTORY, DATABASE_DIRECTORY, TMP_DIRECTORY, LOG_DIRECTORY):
+        if d.is_dir():
+            _hardlink_copy_dir(d, new_dir / d.name)
 
-    SETTINGS_FILE.is_file() and SETTINGS_FILE.hardlink_to(Path(dst_dir, "settings.json"))
+    SETTINGS_FILE.is_file() and SETTINGS_FILE.hardlink_to(Path(new_dir, SETTINGS_FILE.name))
 
-    c_print(g_i18n.CLI_20261201205304.format(dst_dir, executable.parent))
+    c_print(g_i18n.CLI_20261201205304.format(new_dir, now_dir))
     c_print(g_i18n.CLI_20261201205305)
     read_keyboard()
     return True

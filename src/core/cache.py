@@ -7,9 +7,11 @@ import os
 from diskcache import Cache
 from typing import Callable, Any
 
-CACHE_DIRECTORY = os.path.abspath("caches/cache")
+from src.constants import CACHES_DIRECTORY
 
-REQUESTS_CACHE_DIRECTORY = os.path.abspath("caches/request_cache")
+CACHE_DIRECTORY = os.path.join(CACHES_DIRECTORY, "cache")
+
+REQUESTS_CACHE_DIRECTORY = os.path.join(CACHES_DIRECTORY, "request_cache")
 
 # diskcache settings
 # https://grantjenks.com/docs/diskcache/api.html#constants
