@@ -15,9 +15,6 @@ from src.external import compress_png_file
 from src.utils import convert_to_png, PILLOW_IMG_EXTS
 
 
-OPERATION_TITLE = g_i18n.CLI_20251204_190036
-
-
 def _shelve_one_audio(src_audio: Path, ak: AlbumKanban, i: int, replace_same: bool) -> None:
     os.makedirs(ak.album_dir, exist_ok=True)
 

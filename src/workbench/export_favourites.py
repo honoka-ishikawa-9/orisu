@@ -15,8 +15,6 @@ from src.external import calculate_archive_audio_md5, calculate_audio_md5
 from src.workbench.health_check import health_check
 from src.utils import write_audio_tags, read_audio_tags, read_audio_cover
 
-OPERATION_TITLE = g_i18n.CLI_20251204_194420
-
 
 cached_calculate_audio_md5 = lambda a: with_persistent_cache(calculate_audio_md5, os.path.normpath(a), 
                                                              extra_key=os.stat(a).st_mtime)

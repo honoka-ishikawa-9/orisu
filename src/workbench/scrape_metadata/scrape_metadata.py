@@ -16,9 +16,6 @@ from src.scrapers import (VGMdbScraper, MusicBrainzScraper, DojinMusicInfoScrape
                           SpotifyScraper, AmzazonMusicScraper)
 
 
-OPERATION_TITLE = g_i18n.CLI_20260307_103500
-
-
 def _scrape_vgmdb(urls: list[str], existing_albums: list[Album]) -> list[Album]:
     urls = [u for u in urls if u.startswith(VGMdbScraper.ROOT_URL)]
     if not urls:

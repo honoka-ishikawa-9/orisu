@@ -10,25 +10,13 @@ from src.constants import IS_RUN_FROM_SOURCE
 from src.console import c_ask, c_print, console, UserInputInterrupt
 from src.infra.logger import set_logger, logger
 from src.infra.settings import g_settings
-from src.infra.i18n import set_g_i18n
+from src.infra.i18n import set_g_i18n, g_i18n
 from src.update import start_check_update_thread
-
-title2operation = {}
-
-from src.workbench.scrape_metadata.scrape_metadata import OPERATION_TITLE, scrape_metadata
-title2operation[OPERATION_TITLE] = scrape_metadata
-
-from src.workbench.merge_albums import OPERATION_TITLE, merge_albums
-title2operation[OPERATION_TITLE] = merge_albums
-
-from src.workbench.shelve_audios import OPERATION_TITLE, shelve_audios
-title2operation[OPERATION_TITLE] = shelve_audios
-
-from src.workbench.export_favourites import OPERATION_TITLE, export_favourites
-title2operation[OPERATION_TITLE] = export_favourites
-
-from src.workbench.archive_albums import OPERATION_TITLE, archive_albums
-title2operation[OPERATION_TITLE] = archive_albums
+from src.workbench.scrape_metadata.scrape_metadata import scrape_metadata
+from src.workbench.merge_albums import merge_albums
+from src.workbench.shelve_audios import shelve_audios
+from src.workbench.export_favourites import export_favourites
+from src.workbench.archive_albums import archive_albums
 
 
 if __name__ == "__main__":
@@ -41,6 +29,13 @@ if __name__ == "__main__":
 
     if not IS_RUN_FROM_SOURCE:
         start_check_update_thread()
+
+    title2operation = {}
+    title2operation[g_i18n.CLI_20260307_103500] = scrape_metadata
+    title2operation[g_i18n.CLI_20260409_140000] = merge_albums
+    title2operation[g_i18n.CLI_20251204_190036] = shelve_audios
+    title2operation[g_i18n.CLI_20251204_194420] = export_favourites
+    title2operation[g_i18n.CLI_20251221_202001] = archive_albums
 
     titles, operations = list(title2operation.keys()), list(title2operation.values())
 

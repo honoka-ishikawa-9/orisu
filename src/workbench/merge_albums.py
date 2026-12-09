@@ -10,8 +10,6 @@ from src.infra.i18n import g_i18n
 from src.core.storage import dump_albums_to_toml, load_albums_from_toml
 from src.workbench._common import interactively_match_albums
 
-OPERATION_TITLE = g_i18n.CLI_20260409_140000
-
 
 def merge_albums():
     metadata_file = c_ask(g_i18n.CLI_20260409_140001, return_type=Path)

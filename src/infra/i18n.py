@@ -22,12 +22,13 @@ def _load_i18n(lang: str) -> SimpleNamespace:
     return SimpleNamespace(**data)
 
 
-g_i18n = None
+g_i18n = SimpleNamespace()
 
 
 def set_g_i18n(lang: str) -> None:
     global g_i18n
-    g_i18n = _load_i18n(lang)
+    data = _load_i18n(lang)
+    g_i18n.__dict__.update(data.__dict__)
 
 
 

@@ -9,8 +9,6 @@ from src.infra.settings import g_settings
 from src.core.storage import ARCHIVE_EXTS
 from src.external import make_archive, add_to_archive, require_winrar, require_7z
 
-OPERATION_TITLE = g_i18n.CLI_20251221_202001
-
 
 def archive_albums() -> None:
     if not g_settings.metadata_directory or not g_settings.resource_directory:
