@@ -4,23 +4,25 @@ import sys
 from datetime import datetime
 from pathlib import Path
 from functools import cache
+from threading import Thread
+import subprocess
 
 import requests
 
 executable = Path(sys.argv[0]).resolve()
 
-# change the current working directory
-# and append path for import
-if executable.suffix == ".py":
-    sys.path[0] = os.environ["PYTHONPATH"] = str(Path(__file__).parent.parent)
-    os.chdir(Path(__file__).parent.parent)
-    # fake executable path
-    executable = Path(Path(__file__).parent.parent, "fake.exe")
-else:
-    os.chdir(executable.parent)
+# if run as the main program
+# change the current working directory and append path for import
+if __name__ == "__main__":
+    if executable.suffix == ".py":
+        sys.path[0] = os.environ["PYTHONPATH"] = str(Path(__file__).parent.parent)
+        os.chdir(Path(__file__).parent.parent)
+    else:
+        os.chdir(executable.parent)
 
 from src.core.console import c_ask, c_print
 from src.core.i18n import g_i18n
+from src.core.settings import SETTINGS_FILE
 from src.version import __version__
 from src.utils import read_keyboard, download_file
 from src.standalones.hardlink_copy import _hardlink_copy_dir
@@ -30,7 +32,7 @@ from src.external import require_7z, _extract_7z
 @cache
 def _get_latest_version() -> tuple[str, str]:
     try:
-        resp = requests.get("https://github.com/honoka-ishikawa-9/orisu/releases/latest", allow_redirects=True, timeout=3)
+        resp = requests.get("https://github.com/honoka-ishikawa-9/orisu/releases/latest", allow_redirects=True, timeout=10)
     except Exception:
         return "", ""
     final_url = resp.url
@@ -45,9 +47,23 @@ def _get_latest_version() -> tuple[str, str]:
     return version, download_url
 
 
-def check_updatable() -> bool:
-    latest_version, _ = _get_latest_version()
-    return not latest_version or __version__ != latest_version
+def start_check_update_thread() -> None:
+    """
+    Start a daemon thread to check update.
+    """
+    # if run in code, no effect
+    if executable.suffix == ".py":
+        return
+
+    def _job() -> None:
+        latest_version, _ = _get_latest_version()
+        if not latest_version or __version__ == latest_version:
+            return
+        update_exe = "update.exe" if sys.platform == "win32" else "update"
+        subprocess.run([update_exe])
+
+    t = Thread(target=_job, daemon=True)
+    t.start()
 
 
 def update() -> bool:
@@ -77,7 +93,7 @@ def update() -> bool:
     require_7z(ask_if_not_exist=True)
     _extract_7z(asset_file, dst_dir)
     asset_file.unlink()
-    c_print(g_i18n.CLI_20261201205308.format(asset_file))
+    c_print(g_i18n.CLI_20261201205308.format(dst_dir))
 
     c_print(g_i18n.CLI_20261201205303)
     for directory in ("caches", "database", "log", "tmp"):
@@ -85,7 +101,7 @@ def update() -> bool:
         if src_dir.is_dir():
             _hardlink_copy_dir(src_dir, dst_dir / directory)
 
-    os.link(Path(executable.parent, "settings.json"), Path(dst_dir, "settings.json"))
+    SETTINGS_FILE.is_file() and SETTINGS_FILE.hardlink_to(Path(dst_dir, "settings.json"))
 
     c_print(g_i18n.CLI_20261201205304.format(dst_dir, executable.parent))
     c_print(g_i18n.CLI_20261201205305)
@@ -94,6 +110,11 @@ def update() -> bool:
 
 
 if __name__ == "__main__":
+
+    # must in a terminal
+    if not (sys.stdin is not None and sys.stdin.isatty()):
+        raise RuntimeError("Must run in terminal.")
+
     update()
 
 

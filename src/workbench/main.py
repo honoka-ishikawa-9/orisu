@@ -5,18 +5,19 @@ from pathlib import Path
 
 executable = Path(sys.argv[0]).resolve()
 
-# change the current working directory
-# and append path for import
-if executable.suffix == ".py":
-    sys.path[0] = os.environ["PYTHONPATH"] = str(Path(__file__).parent.parent.parent)
-    os.chdir(Path(__file__).parent.parent.parent)
-else:
-    os.chdir(executable.parent)
+# if run as the main program
+# change the current working directory and append path for import
+if __name__ == "__main__":
+    if executable.suffix == ".py":
+        sys.path[0] = os.environ["PYTHONPATH"] = str(Path(__file__).parent.parent.parent)
+        os.chdir(Path(__file__).parent.parent.parent)
+    else:
+        os.chdir(executable.parent)
 
 from src.core.console import c_ask, c_print, console, UserInputInterrupt
 from src.core.logger import init_logger, logger
 from src.core.settings import g_settings
-from src.update import check_updatable, update
+from src.update import start_check_update_thread
 
 title2operation = {}
 
@@ -43,8 +44,8 @@ if __name__ == "__main__":
     if not (sys.stdin is not None and sys.stdin.isatty()):
         raise RuntimeError("Must run in terminal.")
 
-    if not executable.suffix == ".py" and check_updatable() and update():
-        sys.exit(0)
+    if not executable.suffix == ".py":
+        start_check_update_thread()
 
     titles, operations = list(title2operation.keys()), list(title2operation.values())
 

@@ -6,19 +6,19 @@ from pathlib import Path
 
 executable = Path(sys.argv[0]).resolve()
 
-# change the current working directory
-# and append path for import
-if executable.suffix == ".py":
-    sys.path[0] = os.environ["PYTHONPATH"] = str(executable.parent.parent.parent)
-    os.chdir(Path(__file__).parent.parent.parent)
-else:
-    os.chdir(executable.parent)
+# if run as the main program
+# change the current working directory and append path for import
+if __name__ == "__main__":
+    if executable.suffix == ".py":
+        sys.path[0] = os.environ["PYTHONPATH"] = str(executable.parent.parent.parent)
+        os.chdir(Path(__file__).parent.parent.parent)
+    else:
+        os.chdir(executable.parent)
 
 from PySide6.QtWidgets import QApplication
 from PySide6.QtGui import QIcon
 
 from src.core.settings import g_settings
-from src.core.kanban import Kanban
 from src.core.logger import init_logger
 from src.gui.main_window_notify import init_notifier
 from src.gui.main_window import MainWindow
@@ -56,17 +56,14 @@ if __name__ == "__main__":
     if executable.suffix == ".py":
         _, _kanban = health_check()
     else:
-        health_check_path = "health_check.exe" if sys.platform.startswith("win") else "health_check"
+        health_check_path = "health_check.exe" if sys.platform == "win32" else "health_check"
         process = subprocess.run([health_check_path])
         if process.returncode == 0:
-            # health_check passed
-            _kanban = pickle.loads(Path("./tmp/kanban").read_bytes())
-            Path("./tmp/kanban").unlink()
-        elif process.returncode == 2:
-            # health_check not passed
-            _kanban = Kanban(g_settings.metadata_directory, g_settings.resource_directory)
+            _kanban = pickle.loads(Path("tmp/kanban").read_bytes())
+            Path("tmp/kanban").unlink()
         else:
-            # health_check raise exception
+            # health_check raise exception,
+            # or maybe user manually close the cli
             sys.exit(0)
 
     main_window = MainWindow()

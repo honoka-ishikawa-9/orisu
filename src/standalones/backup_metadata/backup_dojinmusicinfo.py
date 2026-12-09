@@ -54,7 +54,7 @@ def _raw_to_album(raw_db: RawDatabase, album_db: AlbumDatabase) -> None:
 
 
 if __name__ == "__main__":
-    raw_db = RawDatabase(f"./database/raw_{DojinMusicInfoScraper.NAME}", 55433, DojinMusicInfoScraper.NAME)
+    raw_db = RawDatabase(f"database/raw_{DojinMusicInfoScraper.NAME}", 55433, DojinMusicInfoScraper.NAME)
     _download_pages(raw_db)
 
     album_db = AlbumDatabase(ALBUM_DB_PGDATA.format(dbname=DojinMusicInfoScraper.NAME), DOUJINMUSICINFO_PORT, DojinMusicInfoScraper.NAME)

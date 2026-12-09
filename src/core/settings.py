@@ -12,9 +12,9 @@ from cattrs import Converter
 from pathlib import Path
 
 
-BIN_DIRECTORY = os.path.abspath("./bin")
+BIN_DIRECTORY = os.path.abspath("bin")
 
-SETTINGS_FILE = Path("./settings.json").absolute()
+SETTINGS_FILE = Path("settings.json").absolute()
 
 _LOG_LEVELS = (logging.DEBUG, logging.INFO, logging.WARNING)
 _LANGUAGES = ("en", "zh", "ja", "ko", "es", "fr", "de", "it", "pt", "ru")

@@ -10,9 +10,9 @@ from pathlib import Path
 
 executable = Path(sys.argv[0]).resolve()
 
-# change the current working directory
-# and append path for import
-if executable.suffix == ".py":
+# if run as the main program
+# change the current working directory and append path for import
+if __name__ == "__main__":
     sys.path[0] = os.environ["PYTHONPATH"] = str(Path(__file__).parent.parent.parent)
     os.chdir(Path(__file__).parent.parent.parent)
 else:

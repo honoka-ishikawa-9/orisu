@@ -8,7 +8,7 @@ from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
 
-_LOG_DIRECTORY = os.path.abspath("./log")
+_LOG_DIRECTORY = os.path.abspath("log")
 _MAX_LOG_FILE_SIZE = 10 * 1024 * 1024
 _LOG_FMT = "[%(asctime)s][%(levelname)s] %(message)s [%(funcName)s, %(filename)s, line %(lineno)d][process %(process)d, thread %(thread)d]"
 

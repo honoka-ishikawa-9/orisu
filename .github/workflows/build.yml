@@ -151,7 +151,7 @@ jobs:
       shell: pwsh
       env:
         APP_VERSION: ${{ steps.version.outputs.version }}
-      run: 7z a -t7z -mx=9 -ms=on "Orisu-Windows-$env:APP_VERSION.7z" "./pyinstaller/dist/orisu/*"
+      run: 7z a -t7z -mx=9 -ms=on "Orisu-Windows-$env:APP_VERSION.7z" "pyinstaller/dist/orisu/*"
 
     - name: Package (Linux)
       if: runner.os == 'Linux'

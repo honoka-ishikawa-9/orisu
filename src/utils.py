@@ -15,7 +15,7 @@ from pathlib import Path
 from threading import Lock
 from typing import Callable, Mapping, Any, Optional
 
-if sys.platform.startswith("win"):
+if sys.platform == "win32":
     import msvcrt
 else:
     import select
@@ -299,7 +299,7 @@ def read_keyboard() -> bytes:
     """
     Blocking to get a keyboard key.
     """
-    if sys.platform.startswith("win"):
+    if sys.platform == "win32":
         first = msvcrt.getch()
         if first in (b"\x00", b"\xe0"):
             return first + msvcrt.getch()

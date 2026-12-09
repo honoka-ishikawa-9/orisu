@@ -13,9 +13,9 @@ from src.core.settings import g_settings
 executable = Path(sys.argv[0]).resolve()
 
 if executable.suffix == ".py":
-    _LANG_DIRECTORY = os.path.abspath("./locales")
+    _LANG_DIRECTORY = os.path.abspath("locales")
 else:
-    _LANG_DIRECTORY = os.path.abspath("./_internal/_locales")
+    _LANG_DIRECTORY = os.path.abspath("_internal/_locales")
 
 
 def _load_toml(p: Path) -> dict:

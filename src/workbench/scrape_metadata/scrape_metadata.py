@@ -354,7 +354,7 @@ def _scrape_vocadb(urls: list[str], existing_albums: list[Album]) -> list[Album]
 
 def scrape_metadata():
     input_urls = c_ask(g_i18n.CLI_20260307_103501, return_type=str, markup=True)
-    input_path = c_ask(g_i18n.CLI_20260307_103502, default=Path("./tmp"), return_type=Path)
+    input_path = c_ask(g_i18n.CLI_20260307_103502, default=Path("tmp"), return_type=Path)
 
     if input_path.is_file():
         metadata_file = input_path

@@ -12,7 +12,7 @@ from src.utils import download_file
 from src.workbench.scrape_metadata.album_database import AlbumDatabase
 
 
-ALBUM_DB_PGDATA = Path("./database/album_database").absolute()
+ALBUM_DB_PGDATA = Path("database/album_database").absolute()
 ALBUM_DB_INFO_FILE = Path(ALBUM_DB_PGDATA, "album_database.json")
 ALBUM_DB_PORT = 55434
 

@@ -21,7 +21,7 @@ class UserInputInterrupt(Exception):
 
 
 def clear_screen() -> None:
-    subprocess.run("cls" if sys.platform.startswith("win") else "clear", shell=True)
+    subprocess.run("cls" if sys.platform == "win32" else "clear", shell=True)
 
 
 def c_print(obj: object, end: str = "\n", markup: bool = False) -> None:

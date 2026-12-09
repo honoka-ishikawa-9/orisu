@@ -4,13 +4,14 @@ import os
 
 executable = Path(sys.argv[0]).resolve()
 
-# change the current working directory
-# and append path for import
-if executable.suffix == ".py":
-    sys.path[0] = os.environ["PYTHONPATH"] = str(Path(__file__).parent.parent.parent)
-    os.chdir(Path(__file__).parent.parent.parent)
-else:
-    os.chdir(executable.parent)
+# if run as the main program
+# change the current working directory and append path for import
+if __name__ == "__main__":
+    if executable.suffix == ".py":
+        sys.path[0] = os.environ["PYTHONPATH"] = str(Path(__file__).parent.parent.parent)
+        os.chdir(Path(__file__).parent.parent.parent)
+    else:
+        os.chdir(executable.parent)
 
 from src.core.console import c_print, c_ask, console, clear_screen
 from src.core.i18n import g_i18n

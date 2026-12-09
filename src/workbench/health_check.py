@@ -9,13 +9,14 @@ from pathlib import Path
 
 executable = Path(sys.argv[0]).resolve()
 
-# change the current working directory
-# and append path for import
-if executable.suffix == ".py":
-    sys.path[0] = os.environ["PYTHONPATH"] = str(Path(__file__).parent.parent.parent)
-    os.chdir(Path(__file__).parent.parent.parent)
-else:
-    os.chdir(executable.parent)
+# if run as the main program
+# change the current working directory and append path for import
+if __name__ == "__main__":
+    if executable.suffix == ".py":
+        sys.path[0] = os.environ["PYTHONPATH"] = str(Path(__file__).parent.parent.parent)
+        os.chdir(Path(__file__).parent.parent.parent)
+    else:
+        os.chdir(executable.parent)
 
 from src.core.console import c_print, c_ask, create_progress, with_track
 from src.core.i18n import g_i18n
@@ -26,7 +27,6 @@ from src.external import compress_png_file, read_archive, add_to_archive, requir
     require_pngquant, require_ffmpeg
 from src.utils import read_keyboard
 from src.core.logger import init_logger
-from src.update import check_updatable, update
 
 
 def _build_archive_cache() -> None:
@@ -169,7 +169,7 @@ def health_check() -> tuple[bool, Kanban]:
 
     result = _check_cover_size(kanban) and result
     time.sleep(0.5)
-    
+
     result = _check_album_stemname_unique(kanban) and result
     time.sleep(0.5)
 
@@ -190,18 +190,11 @@ if __name__ == "__main__":
     if not (sys.stdin is not None and sys.stdin.isatty()):
         raise RuntimeError("Must run in terminal.")
 
-    if not executable.suffix == ".py" and check_updatable() and update():
-        sys.exit(0)
+    _, kanban = health_check()
 
-    result, kanban = health_check()
-    # returncode  0 if health_check passed
-    # returncode  2 if health_check not passed
-    # returncode -1 if health_check raise exception
-    if result:
-        Path("./tmp").mkdir(exist_ok=True, parents=True)
-        Path("./tmp/kanban").write_bytes(pickle.dumps(kanban))
-        sys.exit(0)
-    else:
-        sys.exit(2)
+    Path("tmp").mkdir(exist_ok=True, parents=True)
+    Path("tmp/kanban").write_bytes(pickle.dumps(kanban))
+    sys.exit(0)
+
 
 
