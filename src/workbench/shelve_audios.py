@@ -5,10 +5,10 @@ from pathlib import Path
 
 from src.constants import SETTINGS_FILE
 from src.core.basemodel_similarity import albums_assignment
-from src.core.console import c_print, c_ask, create_progress, with_track
-from src.core.i18n import g_i18n
+from src.console import c_print, c_ask, create_progress, with_track
+from src.infra.i18n import g_i18n
 from src.core.kanban import ThemeKanban, AlbumKanban, ResourceState
-from src.core.settings import g_settings
+from src.infra.settings import g_settings
 from src.core.storage import AUDIO_EXTS, COVER_FILENAME, MAX_COVER_FILESIZE
 from src.workbench._common import guess_album, guess_track, interactively_match_albums
 from src.external import compress_png_file

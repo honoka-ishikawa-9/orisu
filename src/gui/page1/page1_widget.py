@@ -5,7 +5,7 @@ from humanize import naturalsize
 from typing import Optional
 
 from src.core.basemodels import TrackMark
-from src.core.i18n import g_i18n
+from src.infra.i18n import g_i18n
 from src.core.kanban import ResourceState
 from src.gui.app_context import app_context
 from src.gui.main_window_notify import show_dialog_msg, show_dialog_long_msg

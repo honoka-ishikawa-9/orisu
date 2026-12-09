@@ -12,15 +12,15 @@ if __name__ == "__main__" and Path(sys.argv[0]).suffix.lower() == ".py":
     sys.path[0] = str(Path(__file__).parent.parent.parent)
 
 from src.constants import TMP_DIRECTORY
-from src.core.console import c_print, c_ask, create_progress, with_track
-from src.core.i18n import g_i18n
+from src.console import c_print, c_ask, create_progress, with_track
+from src.infra.i18n import g_i18n
 from src.core.kanban import Kanban, cached_arch_stats
-from src.core.settings import g_settings
+from src.infra.settings import g_settings
 from src.core.storage import MAX_COVER_FILESIZE, ARCHIVE_EXTS
 from src.external import compress_png_file, read_archive, add_to_archive, require_7z, require_winrar, \
     require_pngquant, require_ffmpeg
 from src.utils import read_keyboard
-from src.core.logger import set_logger
+from src.infra.logger import set_logger
 
 
 def _build_archive_cache() -> None:

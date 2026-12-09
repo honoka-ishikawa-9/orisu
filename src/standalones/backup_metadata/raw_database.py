@@ -2,7 +2,7 @@ import psycopg
 import time
 from psycopg.rows import tuple_row
 
-from src.core.logger import logger
+from src.infra.logger import logger
 from src.external import init_pgdata, pg_ctl_start
 
 

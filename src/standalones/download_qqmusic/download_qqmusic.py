@@ -10,10 +10,10 @@ if __name__ == "__main__" and Path(sys.argv[0]).suffix.lower() == ".py":
     sys.path[0] = str(Path(__file__).parent.parent.parent.parent)
 
 from src.constants import TMP_DIRECTORY
-from src.core.console import c_ask, with_track, console, create_progress
-from src.core.i18n import g_i18n
-from src.core.settings import g_settings, save_g_settings
-from src.core.logger import set_logger, logger
+from src.console import c_ask, with_track, console, create_progress
+from src.infra.i18n import g_i18n, set_g_i18n
+from src.infra.settings import g_settings, save_g_settings
+from src.infra.logger import set_logger, logger
 from src.core.storage import album_stemname, track_stemnames
 from src.standalones.download_qqmusic.shiqianjiang_music_source import handle_get_music_url
 from src.scrapers import QQMusicScraper, NeteaseCloudMusicScraper
@@ -123,5 +123,6 @@ def download_music():
 
 if __name__ == "__main__":
     set_logger("download_music", g_settings.log_level)
+    set_g_i18n(g_settings.language)
 
     download_music()

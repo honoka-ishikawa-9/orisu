@@ -5,8 +5,8 @@ from typing import Optional
 import requests
 
 from src.constants import DATABASE_DIRECTORY, TMP_DIRECTORY
-from src.core.console import c_print, c_ask
-from src.core.i18n import g_i18n
+from src.console import c_print, c_ask
+from src.infra.i18n import g_i18n
 from src.external import init_pgdata, pg_ctl_start, pg_drop_database, pg_restore_dump, \
     require_pg_ctl, pg_ctl_stop
 from src.utils import download_file

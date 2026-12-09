@@ -6,8 +6,8 @@ from PySide6.QtWidgets import (QWidget, QSlider, QLabel, QPushButton, QHBoxLayou
 from typing import Optional
 
 from src.constants import ASSETS_DIRECTORY
-from src.core.i18n import g_i18n
-from src.core.settings import g_settings
+from src.infra.i18n import g_i18n
+from src.infra.settings import g_settings
 from src.gui.color_theme import BUTTON_QSS
 from src.gui.app_context import app_context
 

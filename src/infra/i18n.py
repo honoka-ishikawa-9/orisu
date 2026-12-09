@@ -2,14 +2,11 @@
 Multi Languages Message Module.
 """
 
-import os
 import rtoml
-import sys
 from pathlib import Path
 from types import SimpleNamespace
 
 from src.constants import LOCALES_DIRECTORY
-from src.core.settings import g_settings
 
 
 def _load_toml(p: Path) -> dict:
@@ -25,7 +22,14 @@ def _load_i18n(lang: str) -> SimpleNamespace:
     return SimpleNamespace(**data)
 
 
-g_i18n = _load_i18n(g_settings.language)
+g_i18n = None
+
+
+def set_g_i18n(lang: str) -> None:
+    global g_i18n
+    g_i18n = _load_i18n(lang)
+
+
 
 
 

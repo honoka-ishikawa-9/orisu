@@ -8,7 +8,7 @@ from PySide6.QtWidgets import (QFrame, QStyledItemDelegate, QWidget,
 from pathlib import Path
 from typing import Any, Optional, Union
 
-from src.core.i18n import g_i18n
+from src.infra.i18n import g_i18n
 from src.external import open_in_explorer
 from src.gui.app_context import app_context
 from src.gui.color_theme import current_theme

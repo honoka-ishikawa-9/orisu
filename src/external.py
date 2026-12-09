@@ -7,10 +7,10 @@ import zipfile
 from typing import Optional, Union
 
 from src.constants import BIN_DIRECTORY, TMP_DIRECTORY
-from src.core.console import c_ask, c_print
-from src.core.i18n import g_i18n
-from src.core.logger import logger
-from src.core.settings import g_settings, save_g_settings
+from src.console import c_ask, c_print
+from src.infra.i18n import g_i18n
+from src.infra.logger import logger
+from src.infra.settings import g_settings, save_g_settings
 from src.utils import download_file
 
 

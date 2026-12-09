@@ -1,7 +1,7 @@
 from PySide6.QtGui import QPalette, QColor
 from PySide6.QtWidgets import QApplication
 
-from src.core.settings import g_settings
+from src.infra.settings import g_settings
 
 BUTTON_QSS = """
 QPushButton {{

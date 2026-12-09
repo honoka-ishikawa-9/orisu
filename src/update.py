@@ -1,5 +1,7 @@
 import platform
 import sys
+import os
+import shutil
 from datetime import datetime
 from pathlib import Path
 from functools import cache
@@ -12,13 +14,12 @@ import requests
 if __name__ == "__main__" and Path(sys.argv[0]).suffix.lower() == ".py":
     sys.path[0] = str(Path(__file__).parent.parent)
 
-from src.core.console import c_ask, c_print
-from src.core.i18n import g_i18n
+from src.console import c_ask, c_print
+from src.infra.i18n import g_i18n
 from src.constants import SETTINGS_FILE, CACHES_DIRECTORY, LOG_DIRECTORY, \
     DATABASE_DIRECTORY, TMP_DIRECTORY, IS_RUN_FROM_SOURCE
 from src.version import __version__
 from src.utils import read_keyboard, download_file
-from src.standalones.hardlink_copy import _hardlink_copy_dir
 from src.external import require_7z, _extract_7z
 
 
@@ -101,7 +102,7 @@ def update() -> bool:
     c_print(g_i18n.CLI_20261201205303)
     for d in (CACHES_DIRECTORY, DATABASE_DIRECTORY, TMP_DIRECTORY, LOG_DIRECTORY):
         if d.is_dir():
-            _hardlink_copy_dir(d, new_dir / d.name)
+            shutil.copytree(d, new_dir / d.name, copy_function=os.link)
 
     SETTINGS_FILE.is_file() and SETTINGS_FILE.hardlink_to(Path(new_dir, SETTINGS_FILE.name))
 

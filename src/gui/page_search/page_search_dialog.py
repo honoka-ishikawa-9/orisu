@@ -6,7 +6,7 @@ from PySide6.QtWidgets import QGridLayout, QLineEdit, QDialog, QWidget, QPushBut
 from typing import Optional
 
 from src.constants import ASSETS_DIRECTORY
-from src.core.i18n import g_i18n
+from src.infra.i18n import g_i18n
 from src.gui.page_search.repo_table_view import RepoTableView
 from src.gui.app_context import app_context
 

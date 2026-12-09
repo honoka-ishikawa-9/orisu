@@ -2,10 +2,10 @@ import os
 from pathlib import Path
 
 from src.constants import SETTINGS_FILE
-from src.core.console import c_print, c_ask
-from src.core.i18n import g_i18n
+from src.console import c_print, c_ask
+from src.infra.i18n import g_i18n
 from src.core.kanban import Kanban, ThemeKanban
-from src.core.settings import g_settings
+from src.infra.settings import g_settings
 from src.core.storage import ARCHIVE_EXTS
 from src.external import make_archive, add_to_archive, require_winrar, require_7z
 

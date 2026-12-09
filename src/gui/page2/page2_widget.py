@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Optional
 
 from src.core.basemodel_similarity import tracks_assignment
-from src.core.i18n import g_i18n
+from src.infra.i18n import g_i18n
 from src.core.kanban import AlbumKanban
 from src.core.storage import COVER_FILENAME, AUDIO_EXTS, track_stemnames, MAX_COVER_FILESIZE, album_stemname
 from src.external import compress_png_file

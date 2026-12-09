@@ -6,8 +6,7 @@ from src.standalones.backup_metadata.raw_database import RawDatabase
 from src.workbench.scrape_metadata.album_database import AlbumDatabase
 from src.workbench.scrape_metadata.scrape_metadata import VGMDB_PORT, ALBUM_DB_PGDATA
 from src.scrapers import VGMdbScraper
-from src.core.console import with_track, c_print
-from src.core.i18n import g_i18n
+from src.console import with_track, c_print
 from src.utils import read_clipboard
 
 

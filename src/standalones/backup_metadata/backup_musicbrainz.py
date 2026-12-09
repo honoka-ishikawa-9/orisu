@@ -8,8 +8,8 @@ from typing import Generator
 from src.workbench.scrape_metadata.album_database import AlbumDatabase
 from src.workbench.scrape_metadata.scrape_metadata import MUSICBRAINZ_PORT, ALBUM_DB_PGDATA
 from src.core.basemodels import Album
-from src.core.cache import with_persistent_cache
-from src.core.console import c_ask, create_progress
+from src.infra.cache import with_persistent_cache
+from src.console import c_ask, create_progress
 from src.scrapers.musicbrainz_scraper import MusicBrainzScraper
 
 

@@ -6,8 +6,8 @@ from PySide6.QtWidgets import (
 )
 from typing import Optional
 
-from src.core.i18n import g_i18n, _load_i18n
-from src.core.settings import g_settings, _LANGUAGES, \
+from src.infra.i18n import g_i18n, _load_i18n
+from src.infra.settings import g_settings, _LANGUAGES, \
     _UI_COLOR_THEMES, save_g_settings
 
 

@@ -4,7 +4,7 @@ from typing import Literal
 import requests
 import uncurl
 
-from src.core.cache import g_request_cache, _make_key
+from src.infra.cache import g_request_cache, _make_key
 from src.utils import retry, RateLimiter
 
 

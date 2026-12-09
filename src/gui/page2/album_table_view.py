@@ -9,9 +9,9 @@ from typing import Any, Optional, Union
 from urllib.parse import quote
 
 from src.core.basemodels import TrackMark
-from src.core.i18n import g_i18n
+from src.infra.i18n import g_i18n
 from src.core.kanban import ResourceState, MetadataState
-from src.core.settings import g_settings
+from src.infra.settings import g_settings
 from src.core.storage import dump_albums_to_toml
 from src.external import open_in_explorer
 from src.gui.app_context import app_context

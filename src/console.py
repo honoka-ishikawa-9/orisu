@@ -13,7 +13,8 @@ from rich.prompt import Prompt
 from typing import Optional, Any, Type, Iterable
 
 
-console = Console(record=True, log_path=False)
+# log_path=False, the output of console.log() will no longer display the caller filepath
+console = Console(log_path=False)
 
 
 class UserInputInterrupt(Exception):
@@ -26,7 +27,7 @@ def clear_screen() -> None:
 
 def c_print(obj: object, end: str = "\n", markup: bool = False) -> None:
     """
-    Similar to `Console.print`.
+    Similar to `Console.print` in `rich.prompt`.
 
     1. Print in json format if obj is (tuple, list, dict).
 
@@ -47,7 +48,7 @@ def c_ask[T](prompt: str = "",
              choices: Optional[Iterable[Any]] = None, default: Any = None, return_type: Type[T] = str, 
              markup: bool = False) -> T:
     """
-    Similar to `Prompt.ask`.
+    Similar to `Prompt.ask` in `rich.prompt`.
 
     1. Convert user's input to `return_type`.
     1. Returns `default` if user's input is not of `return_type` or not in `choices`, keep asking if `default` is `None`.

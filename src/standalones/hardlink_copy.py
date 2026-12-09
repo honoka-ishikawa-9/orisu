@@ -11,8 +11,9 @@ from pathlib import Path
 if __name__ == "__main__" and Path(sys.argv[0]).suffix.lower() == ".py":
     sys.path[0] = str(Path(__file__).parent.parent.parent)
 
-from src.core.console import c_print, c_ask, with_track
-from src.core.i18n import g_i18n
+from src.console import c_print, c_ask, with_track
+from src.infra.i18n import g_i18n, set_g_i18n
+from src.infra.settings import g_settings
 
 
 _FILENAME_INFO_FILE = "filename.json"
@@ -178,6 +179,7 @@ def hardlink_copy():
 
 
 if __name__ == "__main__":
+    set_g_i18n(g_settings.language)
 
     # must in a terminal
     if not (sys.stdin is not None and sys.stdin.isatty()):

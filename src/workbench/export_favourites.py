@@ -5,11 +5,11 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from src.core.basemodels import TrackMark
-from src.core.cache import with_persistent_cache
-from src.core.console import c_print, c_ask, create_progress, console
-from src.core.i18n import g_i18n
+from src.infra.cache import with_persistent_cache
+from src.console import c_print, c_ask, create_progress, console
+from src.infra.i18n import g_i18n
 from src.core.kanban import Kanban, MetadataState, ResourceState
-from src.core.logger import logger
+from src.infra.logger import logger
 from src.core.storage import AUDIO_EXTS
 from src.external import calculate_archive_audio_md5, calculate_audio_md5
 from src.workbench.health_check import health_check

@@ -11,7 +11,7 @@ from cattrs import Converter
 from pathlib import Path
 
 from src.core.basemodels import Album, TrackMark
-from src.core.settings import g_settings
+from src.infra.settings import g_settings
 from src.utils import legalize_filename, dump_toml
 
 # accepted audio file format

@@ -2,7 +2,7 @@ import os
 from collections import Counter
 
 from src.core.basemodels import Album, Disc
-from src.core.logger import logger
+from src.infra.logger import logger
 
 
 def expand_catno(catno: str) -> list[str]:

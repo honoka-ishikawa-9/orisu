@@ -7,9 +7,10 @@ if __name__ == "__main__" and Path(sys.argv[0]).suffix.lower() == ".py":
     sys.path[0] = str(Path(__file__).parent.parent.parent)
 
 from src.constants import IS_RUN_FROM_SOURCE
-from src.core.console import c_ask, c_print, console, UserInputInterrupt
-from src.core.logger import set_logger, logger
-from src.core.settings import g_settings
+from src.console import c_ask, c_print, console, UserInputInterrupt
+from src.infra.logger import set_logger, logger
+from src.infra.settings import g_settings
+from src.infra.i18n import set_g_i18n
 from src.update import start_check_update_thread
 
 title2operation = {}
@@ -32,6 +33,7 @@ title2operation[OPERATION_TITLE] = archive_albums
 
 if __name__ == "__main__":
     set_logger("workbench", g_settings.log_level)
+    set_g_i18n(g_settings.language)
 
     # must in a terminal
     if not (sys.stdin is not None and sys.stdin.isatty()):
@@ -51,9 +53,12 @@ if __name__ == "__main__":
         number -= 1
 
         try:
+            if number in (0, 1, 2):
+                console.record = True
             console.rule(f"{titles[number]} Start")
             func = operations[number]
             func()
+            console.record = False
         except UserInputInterrupt:
             continue
         except Exception as e:

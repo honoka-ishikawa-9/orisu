@@ -1,7 +1,7 @@
 from src.core.basemodel_similarity import date_str_to_int, extract_track_titles
 from src.core.basemodels import Album
-from src.core.console import c_print, with_track
-from src.core.i18n import g_i18n
+from src.console import c_print, with_track
+from src.infra.i18n import g_i18n
 from src.workbench._common import interactively_match_albums
 from src.workbench.scrape_metadata._require_album_db import _require_album_db
 from src.scrapers import MusicBrainzScraper

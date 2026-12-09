@@ -4,7 +4,7 @@ import requests
 import time
 import uuid
 
-from src.core.settings import g_settings
+from src.infra.settings import g_settings
 from src.utils import RateLimiter, retry
 
 API_URL = "https://source.shiqianjiang.cn/api"

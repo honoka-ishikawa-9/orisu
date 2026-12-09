@@ -12,10 +12,11 @@ from typing import Optional, Callable
 from collections import defaultdict
 
 from src.core.basemodels import Album, TrackMark
-from src.core.cache import with_persistent_cache
+from src.infra.cache import with_persistent_cache
 from src.core.storage import album_stemname, track_stemnames, dump_albums_to_toml, load_albums_from_toml, \
     COVER_FILENAME, ARCHIVE_EXTS, AUDIO_EXTS
 from src.external import read_archive, stat_archive
+
 
 cached_arch_stats: Callable[[str], dict[str, os.stat_result]] = lambda dstrar: with_persistent_cache(stat_archive, os.path.normpath(dstrar), extra_key=os.stat(dstrar).st_mtime)
 

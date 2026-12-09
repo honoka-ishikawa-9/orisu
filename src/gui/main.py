@@ -11,8 +11,9 @@ from PySide6.QtWidgets import QApplication
 from PySide6.QtGui import QIcon
 
 from src.constants import ASSETS_DIRECTORY, TMP_DIRECTORY, IS_RUN_FROM_SOURCE
-from src.core.settings import g_settings
-from src.core.logger import set_logger
+from src.infra.settings import g_settings
+from src.infra.logger import set_logger
+from src.infra.i18n import set_g_i18n
 from src.gui.main_window_notify import init_notifier
 from src.gui.main_window import MainWindow
 from src.gui.color_theme import current_theme
@@ -24,6 +25,7 @@ from src.update import start_check_update_thread
 
 if __name__ == "__main__":
     set_logger("kanban", g_settings.log_level)
+    set_g_i18n(g_settings.language)
 
     if not IS_RUN_FROM_SOURCE:
         start_check_update_thread()

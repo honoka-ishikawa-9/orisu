@@ -6,7 +6,7 @@ from PySide6.QtWidgets import QWidget, QLabel, QVBoxLayout, QSizePolicy, QMessag
 from datetime import datetime
 from typing import Literal, Optional
 
-from src.core.logger import logger
+from src.infra.logger import logger
 
 # =============================================================================
 # MainWindow's Toast Message

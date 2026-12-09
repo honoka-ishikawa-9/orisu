@@ -4,9 +4,9 @@ from pathlib import Path
 
 from src.constants import TMP_DIRECTORY
 from src.core.basemodels import Album
-from src.core.console import c_print, c_ask, with_track
-from src.core.i18n import g_i18n
-from src.core.settings import g_settings, save_g_settings
+from src.console import c_print, c_ask, with_track
+from src.infra.i18n import g_i18n
+from src.infra.settings import g_settings, save_g_settings
 from src.core.storage import dump_albums_to_toml, load_albums_from_toml
 from src.utils import read_clipboard
 from src.workbench.scrape_metadata._require_album_db import _require_album_db

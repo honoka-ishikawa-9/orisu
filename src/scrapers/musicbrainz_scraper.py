@@ -1,7 +1,7 @@
 import itertools
 
 from src.core.basemodels import Album, Disc, Track
-from src.core.logger import logger
+from src.infra.logger import logger
 from src.scrapers._common import split_multi_disc_album
 from src.scrapers._scraper import _Scraper
 

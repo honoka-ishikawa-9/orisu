@@ -9,7 +9,7 @@ from typing import Optional
 from src.core.kanban import MetadataState
 from src.gui.app_context import app_context
 from src.gui.helpers import with_busy_cursor
-from src.core.i18n import g_i18n
+from src.infra.i18n import g_i18n
 
 _TRANSPARENT = 0.0
 _TRANSLUCENT = 0.2

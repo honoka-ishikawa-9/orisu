@@ -3,8 +3,8 @@ from pathlib import Path
 
 from src.core.basemodel_similarity import calc_album_similarity
 from src.core.basemodels import Album, Track
-from src.core.console import c_print, clear_screen, console, UserInputInterrupt
-from src.core.i18n import g_i18n
+from src.console import c_print, clear_screen, console, UserInputInterrupt
+from src.infra.i18n import g_i18n
 from src.core.storage import dump_albums_to_toml, AUDIO_EXTS
 from src.utils import get_text_diff_table, read_keyboard, read_audio_tags
 

@@ -4,8 +4,8 @@ from PySide6.QtWidgets import QWidget, QPushButton, QVBoxLayout, QStackedWidget
 from typing import Optional
 
 from src.constants import ASSETS_DIRECTORY
-from src.core.i18n import g_i18n
-from src.core.settings import g_settings
+from src.infra.i18n import g_i18n
+from src.infra.settings import g_settings
 from src.gui.app_context import app_context
 from src.gui.color_theme import BUTTON_QSS
 from src.gui.helpers import with_busy_cursor

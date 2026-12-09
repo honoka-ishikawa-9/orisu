@@ -9,8 +9,8 @@ from PySide6.QtGui import QPainter, QFont, QFontMetrics
 from PySide6.QtWidgets import (QFrame, QStyledItemDelegate, QWidget, QStyleOptionViewItem, QTableView,
                                QHeaderView, QStyle, QFileDialog, QApplication)
 
-from src.core.i18n import g_i18n
-from src.core.settings import g_settings
+from src.infra.i18n import g_i18n
+from src.infra.settings import g_settings
 from src.gui.app_context import app_context
 from src.gui.color_theme import current_theme
 from src.gui.components.custom_table_item_model import CustomTableItemModel

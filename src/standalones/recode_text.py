@@ -5,8 +5,9 @@ import sys
 if __name__ == "__main__" and Path(sys.argv[0]).suffix.lower() == ".py":
     sys.path[0] = str(Path(__file__).parent.parent.parent)
 
-from src.core.console import c_print, c_ask, console, clear_screen
-from src.core.i18n import g_i18n
+from src.console import c_print, c_ask, console, clear_screen
+from src.infra.i18n import g_i18n, set_g_i18n
+from src.infra.settings import g_settings
 from src.external import open_in_explorer
 from src.utils import read_keyboard
 
@@ -56,8 +57,6 @@ def recode_text():
     result_encodings = [""] * len(files)
 
     # 开始 匹配
-    _history = console.export_text(clear=True, styles=True)
-
     while True:
         try:
             # 文件 i 以编码 j 读取
@@ -110,19 +109,18 @@ def recode_text():
             dir_j = 1
             j = min(j + dir_j, max_j)
 
-    # 清空历史记录
-    console.export_text(clear=True)
     clear_screen()
-    print(_history)
 
 
 
 if __name__ == "__main__":
+    set_g_i18n(g_settings.language)
 
     # must in a terminal
     if not (sys.stdin is not None and sys.stdin.isatty()):
         raise RuntimeError("Must run in terminal.")
 
-    recode_text()
+    while True:
+        recode_text()
 
 
