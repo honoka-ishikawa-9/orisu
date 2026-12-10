@@ -146,7 +146,7 @@ jobs:
           fi
         done
 
-        find pyinstaller/dist/orisu -xtype l -print -delete
+        find pyinstaller/dist/orisu -type l -exec test ! -e {} \; -delete
 
     - name: Package (Windows)
       if: runner.os == 'Windows'
