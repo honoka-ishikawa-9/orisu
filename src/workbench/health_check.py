@@ -13,7 +13,7 @@ if __name__ == "__main__" and Path(sys.argv[0]).suffix.lower() == ".py":
 
 from src.constants import TMP_DIRECTORY
 from src.console import c_print, c_ask, create_progress, with_track
-from src.infra.i18n import g_i18n
+from src.infra.i18n import g_i18n, set_g_i18n
 from src.core.kanban import Kanban, cached_arch_stats
 from src.infra.settings import g_settings
 from src.core.storage import MAX_COVER_FILESIZE, ARCHIVE_EXTS
@@ -179,6 +179,7 @@ def health_check() -> tuple[bool, Kanban]:
 
 if __name__ == "__main__":
     set_logger("health_check", g_settings.log_level)
+    set_g_i18n(g_settings.language)
 
     # must in a terminal
     if not (sys.stdin is not None and sys.stdin.isatty()):

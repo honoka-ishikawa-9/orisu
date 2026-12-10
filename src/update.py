@@ -15,7 +15,8 @@ if __name__ == "__main__" and Path(sys.argv[0]).suffix.lower() == ".py":
     sys.path[0] = str(Path(__file__).parent.parent)
 
 from src.console import c_ask, c_print
-from src.infra.i18n import g_i18n
+from src.infra.i18n import g_i18n, set_g_i18n
+from src.infra.settings import g_settings
 from src.constants import SETTINGS_FILE, CACHES_DIRECTORY, LOG_DIRECTORY, \
     DATABASE_DIRECTORY, TMP_DIRECTORY, IS_RUN_FROM_SOURCE
 from src.version import __version__
@@ -104,7 +105,7 @@ def update() -> bool:
         if d.is_dir():
             shutil.copytree(d, new_dir / d.name, copy_function=os.link)
 
-    SETTINGS_FILE.is_file() and SETTINGS_FILE.hardlink_to(Path(new_dir, SETTINGS_FILE.name))
+    SETTINGS_FILE.is_file() and Path(new_dir, SETTINGS_FILE.name).hardlink_to(SETTINGS_FILE)
 
     c_print(g_i18n.CLI_20261201205304.format(new_dir, now_dir))
     c_print(g_i18n.CLI_20261201205305)
@@ -113,6 +114,7 @@ def update() -> bool:
 
 
 if __name__ == "__main__":
+    set_g_i18n(g_settings.language)
 
     # must in a terminal
     if not (sys.stdin is not None and sys.stdin.isatty()):
