@@ -18,6 +18,13 @@
 
 ![](docs/readme_images/introduction.png)
 
+
+> [!IMPORTANT]
+> `Orisu` 项目任何时候都绝对不会编辑你的音频文件。
+> `Orisu` 项目只是帮助你移动，重命名音频文件。
+> 当你不再使用 `Orisu` 了，你仍然拥有哈希值完全一致，目录结构规范的音频。
+
+
 ## 一、快速开始
 
 1. 下载 `Orisu` 。支持 `Windows`/`macOS`/`Linux` 。 [Latest Releases](https://github.com/honoka-ishikawa-9/orisu/releases/latest) 
@@ -225,7 +232,7 @@ E:\music\resource:.
 1. 云端备份。不会丢失个人的听歌标记。
 2. 跟踪听歌标记变更。
 
-这里是新手教程：[如何不通过命令行，使用 Git 管理元数据文件目录]()  
+这里是新手教程：[不通过命令行，使用 Git 管理元数据文件目录]()  
 
 ![](/docs/readme_images/git_track_mdf.png)
 
