@@ -12,6 +12,8 @@ from src.infra.logger import set_logger, logger
 from src.infra.settings import g_settings
 from src.infra.i18n import set_g_i18n, g_i18n
 from src.update import start_check_update_thread
+from src.external import is_pgdata_inited, pg_ctl_stop
+from src.workbench.scrape_metadata._require_album_db import ALBUM_DB_PGDATA
 from src.workbench.scrape_metadata.scrape_metadata import scrape_metadata
 from src.workbench.merge_albums import merge_albums
 from src.workbench.shelve_audios import shelve_audios
@@ -53,6 +55,7 @@ if __name__ == "__main__":
             console.rule(f"{titles[number]} Start")
             func = operations[number]
             func()
+            console.export_text(clear=True)
             console.record = False
         except UserInputInterrupt:
             continue
@@ -62,5 +65,8 @@ if __name__ == "__main__":
             break
         finally:
             console.rule(f"{titles[number]} End")
+
+    # in case that scrape_metadata raise exception
+    is_pgdata_inited(ALBUM_DB_PGDATA) and pg_ctl_stop(ALBUM_DB_PGDATA)
 
 

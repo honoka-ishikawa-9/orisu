@@ -18,17 +18,9 @@
 
 ![](docs/readme_images/introduction.png)
 
-## 安装
-
-### Linux 和 macOS
-
-在 Releases 下载对应平台的 `Orisu-Linux-*.7z` 或 `Orisu-macOS-*.7z`，用 7-Zip 解压后在程序目录运行 `./kanban`。CLI 工作台及其他工具可运行对应的 `./workbench`、`./health_check` 等程序。Linux/macOS 安装包由对应平台原生构建；macOS 包未签名，首次打开时按系统提示允许运行。Linux 可安装 `7zip`，macOS 可用 Homebrew 安装 `sevenzip`（`brew install sevenzip`）；macOS Finder 默认不直接支持 7z 解压。
-
-Linux 图形界面需要可用的桌面环境及 Qt/X11 或 Wayland 运行库。Linux/macOS 的 7z 操作需要安装 `7z`/`7zz`，RAR 操作需要兼容 WinRAR 命令行参数的 RAR 程序；这些工具不包含在安装包中。PNG 压缩工具 `pngquant` 已随三平台安装包提供。Linux 下剪贴板抓取还需要系统剪贴板工具（如 `xclip`、`xsel` 或 `wl-clipboard`）。PostgreSQL 抓取功能需要安装 PostgreSQL，并在首次运行时按提示提供 `pg_ctl` 路径。Windows 仍可下载 `.7z` 安装包。
-
 ## 一、快速开始
 
-1. 下载 `Orisu` 。 [Latest Releases](https://github.com/honoka-ishikawa-9/orisu/releases/latest)
+1. 下载 `Orisu` 。支持 `Windows`/`macOS`/`Linux` 。 [Latest Releases](https://github.com/honoka-ishikawa-9/orisu/releases/latest) 
 
 2. 作为样例，下载 `元数据文件目录` 。 [ongaku-metadata.zip](https://github.com/honoka-ishikawa-9/orisu/releases/download/qucik-start-example/ongaku-metadata.zip)  
 解压至，例如， `D:\ongaku-metadata` 。
@@ -36,14 +28,14 @@ Linux 图形界面需要可用的桌面环境及 Qt/X11 或 Wayland 运行库。
 3. 作为样例，下载 `音频文件目录` 。 [ongaku-resource.zip](https://github.com/honoka-ishikawa-9/orisu/releases/download/qucik-start-example/ongaku-resource.zip)  
 解压至，例如， `D:\ongaku-resource` 。
 
-4. 运行 `kanban.exe` ，配置以上两个目录。
+4. 运行 `kanban` ，配置以上两个目录。
 
 
 ## 二、 `Kanban` 的使用
 
 ### 2.1 标记听歌历史
 
-**A. 在 `主题页面`**
+**A 在 `主题页面`**
 1. 点击第一列，选中主题
 2. 点击翻页按钮，切换至 `专辑页面`
 
@@ -52,12 +44,13 @@ Linux 图形界面需要可用的桌面环境及 Qt/X11 或 Wayland 运行库。
 **B. 在 `专辑页面`**
 ![](docs/readme_images/step_album_page.png)
 
-![](docs/readme_images/lossless.png)  资源状态：无损（`.flac`）  
-![](docs/readme_images/lossy.png)     资源状态：有损（`.mp3`）  
-![](docs/readme_images/partial.png)   资源状态：不完整  
-![](docs/readme_images/missing.png)   资源状态：缺失  
-![](docs/readme_images/missing.png) ![](docs/readme_images/metadata_state_0.8.png) ![](docs/readme_images/metadata_state_0.6.png) ![](docs) ![](docs/readme_images/metadata_state_0.4.png) ![](docs/readme_images/metadata_state_0.2.png)  
-元数据状态：五种元数据信息是否存在。 (`album`, `catalog number`, `date`, `track title`, `track artist`)
+> [!NOTE]
+> ![](docs/readme_images/lossless.png)  资源状态：无损（`.flac`）  
+> ![](docs/readme_images/lossy.png)     资源状态：有损（`.mp3`）  
+> ![](docs/readme_images/partial.png)   资源状态：不完整  
+> ![](docs/readme_images/missing.png)   资源状态：缺失  
+> ![](docs/readme_images/missing.png) ![](docs/readme_images/metadata_state_0.8.png) ![](docs/readme_images/metadata_state_0.6.png) ![](docs) ![](docs/readme_images/metadata_state_0.4.png) ![](docs/readme_images/metadata_state_0.2.png)  
+> 元数据状态：五种元数据信息是否存在。 (`album`, `catalog number`, `date`, `track title`, `track artist`)
 
 ![](docs/readme_images/click_here_to_pin_2.png)
 
@@ -74,8 +67,8 @@ Linux 图形界面需要可用的桌面环境及 Qt/X11 或 Wayland 运行库。
 
 ### 2.2 上架专辑
 
-> [!WARNING]
-`Ongaku-Risu` 仅接受 `.flac` 和 `.mp3` 音频格式。
+> [!IMPORTANT]
+> `Orisu` 项目仅接受 `.flac` 和 `.mp3` 音频格式。
 
 **A. 准备步骤**
 1. 作为样例，下载两张专辑  
@@ -98,7 +91,15 @@ Linux 图形界面需要可用的桌面环境及 Qt/X11 或 Wayland 运行库。
 
 ![](docs/readme_images/kanban_shelve_album_2.png)
 
-### 2.3 `Kanban` 快捷键
+### 2.3 上架封面
+
+> [!IMPORTANT]
+> `Orisu` 项目接受大部分图像格式，但会统一转换成 `.png` 格式，以 `cover.png` 作为封面文件名。 
+> 接受的格式：
+> `.jpg`, `.jpeg`, `.png`, `.bmp`, `.tiff`, `.webp`, `.ico`, `.svg`, `.raw` 
+
+
+### 2.4 `Kanban` 快捷键
 
 ![](docs/readme_images/kanban_shortcut.png)
 
@@ -120,7 +121,7 @@ Linux 图形界面需要可用的桌面环境及 Qt/X11 或 Wayland 运行库。
 
 |程序|功能|
 |:-:|-|
-|`kanban`|`GUI` 界面（Windows 文件名为 `kanban.exe`）|
+|`kanban`|`GUI` 界面|
 |`workbench`|`CLI` 工作台<br>1. 制作元数据文件<br>2. 合并元数据文件中重复专辑<br>3. 上架音频<br>4. 导出喜欢的歌曲<br>5. 归档专辑文件夹|
 |`update`|更新|
 |`hardlink_copy`|额外工具，硬链接克隆|
@@ -134,7 +135,7 @@ Linux 图形界面需要可用的桌面环境及 Qt/X11 或 Wayland 运行库。
 一个样例是， [このはな綺譚 [此花亭奇谭] [Konohana Kitan].toml](https://raw.githubusercontent.com/honoka-ishikawa-9/orisu-metadata/refs/heads/main/metadata_file/%E3%81%93%E3%81%AE%E3%81%AF%E3%81%AA%E7%B6%BA%E8%AD%9A%20%5B%E6%AD%A4%E8%8A%B1%E4%BA%AD%E5%A5%87%E8%B0%AD%5D%20%5BKonohana%20Kitan%5D.toml)  
 
 `7ab27212646985d282dddc6c70aecebf`  
-专辑信息的哈希值，仅作为标识，可以随意修改，不能重复。  
+专辑 ID ，默认是专辑信息的哈希值，仅作为标识，可以随意修改。不能重复。  
 `[1, "ココロニツボミ", "eufonius", 0]`   
 曲目信息 `[音轨号, 标题, 艺术家, 标记]`  
 标记  `0 = 未知, 1 = 已听, 2 = 喜欢`  
@@ -154,12 +155,7 @@ links = ["https://musicbrainz.org/release/3e3dba60-2f97-4bdf-ae4f-7377a1fcef11",
 
 ```
 
-**B. 强烈建议使用 `Git` 管理元数据文件目录。**
-1. 云端备份。不会丢失个人的听歌标记。
-2. 跟踪听歌标记变更。
-![](/docs/readme_images/git_track_mdf.png)
-
-**C. 按你喜欢的方式组织元数据文件。**
+**B. 按你喜欢的方式组织元数据文件。**
   
 每个人喜欢的主题不一样，因此没有一种万能的分类方法适合所有人。   
 按你喜欢的方式命名元数据文件，组织元数据文件目录   
@@ -187,12 +183,13 @@ my_mdf_repo:.
           ...
 ```
 
-**D. 元数据文件目录结构决定了专辑音频文件目录结构**
+**C. 元数据文件目录结构决定了专辑音频文件目录结构**
 
 举例说明  
-假设你在 `kanban.exe` 中进行这样的配置  
-`元数据文件目录` : `E:\music\my_mdf_repo`  
-`专辑音频文件目录` : `E:\music\resource`  
+假设你在 `Kanban` 中进行这样的配置  
+
+> `元数据文件目录` : `E:\music\my_mdf_repo`  
+> `专辑音频文件目录` : `E:\music\resource`  
 
 假设你在元数据文件目录中这样组织文件  
 ```log
@@ -203,7 +200,7 @@ E:\music\my_mdf_repo\my_mdf_repo:.
          ...
 ```
 
-那么据此，Orisu 会这样帮你组织专辑音频文件  
+那么据此， `Orisu` 会这样帮你组织专辑音频文件  
 
 ```log
 E:\music\resource:.
@@ -221,20 +218,30 @@ E:\music\resource:.
   │  │  │  
 ```
 
+
+**D. 强烈建议使用 `Git` 管理元数据文件目录。**
+
+优点
+1. 云端备份。不会丢失个人的听歌标记。
+2. 跟踪听歌标记变更。
+
+这里是新手教程：[如何不通过命令行，使用 Git 管理元数据文件目录]()  
+
+![](/docs/readme_images/git_track_mdf.png)
+
+
 ### 3.2 获取主题元数据文件
 
-> [!INFO]
-命令行 输入 \q 退出
+> [!TIP]
+> 有许多 获取主题元数据文件的方法
+> 1. `Kanban` -> `菜单` -> `搜索社区`  
+在仓库中搜索社区维护的主题元数据文件。 [orisu-metadata](https://github.com/honoka-ishikawa-9/orisu-metadata)  
+> 2. 使用 `workbench` 制作元数据文件
+> 3. 手工编辑
+> 4. 朋友分享
+> 5. ...
 
-有许多种方法获取主题元数据文件  
-
-1. `kanban.exe` -> 菜单 -> 搜索社区  
-[orisu-metadata](https://github.com/honoka-ishikawa-9/orisu-metadata)  
-在仓库中搜索社区维护的主题元数据文件   
-2. 使用 `workbench.exe` 制作元数据文件
-3. 手工编辑
-
-|`workbench.exe` 支持的元数据网站||
+|`workbench` 支持的元数据网站||
 |:-:|:-:|
 |[MusicBrainz](https://musicbrainz.org/)|开放内容音乐数据库|
 |[VGMdb](https://vgmdb.net/)|电子游戏音乐及动漫原声带的综合性数据库|
@@ -247,9 +254,13 @@ E:\music\resource:.
 |[Apple Music](https://music.apple.com/cn/new)|流媒体音乐平台|
 |[Spotify](https://open.spotify.com/)|流媒体音乐平台|
 
+
+
 ### 3.3 上架音频
 
 **A. 预处理**
+
+`Orisu` 项目仅接受 `.flac` 和 `.mp3` 音频格式。
 
 **B. 批量上架**
 
@@ -257,7 +268,8 @@ E:\music\resource:.
 
 ### 3.5 归档专辑文件夹
 
-支持 三种 `.zip`、`.rar` 或 `.7z`
+> [!IMPORTANT]
+> `Orisu` 项目支持三种归档格式， `.zip`、`.rar` 和 `.7z`
 
 
 ## 四、开发者

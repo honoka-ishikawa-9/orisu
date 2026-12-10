@@ -22,6 +22,7 @@ def merge_albums():
         for a in albums:
             for link in a.links:
                 n2as[urlparse(link).netloc].add(a)
+        c_print(g_i18n.CLI_20260409_140888.format(len(n2as), ", ".join(n2as.keys())))
 
         # domain pair to albums set pair
         npair2aspair = {(n1, n2): (n2as[n1]-n2as[n2], n2as[n2]-n2as[n1]) 

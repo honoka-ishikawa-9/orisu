@@ -38,5 +38,4 @@ def _patch_vgmdb_albums(albums: list[Album]) -> None:
         a1.links = a1.links + a2.links
 
     c_print(g_i18n.CLI_20260331_075205.format(len(matched), len(albums)))
-    database.close()
 

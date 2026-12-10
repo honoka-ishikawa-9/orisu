@@ -12,8 +12,9 @@ from src.scrapers import (VGMdbScraper, MusicBrainzScraper, DojinMusicInfoScrape
                           QQMusicScraper, NeteaseCloudMusicScraper, AppleMusicScraper, VocaDBScraper,
                           SpotifyScraper, AmzazonMusicScraper)
 from src.utils import read_clipboard
+from src.external import pg_ctl_stop, is_pgdata_inited
 from src.workbench.scrape_metadata._patch_vgmdb_albums import _patch_vgmdb_albums
-from src.workbench.scrape_metadata._require_album_db import _require_album_db
+from src.workbench.scrape_metadata._require_album_db import _require_album_db, ALBUM_DB_PGDATA
 
 
 def _scrape_vgmdb(urls: list[str], existing_albums: list[Album]) -> list[Album]:
@@ -57,7 +58,6 @@ def _scrape_vgmdb(urls: list[str], existing_albums: list[Album]) -> list[Album]:
             albums = scraper.get_albums_by_album_id(a_id)
         new_albums.extend(albums)
 
-    database and database.close()
     return new_albums
 
 
@@ -95,7 +95,6 @@ def _scrape_musicbrainz(urls: list[str], existing_albums: list[Album]) -> list[A
             albums = scraper.get_album_by_release_id(r_id)
         new_albums.extend(albums)
 
-    database and database.close()
     return new_albums
 
 
@@ -138,7 +137,6 @@ def _scrape_dojinmusicinfo(urls: list[str], existing_albums: list[Album]) -> lis
             albums = [scraper.get_album_by_cd_id(cd_id)]
         new_albums.extend(albums)
 
-    database and database.close()
     return new_albums
 
 
@@ -375,4 +373,6 @@ def scrape_metadata():
 
     dump_albums_to_toml(existing_albums + new_albums, metadata_file)
     c_print(g_i18n.CLI_20260307_103505.format(len(new_albums), metadata_file))
+
+    is_pgdata_inited(ALBUM_DB_PGDATA) and pg_ctl_stop(ALBUM_DB_PGDATA)
 
