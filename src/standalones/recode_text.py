@@ -5,7 +5,7 @@ from pathlib import Path
 if __name__ == "__main__" and Path(sys.argv[0]).suffix.lower() == ".py":
     sys.path[0] = str(Path(__file__).parent.parent.parent)
 
-from src.console import c_print, c_ask, console, clear_screen
+from src.console import c_print, c_ask, console, clear_screen, c_ask_confirm
 from src.infra.i18n import g_i18n, set_g_i18n
 from src.infra.settings import g_settings
 from src.external import open_in_explorer

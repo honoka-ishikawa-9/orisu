@@ -14,7 +14,7 @@ import requests
 if __name__ == "__main__" and Path(sys.argv[0]).suffix.lower() == ".py":
     sys.path[0] = str(Path(__file__).parent.parent)
 
-from src.console import c_ask, c_print
+from src.console import c_ask, c_print, c_ask_confirm
 from src.infra.i18n import g_i18n, set_g_i18n
 from src.infra.settings import g_settings
 from src.constants import SETTINGS_FILE, CACHES_DIRECTORY, LOG_DIRECTORY, \
@@ -74,7 +74,7 @@ def update() -> bool:
     c_print(g_i18n.CLI_20261201205300.format(__version__))
     c_print(g_i18n.CLI_20261201205301.format(latest_version))
 
-    if c_ask(g_i18n.CLI_20261201205306, choices=["Y", "N"], default="N") != "Y":
+    if not c_ask_confirm(g_i18n.CLI_20261201205306, default=False):
         return False
 
     _, download_url = _get_latest_version()

@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 
-from src.console import c_print, c_ask
+from src.console import c_print, c_ask, c_ask_confirm
 from src.constants import SETTINGS_FILE
 from src.core.kanban import Kanban, ThemeKanban
 from src.core.storage import ARCHIVE_EXTS
@@ -34,7 +34,7 @@ def archive_albums() -> None:
     if arch_ext == ".7z" or any(f.suffix.lower() == ".7z" for f in arch_files):
         require_7z(ask_if_not_exist=True)
 
-    if not c_ask(g_i18n.CLI_20251221_202128, choices=["Y", "N"], default="Y") == "Y":
+    if not c_ask_confirm(g_i18n.CLI_20251221_202128):
         return
 
     if theme_name:

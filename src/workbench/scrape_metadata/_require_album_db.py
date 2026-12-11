@@ -4,7 +4,7 @@ from typing import Optional
 
 import requests
 
-from src.console import c_print, c_ask
+from src.console import c_print, c_ask, c_ask_confirm
 from src.constants import DATABASE_DIRECTORY, TMP_DIRECTORY
 from src.external import init_pgdata, pg_ctl_start, pg_drop_database, pg_restore_dump, \
     require_pg_ctl, pg_ctl_stop
@@ -22,7 +22,7 @@ def _require_album_db(dbname: str) -> Optional[AlbumDatabase]:
     local_version = local_info.get(dbname, {}).get("version", "")
 
     if not local_version:
-        if c_ask(g_i18n.CLI_20261209_091908.format(dbname), choices=["Y", "N"], default="N") != "Y":
+        if not c_ask_confirm(g_i18n.CLI_20261209_091908.format(dbname), default=False):
             return None
         require_pg_ctl(ask_if_not_exist=True)
 
@@ -40,7 +40,7 @@ def _require_album_db(dbname: str) -> Optional[AlbumDatabase]:
 
         c_print(g_i18n.CLI_20261209_091905.format(dbname, local_version))
         c_print(g_i18n.CLI_20261209_091905.format(dbname, latest_version))
-        if c_ask(g_i18n.CLI_20261209_091907, choices=["Y", "N"], default="N") != "Y":
+        if not c_ask_confirm(g_i18n.CLI_20261209_091907, default=False):
             return AlbumDatabase(str(ALBUM_DB_PGDATA), ALBUM_DB_PORT, dbname)
 
     download_url = latest_info[dbname]["url"]

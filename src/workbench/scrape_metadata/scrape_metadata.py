@@ -2,7 +2,7 @@ import itertools
 from datetime import datetime
 from pathlib import Path
 
-from src.console import c_print, c_ask, with_track
+from src.console import c_print, c_ask, with_track, c_ask_confirm
 from src.constants import TMP_DIRECTORY
 from src.core.basemodels import Album
 from src.core.storage import dump_albums_to_toml, load_albums_from_toml
@@ -368,7 +368,7 @@ def scrape_metadata():
     c_print(g_i18n.CLI_20260307_103504.format(len(new_albums)))
 
     from_vgmdbs = [a for a in new_albums if a.links[0].startswith(VGMdbScraper.ROOT_URL)]
-    if from_vgmdbs and c_ask(g_i18n.CLI_20260307_103506.format(len(from_vgmdbs)), choices=["Y", "N"], default="Y") == "Y":
+    if from_vgmdbs and c_ask_confirm(g_i18n.CLI_20260307_103506.format(len(from_vgmdbs))):
         _patch_vgmdb_albums(from_vgmdbs)
 
     dump_albums_to_toml(existing_albums + new_albums, metadata_file)

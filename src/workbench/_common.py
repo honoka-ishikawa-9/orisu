@@ -1,7 +1,7 @@
 import re
 from pathlib import Path
 
-from src.console import c_print, clear_screen, console, UserInputInterrupt
+from src.console import c_print, clear_screen, console, UserInputInterrupt, c_ask_confirm
 from src.core.basemodel_similarity import calc_album_similarity
 from src.core.basemodels import Album, Track
 from src.core.storage import dump_albums_to_toml, AUDIO_EXTS

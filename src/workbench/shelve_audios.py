@@ -3,7 +3,7 @@ import os
 import shutil
 from pathlib import Path
 
-from src.console import c_print, c_ask, create_progress, with_track
+from src.console import c_print, c_ask, create_progress, with_track, c_ask_confirm
 from src.constants import SETTINGS_FILE
 from src.core.basemodel_similarity import albums_assignment
 from src.core.kanban import ThemeKanban, AlbumKanban, ResourceState
@@ -119,8 +119,8 @@ def shelve_audios() -> None:
     a2candidates = {albums[r]: [audio_albums[c]] for r, c in zip(row_ind, col_ind)}
     matched = interactively_match_albums(a2candidates)
 
-    shelve_cover = c_ask(g_i18n.CLI_20260410_101444, choices=["Y", "N"], default="N") == "Y"
-    replace_same = c_ask(g_i18n.CLI_20251204_190044, choices=["Y", "N"], default="N") == "Y"
+    shelve_cover = c_ask_confirm(g_i18n.CLI_20260410_101444, default=False)
+    replace_same = c_ask(g_i18n.CLI_20251204_190044, default=False)
 
     with create_progress() as progress:
         task_id = progress.add_task(description="shelve audios", total=None)
@@ -138,7 +138,7 @@ def shelve_audios() -> None:
                 _shelve_one_audio(track2audio[audio_album.tracks[i]], ak, i, replace_same)
                 progress.advance(task_id)
 
-    if c_ask(g_i18n.CLI_20260410_101600, choices=["Y", "N"], default="Y") == "Y":
+    if c_ask_confirm(g_i18n.CLI_20260410_101600):
         _clean_no_audio_dir(audio_parent_dir)
 
     workbench._common.guess_track = origin_analyze_track

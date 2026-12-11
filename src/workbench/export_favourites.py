@@ -4,7 +4,7 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from src.console import c_print, c_ask, create_progress, console
+from src.console import c_print, c_ask, create_progress, console, c_ask_confirm
 from src.core.basemodels import TrackMark
 from src.core.kanban import Kanban, MetadataState, ResourceState
 from src.core.storage import AUDIO_EXTS
@@ -120,7 +120,7 @@ def export_favourites() -> None:
     dirty_files = [f for f in export_dir.rglob("*") if f.is_file() and f.suffix.lower() in AUDIO_EXTS and f not in exported]
     if dirty_files:
         [c_print(str(f)) for f in dirty_files]
-        if c_ask(g_i18n.CLI_20251204_194429, choices=["Y", "N"], default="Y")  == "Y":
+        if c_ask_confirm(g_i18n.CLI_20251204_194429):
             [f.unlink() for f in dirty_files]
 
     total = sum(1 for tk in kanban.theme_kanbans for ak in tk.album_kanbans for t in ak.album.tracks if t.mark == TrackMark.FAVOURITE)

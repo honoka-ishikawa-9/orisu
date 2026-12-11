@@ -12,7 +12,7 @@ if __name__ == "__main__" and Path(sys.argv[0]).suffix.lower() == ".py":
     sys.path[0] = str(Path(__file__).parent.parent.parent)
 
 from src.constants import TMP_DIRECTORY
-from src.console import c_print, c_ask, create_progress, with_track
+from src.console import c_print, c_ask, create_progress, with_track, c_ask_confirm
 from src.infra.i18n import g_i18n, set_g_i18n
 from src.core.kanban import Kanban, cached_arch_stats
 from src.infra.settings import g_settings
@@ -62,7 +62,7 @@ def _check_cover_size(kanban: Kanban) -> bool:
 
     [c_print(os.path.join(parent, name)) for parent, name in oversize_ps]
     c_print(g_i18n.CLI_20260128_092706)
-    if not c_ask(g_i18n.CLI_20260128_092708, default="Y") == "Y":
+    if not c_ask_confirm(g_i18n.CLI_20260128_092708):
         return False
 
     for p in with_track(oversize_ps, desc="compress cover"):

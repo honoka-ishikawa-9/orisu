@@ -94,6 +94,13 @@ def c_ask[T](prompt: str = "",
                 continue
 
 
+def c_ask_confirm(prompt: str, default: bool = True) -> bool:
+    """
+    Ask user to input yes or no.
+    """
+    return c_ask(prompt, choices=["Y", "N"], default=("Y" if default else "N")) == "Y"
+
+
 def create_progress() -> Progress:
     """
     Create `rich.progress.Progress` instance.

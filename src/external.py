@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 from typing import Optional, Union
 
-from src.console import c_ask, c_print
+from src.console import c_ask, c_print, c_ask_confirm
 from src.constants import BIN_DIRECTORY, TMP_DIRECTORY
 from src.infra.i18n import g_i18n
 from src.infra.logger import logger
@@ -89,7 +89,7 @@ def require_ffmpeg(ask_if_not_exist: bool = False) -> str:
 
     # download or ask
     if sys.platform in ["win32", "darwin"] \
-        and c_ask(g_i18n.CLI_20261208_190800.format("ffmpeg"), choices=["Y", "N"], default="Y") == "Y":
+        and c_ask_confirm(g_i18n.CLI_20261208_190800.format("ffmpeg")):
         base = "https://github.com/honoka-ishikawa-9/orisu/releases/download/external-dependency-release/"
         _n = {"win32": "ffmpeg-Windows-9.1.exe", "darwin": "ffmpeg-macOS-9.1"}
         url = base + _n[sys.platform]
@@ -175,7 +175,7 @@ def require_pngquant(ask_if_not_exist: bool = False) -> str:
         raise FileNotFoundError("pngquant executable not found.")
 
     # download or ask
-    if c_ask(g_i18n.CLI_20261208_190800.format("pngquant"), choices=["Y", "N"], default="Y") == "Y":
+    if c_ask_confirm(g_i18n.CLI_20261208_190800.format("pngquant")):
         base = "https://github.com/honoka-ishikawa-9/orisu/releases/download/external-dependency-release/"
         _n = {"win32": "pngquant-Windows-3.0.3.exe", "darwin": "pngquant-macOS-3.0.3", "linux": "pngquant-Linux-3.0.3"}
         url = base + _n[sys.platform]
@@ -544,7 +544,7 @@ def require_pg_ctl(ask_if_not_exist: bool = False) -> str:
 
     # download or ask
     if sys.platform in ["win32", "darwin"] \
-        and c_ask(g_i18n.CLI_20261208_190800.format("PostgreSQL 19.0"), choices=["Y", "N"], default="Y") == "Y":
+        and c_ask_confirm(g_i18n.CLI_20261208_190800.format("PostgreSQL 19.0")):
         require_7z(ask_if_not_exist=True)
 
         base = "https://github.com/honoka-ishikawa-9/orisu/releases/download/external-dependency-release/"

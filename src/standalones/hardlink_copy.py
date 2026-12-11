@@ -12,7 +12,7 @@ import mmh3
 if __name__ == "__main__" and Path(sys.argv[0]).suffix.lower() == ".py":
     sys.path[0] = str(Path(__file__).parent.parent.parent)
 
-from src.console import c_print, c_ask, with_track
+from src.console import c_print, c_ask, with_track, c_ask_confirm
 from src.infra.i18n import g_i18n, set_g_i18n
 from src.infra.settings import g_settings
 
@@ -138,7 +138,7 @@ def _hardlink_copy_dir(src: Path, dst: Path, use_hash: bool = False) -> tuple[in
 def hardlink_copy():
     src = c_ask(g_i18n.CLI_20251204_195222, return_type=Path)
     dst_parent = c_ask(g_i18n.CLI_20251204_195223, return_type=Path)
-    use_hash = c_ask(g_i18n.CLI_20251204_195233, choices=["Y", "N"], default="N") == "Y"
+    use_hash = c_ask_confirm(g_i18n.CLI_20251204_195233, default=False)
 
     # 原始路径不存在
     if not src.exists():
@@ -160,7 +160,7 @@ def hardlink_copy():
     # 若目标是文件，或者用户不替换目录时，使用新位置克隆
     if dst.is_file() \
         or dst == src \
-        or (dst.is_dir() and c_ask(g_i18n.CLI_20251204_195226.format(dst), choices=["Y", "N"], default="Y") == "N"):
+        or (dst.is_dir() and not c_ask_confirm(g_i18n.CLI_20251204_195226.format(dst))):
         dst = dst_parent / f"{src.name}-{datetime.now().strftime('%Y%m%d-%H%M%S')}"
 
     # 若目标存在，删除差异文件
@@ -168,7 +168,7 @@ def hardlink_copy():
         dirties = list(reversed(_get_dirty_files(src, dst, use_hash)))
         if dirties:
             [c_print(f) for f in dirties]
-            if c_ask(g_i18n.CLI_20251204_195227, choices=["Y", "N"], default="Y") == "N":
+            if not c_ask_confirm(g_i18n.CLI_20251204_195227):
                 return
             [p.unlink() if p.is_file() else p.rmdir() for p in dirties]
 
