@@ -20,14 +20,16 @@
 
 
 > [!IMPORTANT]
-> `Orisu` 项目任何时候都绝对不会编辑你的音频文件。
-> `Orisu` 项目只是帮助你移动，重命名音频文件。
-> 当你不再使用 `Orisu` 了，你仍然拥有哈希值完全一致，目录结构规范的音频。
+> `Orisu` 项目任何时候都绝对不会编辑你的音频文件。   
+> 
+> `Orisu` 项目只是帮助你移动，重命名音频文件。    
+> 
+> 当你不再使用 `Orisu` 项目了，你仍然拥有哈希值完全一致，目录结构规范的音频。   
 
 
 ## 一、快速开始
 
-1. 下载 `Orisu` 。支持 `Windows`/`macOS`/`Linux` 。 [Latest Releases](https://github.com/honoka-ishikawa-9/orisu/releases/latest) 
+1. 下载 `Orisu` 项目。支持 `Windows`/`macOS`/`Linux` 。 [Latest Releases](https://github.com/honoka-ishikawa-9/orisu/releases/latest) 
 
 2. 作为样例，下载 `元数据文件目录` 。 [ongaku-metadata.zip](https://github.com/honoka-ishikawa-9/orisu/releases/download/qucik-start-example/ongaku-metadata.zip)  
 解压至，例如， `D:\ongaku-metadata` 。
@@ -43,6 +45,7 @@
 ### 2.1 标记听歌历史
 
 **A 在 `主题页面`**
+
 1. 点击第一列，选中主题
 2. 点击翻页按钮，切换至 `专辑页面`
 
@@ -78,6 +81,7 @@
 > `Orisu` 项目仅接受 `.flac` 和 `.mp3` 音频格式。
 
 **A. 准备步骤**
+
 1. 作为样例，下载两张专辑  
 [劇場版 星降る学園のクロニクル ～永遠のプラネタリウム～ 主題歌＆ボーカル集.zip](https://github.com/honoka-ishikawa-9/orisu/releases/download/qucik-start-example/Hoshifuru-Gakuen-Moive-Theme-Song.zip)  
 [Shooting Star Chronicle.zip](https://github.com/honoka-ishikawa-9/orisu/releases/download/qucik-start-example/Hoshifuru-Gakuen-Shooting-Star-Chronicle.zip)
@@ -85,6 +89,7 @@
 3. 切换至 `专辑界面`
 
 **B. 上架 《Shooting Star Chronicle》**
+
 1. 点击窗口按钮，调整窗口大小。会更方便。
 2. 选择专辑 `Shooting Star Chronicle`
 3. 选择 3 个音轨。长按 `Ctrl` 键以多选。
@@ -93,6 +98,7 @@
 ![](docs/readme_images/kanban_shelve_album.png)
 
 **C. 上架 《劇場版 星降る学園のクロニクル ～永遠のプラネタリウム～ 主題歌＆ボーカル集》**
+
 1. 选择专辑 `劇場版 星降る学園のクロニクル ～永遠のプラネタリウム～ 主題歌＆ボーカル集`
 2. 资源管理器选中专辑文件夹文件，拖入界面中。
 
@@ -101,7 +107,8 @@
 ### 2.3 上架封面
 
 > [!IMPORTANT]
-> `Orisu` 项目接受大部分图像格式，但会统一转换成 `.png` 格式，以 `cover.png` 作为封面文件名。 
+> `Orisu` 项目接受大部分图像格式，但会统一转换成 `.png` 格式，以 `cover.png` 作为封面文件名。  
+> 
 > 接受的格式：
 > `.jpg`, `.jpeg`, `.png`, `.bmp`, `.tiff`, `.webp`, `.ico`, `.svg`, `.raw` 
 
@@ -137,9 +144,10 @@
 
 ### 3.1 关于主题元数据文件
 
-**A. 元数据文件是 `TOML` 格式的文本文件。**  
-易于阅读，易于编辑。  
+**A. 元数据文件是 `TOML` 格式的，阅读友好，编辑友好的文本文件**  
+
 一个样例是， [このはな綺譚 [此花亭奇谭] [Konohana Kitan].toml](https://raw.githubusercontent.com/honoka-ishikawa-9/orisu-metadata/refs/heads/main/metadata_file/%E3%81%93%E3%81%AE%E3%81%AF%E3%81%AA%E7%B6%BA%E8%AD%9A%20%5B%E6%AD%A4%E8%8A%B1%E4%BA%AD%E5%A5%87%E8%B0%AD%5D%20%5BKonohana%20Kitan%5D.toml)  
+
 
 `7ab27212646985d282dddc6c70aecebf`  
 专辑 ID ，默认是专辑信息的哈希值，仅作为标识，可以随意修改。不能重复。  
@@ -162,10 +170,11 @@ links = ["https://musicbrainz.org/release/3e3dba60-2f97-4bdf-ae4f-7377a1fcef11",
 
 ```
 
-**B. 按你喜欢的方式组织元数据文件。**
-  
-每个人喜欢的主题不一样，因此没有一种万能的分类方法适合所有人。   
-按你喜欢的方式命名元数据文件，组织元数据文件目录   
+**B. 按你喜欢的方式组织元数据文件**
+
+没有一种万能的组织方法适合所有人，因为每个人喜欢的主题不一样。   
+
+按你喜欢的方式命名元数据文件，组织元数据文件目录。   
 
 一个样例是
 
@@ -193,12 +202,12 @@ my_mdf_repo:.
 **C. 元数据文件目录结构决定了专辑音频文件目录结构**
 
 举例说明  
-假设你在 `Kanban` 中进行这样的配置  
+假设你在 `Kanban` 中进行这样的配置：  
 
 > `元数据文件目录` : `E:\music\my_mdf_repo`  
 > `专辑音频文件目录` : `E:\music\resource`  
 
-假设你在元数据文件目录中这样组织文件  
+并且假设你在元数据文件目录中这样组织文件：  
 ```log
 E:\music\my_mdf_repo\my_mdf_repo:.
   │
@@ -207,7 +216,7 @@ E:\music\my_mdf_repo\my_mdf_repo:.
          ...
 ```
 
-那么据此， `Orisu` 会这样帮你组织专辑音频文件  
+那么据此， `Orisu` 项目会这样帮你组织专辑音频文件：  
 
 ```log
 E:\music\resource:.
@@ -226,13 +235,13 @@ E:\music\resource:.
 ```
 
 
-**D. 强烈建议使用 `Git` 管理元数据文件目录。**
+**D. 强烈建议使用 `Git` 管理元数据文件目录**
 
 优点
 1. 云端备份。不会丢失个人的听歌标记。
 2. 跟踪听歌标记变更。
 
-这里是新手教程：[不通过命令行，使用 Git 管理元数据文件目录]()  
+这里是新手教程：[不通过命令行，使用 VScode + Git 管理元数据文件目录]()  
 
 ![](/docs/readme_images/git_track_mdf.png)
 
@@ -262,6 +271,12 @@ E:\music\resource:.
 |[Spotify](https://open.spotify.com/)|流媒体音乐平台|
 
 
+以防给元数据网站造成压力，`workbench` 限制了对元数据网站的抓取频率，略低于各个网站官方文档声明的速率限制。若网站没有声明，则默认是 `1 次请求 / 1.5 秒`。    
+
+`Orisu` 项目对一些网站进行了备份。  [Database Dump Release](https://github.com/honoka-ishikawa-9/orisu/releases#release-database-dump-release)    
+
+强烈建议，按照 `workbench` 提示，允许 `workbench` 自动创建本地 `Postgresql` 数据库。将会大大提高制作元数据文件的速度。    
+
 
 ### 3.3 上架音频
 
@@ -279,7 +294,53 @@ E:\music\resource:.
 > `Orisu` 项目支持三种归档格式， `.zip`、`.rar` 和 `.7z`
 
 
-## 四、开发者
+## 四、配置项
+
+大部分配置项可以通过界面进行配置。 `Kanban` -> `菜单` -> `设置`  
+
+配置文件是 `settings.json` 。
+
+
+|配置|描述|取值范围|
+|-|-|-|
+|language|语言|en, zh, ja, ko, es, fr, de, it, pt, ru|
+|log_level|日志级别|10, 20, 30|
+|album_stemname_fmt|专辑文件夹命名格式|`[{catalognumber}] [{date}] {album} [{trackcounts}]`  ,  <br>`[{date}] [{catalognumber}] {album} [{trackcounts}]`|
+|...|
+
+
+## 五、外部依赖
+
+`Orisu` 项目会在需要时自动下载***大部分***依赖。   [External Dependency Release](https://github.com/honoka-ishikawa-9/orisu/releases/tag/external-dependency-release)  
+
+如果下载缓慢，可以根据提示，终止进程，手动下载文件至指定位置。    
+
+|依赖|描述|版本|
+|-|-|-|
+|`7-zip`|必需||
+|`ffmpeg`|必需|`9`|
+|`pngquant`|必需||
+|`Postgresql`|如果你确认创建本地专辑数据库|`19`|
+|`Winrar`|如果你的音频目录中有 `.rar` 格式的归档文件||
+
+
+## 六、更新
+
+`Orisu` 项目在使用过程中，会创建一些数据文件。   
+更新是下载最新软件包，然后迁移数据的过程。
+
+强烈建议，你将一切交由 `update` 程序自动进行。当你需要手动更新时，需要迁移以下数据文件。
+
+```
+caches          ---- 缓存
+database        ---- 专辑数据库
+log             ---- 日志
+tmp             ---- 临时文件
+settings.json   ---- 配置文件
+```
+
+
+## 七、开发者
 
 ### 4.1 源代码运行
 
