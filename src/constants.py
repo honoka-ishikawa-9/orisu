@@ -8,11 +8,11 @@ if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
 
     _INTERNAL = Path(sys._MEIPASS).absolute()
 
-    ASSETS_DIRECTORY = _INTERNAL / "assets"
+    ASSETS_DIRECTORY = _INTERNAL / "_assets"
     BIN_DIRECTORY = _INTERNAL.parent / "bin"
     CACHES_DIRECTORY = _INTERNAL.parent / "caches"
     DATABASE_DIRECTORY = _INTERNAL.parent / "database"
-    LOCALES_DIRECTORY = _INTERNAL / "locales"
+    LOCALES_DIRECTORY = _INTERNAL / "_locales"
     LOG_DIRECTORY = _INTERNAL.parent / "log"
     TMP_DIRECTORY = _INTERNAL.parent / "tmp"
     SETTINGS_FILE = _INTERNAL.parent / "settings.json"

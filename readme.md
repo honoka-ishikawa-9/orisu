@@ -275,7 +275,7 @@ E:\music\resource:.
 
 `Orisu` 项目对一些网站进行了备份。  [Database Dump Release](https://github.com/honoka-ishikawa-9/orisu/releases#release-database-dump-release)    
 
-强烈建议，按照 `workbench` 提示，允许 `workbench` 自动创建本地 `Postgresql` 数据库。将会大大提高制作元数据文件的速度。    
+强烈建议，按照 `workbench` 提示，允许 `workbench` 自动创建本地 `PostgreSQL` 数据库。将会大大提高制作元数据文件的速度。    
 
 
 ### 3.3 上架音频
@@ -320,7 +320,7 @@ E:\music\resource:.
 |`7-zip`|必需||
 |`ffmpeg`|必需|`9`|
 |`pngquant`|必需||
-|`Postgresql`|如果你确认创建本地专辑数据库|`19`|
+|`PostgreSQL`|如果你确认创建本地专辑数据库|`19`|
 |`Winrar`|如果你的音频目录中有 `.rar` 格式的归档文件||
 
 
