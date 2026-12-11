@@ -166,7 +166,7 @@ class Page2Widget(QWidget):
         # if select X album, drop X folder
         if all(p.is_dir() for p in paths) and len(paths) == len(aks):
             for p, ak in zip(paths, aks):
-                src_files = [f for f in p.rglob("*") if f.suffix.lower() in AUDIO_EXTS]
+                src_files = [f for f in p.rglob("*") if f.is_file() and f.suffix.lower() in AUDIO_EXTS]
                 # if 0 tracks in album
                 if not len(ak.album.tracks):
                     self._shelve_audios_without_track(src_files, ak)

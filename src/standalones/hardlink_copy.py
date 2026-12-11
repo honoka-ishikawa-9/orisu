@@ -186,4 +186,5 @@ if __name__ == "__main__":
     if not (sys.stdin is not None and sys.stdin.isatty()):
         raise RuntimeError("Must run in terminal.")
 
-    hardlink_copy()
+    while True:
+        hardlink_copy()

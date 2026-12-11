@@ -125,4 +125,5 @@ if __name__ == "__main__":
     set_logger("download_music", g_settings.log_level)
     set_g_i18n(g_settings.language)
 
-    download_music()
+    while True:
+        download_music()

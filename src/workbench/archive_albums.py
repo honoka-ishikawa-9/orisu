@@ -18,8 +18,8 @@ def archive_albums() -> None:
     theme_name = c_ask(g_i18n.CLI_20251221_202223, default="")
 
     if theme_name:
-        mdf = next((f for f in Path(g_settings.metadata_directory).rglob("*")
-                    if f.is_file() and f.suffix.lower() == ".toml" and f.stem == theme_name), None)
+        mdf = next((f for f in Path(g_settings.metadata_directory).rglob("*.toml")
+                    if f.is_file() and f.stem == theme_name), None)
         if not mdf:
             c_print(g_i18n.CLI_20251221_202224)
             return
@@ -28,7 +28,7 @@ def archive_albums() -> None:
     arch_ext = c_ask(g_i18n.CLI_20251221_202666, choices=ARCHIVE_EXTS, default=".rar")
 
     _d = res_dir if theme_name else g_settings.resource_directory
-    arch_files = [f for f in Path(_d).rglob("*") if f.suffix.lower() in ARCHIVE_EXTS]
+    arch_files = [f for f in Path(_d).rglob("*") if f.is_file() and f.suffix.lower() in ARCHIVE_EXTS]
     if arch_ext == ".rar" or any(f.suffix.lower() == ".rar" for f in arch_files):
         require_winrar(ask_if_not_exist=True)
     if arch_ext == ".7z" or any(f.suffix.lower() == ".7z" for f in arch_files):

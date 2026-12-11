@@ -160,7 +160,7 @@ def guess_album(album_dir: str) -> Album:
         raise FileNotFoundError(f"Album dir not exist. {album_dir}")
 
     # 仅分析表层音频
-    audios = [f for f in album_dir.rglob("*") if f.suffix.lower() in AUDIO_EXTS]
+    audios = [f for f in album_dir.rglob("*") if f.is_file() and f.suffix.lower() in AUDIO_EXTS]
 
     if not audios:
         raise FileNotFoundError(f"No audio files in album dir. {album_dir}")

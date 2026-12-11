@@ -17,7 +17,8 @@ _LOG_LEVELS = (logging.DEBUG, logging.INFO, logging.WARNING)
 _LANGUAGES = ("en", "zh", "ja", "ko", "es", "fr", "de", "it", "pt", "ru")
 _UI_COLOR_THEMES = ("light", "dark")
 _UI_FONT_SIZES = tuple(range(8, 16))
-_ALBUM_STEMNAME_FMTS = ("[{catalognumber}] [{date}] {album} [{trackcounts}]", "[{date}] [{catalognumber}] {album} [{trackcounts}]")
+_ALBUM_STEMNAME_FMTS = ("[{catalognumber}] [{date}] {album} [{trackcounts}]", 
+                        "[{date}] [{catalognumber}] {album} [{trackcounts}]")
 
 _converter = Converter()
 empty_if_not_file = lambda p: "" if (p and not os.path.isfile(p)) else p
@@ -88,6 +89,8 @@ def _load_settings() -> _Settings:
         settings.pngquant_bin_path = shutil.which("pngquant") or ""
     if not settings.ffmpeg_bin_path:
         settings.pngquant_bin_path = shutil.which("ffmpeg") or ""
+    if not settings.winrar_bin_path and sys.platform == "win32":
+        settings.winrar_bin_path = "C:/Program Files/WinRAR/Rar.exe"
 
     # detect if external dependency are in BIN_DIRECTORY
     if not settings.pngquant_bin_path:
@@ -96,7 +99,7 @@ def _load_settings() -> _Settings:
         os.path.join(BIN_DIRECTORY, "ffmpeg.exe" if sys.platform == "win32" else "ffmpeg")
     if not settings.pgctl_bin_path:
         os.path.join(BIN_DIRECTORY, "postgresql", "bin", "pg_ctl.exe" if sys.platform == "win32" else "pg_ctl")
-
+  
     return settings
 
 

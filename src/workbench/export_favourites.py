@@ -32,7 +32,7 @@ cached_read_audio_st_tags = lambda audio: with_persistent_cache(_read_audio_st_t
 def _build_cache_audio(export_dir: Path, kanban: Kanban) -> None:
     params = list(itertools.chain.from_iterable(
         ((cached_calculate_audio_md5, f), (cached_get_audio_cover_size, f), (cached_read_audio_st_tags, f)) 
-        for f in export_dir.rglob("*") if f.suffix.lower() in AUDIO_EXTS)
+        for f in export_dir.rglob("*") if f.is_file() and f.suffix.lower() in AUDIO_EXTS)
     )
 
     for ak in itertools.chain.from_iterable(tk.album_kanbans for tk in kanban.theme_kanbans):
@@ -85,7 +85,7 @@ def _get_eported_map(export_dir: Path, kanban: Kanban) -> dict[tuple[int, int, i
         if not theme_export_dir.is_dir():
             continue
 
-        md52file = {cached_calculate_audio_md5(f): f for f in theme_export_dir.rglob("*") if f.suffix.lower() in AUDIO_EXTS}
+        md52file = {cached_calculate_audio_md5(f): f for f in theme_export_dir.rglob("*") if f.is_file() and f.suffix.lower() in AUDIO_EXTS}
 
         for j, ak in enumerate(tk.album_kanbans):
             for k, track in enumerate(ak.album.tracks):

@@ -28,7 +28,7 @@ def _build_archive_cache() -> None:
     Create a cache of `arch_stats` and other functions 
     for all archive files in the `resource_directory`.
     """
-    arch_files = [f for f in Path(g_settings.resource_directory).rglob("*") if f.suffix.lower() in ARCHIVE_EXTS]
+    arch_files = [f for f in Path(g_settings.resource_directory).rglob("*") if f.is_file() and f.suffix.lower() in ARCHIVE_EXTS]
     if not arch_files:
         return
 
@@ -85,7 +85,7 @@ def _check_dirty_file(kanban: Kanban) -> bool:
     Check that all files in the `resource_directory` are correctly recognized by `Kanban`.
     """
     aset = list(map(str, Path(g_settings.resource_directory).rglob("*")))
-    arch_files = [f for f in Path(g_settings.resource_directory).rglob("*") if f.suffix.lower() in ARCHIVE_EXTS]
+    arch_files = [f for f in Path(g_settings.resource_directory).rglob("*") if f.is_file() and f.suffix.lower() in ARCHIVE_EXTS]
     aset.extend(os.path.join(p, n) for p in arch_files for n in cached_arch_stats(p))
     aset = set(aset)
 

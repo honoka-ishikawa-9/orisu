@@ -297,16 +297,13 @@ class Kanban:
         # nested directories are allowed
         # resource_dir and metadata_dir should have the same structure
         if os.path.isdir(self.metadata_dir):
-            mdfs = [str(f) for f in Path(self.metadata_dir).rglob("*")
-                    if f.is_file() and f.suffix.lower() == ".toml"]
+            mdfs = [str(f) for f in Path(self.metadata_dir).rglob("*.toml") if f.is_file()]
         else:
             mdfs = []
         paths = [os.path.join(self.resource_dir, Path(f).relative_to(self.metadata_dir).with_suffix("")) for f in mdfs]
 
         if mdfs:
-            # default max_workers = process_cpu_count + 4
-            with ThreadPoolExecutor() as executor:
-                self.theme_kanbans = tuple(executor.map(ThemeKanban, mdfs, paths))
+            self.theme_kanbans = tuple(map(ThemeKanban, mdfs, paths))
         else:
             self.theme_kanbans = tuple()
 

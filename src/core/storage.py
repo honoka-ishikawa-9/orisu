@@ -9,9 +9,8 @@ from pathlib import Path
 
 import rtoml
 from attrs import asdict
-from cattrs import Converter
 
-from src.core.basemodels import Album, TrackMark
+from src.core.basemodels import Album, Track
 from src.infra.settings import g_settings
 from src.utils import legalize_filename, dump_toml
 
@@ -91,16 +90,14 @@ def load_albums_from_toml(filepath: str) -> list[Album]:
     if not text:
         return []
     obj = rtoml.loads(text)
-    ds = obj.values()
-    for d in ds:
-        # artist, mark field can be omitted
-        for t in d["tracks"]:
-            if len(t) == 2: t.append("")
-            if len(t) == 3: t.append(TrackMark.UNKNOWN)
-        d["tracks"] = [{"tracknumber": t[0], "title": t[1], "artist": t[2], "mark": t[3]} 
-                       for t in d["tracks"]]
-    converter = Converter()
-    albums = [converter.structure(d, Album) for d in ds]
+
+    for d in obj.values():
+        tracks = tuple(Track(tracknumber=t[0], title=t[1], artist=t[2], mark=t[3]) 
+                       for t in d["tracks"])
+        d["tracks"] = tracks
+
+    albums = [Album(**d) for d in obj.values()]
+
     return albums
 
 

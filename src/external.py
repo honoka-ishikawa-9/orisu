@@ -231,7 +231,7 @@ def require_winrar(ask_if_not_exist: bool = False) -> str:
 
     p = ""
     while not (p and os.path.isfile(p)):
-        p = c_ask(g_i18n.CLI_20261208_190801.format("WinRAR")).strip(" '\"")
+        p = c_ask(g_i18n.CLI_20261208_190801.format("WinRAR Rar.exe")).strip(" '\"")
     g_settings.winrar_bin_path = p
     save_g_settings()
     return p

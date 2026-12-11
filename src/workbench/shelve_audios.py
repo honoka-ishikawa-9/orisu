@@ -43,7 +43,7 @@ def _shelve_cover(audio_dir: Path, ak: AlbumKanban) -> None:
         return
 
     # search cover image file
-    imgs = [p for p in audio_dir.rglob("*") if p.suffix.lower() in PILLOW_IMG_EXTS]
+    imgs = [p for p in audio_dir.rglob("*") if p.is_file() and p.suffix.lower() in PILLOW_IMG_EXTS]
     if not imgs:
         return
 
@@ -75,7 +75,7 @@ def _shelve_cover(audio_dir: Path, ak: AlbumKanban) -> None:
 def _clean_no_audio_dir(parent_dir: Path) -> None:
     # from bottom to top, delete directories without descendant audio files
     for d in reversed(list(filter(Path.is_dir, parent_dir.rglob("*")))):
-        if not [f for f in d.rglob("*") if f.suffix.lower() in AUDIO_EXTS]:
+        if not [f for f in d.rglob("*") if f.is_file() and f.suffix.lower() in AUDIO_EXTS]:
             shutil.rmtree(d)
 
 
@@ -86,8 +86,8 @@ def shelve_audios() -> None:
 
     theme_name = c_ask(g_i18n.CLI_20251204_190038)
 
-    mdf = next((f for f in Path(g_settings.metadata_directory).rglob("*")
-                if f.is_file() and f.suffix.lower() == ".toml" and f.stem == theme_name), None)
+    mdf = next((f for f in Path(g_settings.metadata_directory).rglob("*.toml")
+                if f.is_file() and f.stem == theme_name), None)
 
     if not mdf:
         c_print(g_i18n.CLI_20251204_190777)
@@ -109,7 +109,7 @@ def shelve_audios() -> None:
     # directory with audio files is considered an album directory
     audio_dirs = [d for d in audio_parent_dir.rglob("*")
                   if d.is_dir() 
-                  and [f for f in d.glob("*") if f.suffix.lower() in AUDIO_EXTS]]
+                  and [f for f in d.glob("*") if f.is_file() and f.suffix.lower() in AUDIO_EXTS]]
     audio_albums = list(map(guess_album, with_track(audio_dirs, desc="analyze audios")))
     for a, d in zip(audio_albums, audio_dirs):
         a.links = (str(d),)
