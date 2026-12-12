@@ -101,10 +101,10 @@ def shelve_audios() -> None:
 
     # mock 
     # cache analyze_track
-    import workbench._common
+    import src.workbench._common
     cached_analyze_track = functools.cache(guess_track)
-    origin_analyze_track = workbench._common.guess_track
-    workbench._common.guess_track = cached_analyze_track
+    origin_analyze_track = src.workbench._common.guess_track
+    src.workbench._common.guess_track = cached_analyze_track
 
     # directory with audio files is considered an album directory
     audio_dirs = [d for d in audio_parent_dir.rglob("*")
@@ -120,7 +120,7 @@ def shelve_audios() -> None:
     matched = interactively_match_albums(a2candidates)
 
     shelve_cover = c_ask_confirm(g_i18n.CLI_20260410_101444, default=False)
-    replace_same = c_ask(g_i18n.CLI_20251204_190044, default=False)
+    replace_same = c_ask_confirm(g_i18n.CLI_20251204_190044, default=False)
 
     with create_progress() as progress:
         task_id = progress.add_task(description="shelve audios", total=None)
@@ -141,7 +141,7 @@ def shelve_audios() -> None:
     if c_ask_confirm(g_i18n.CLI_20260410_101600):
         _clean_no_audio_dir(audio_parent_dir)
 
-    workbench._common.guess_track = origin_analyze_track
+    src.workbench._common.guess_track = origin_analyze_track
 
     c_print(g_i18n.CLI_20251204_190045)
 

@@ -91,6 +91,7 @@ def load_albums_from_toml(filepath: str) -> list[Album]:
         return []
     obj = rtoml.loads(text)
 
+    # creating Album obj manually is faster than cattrs structure than 20%
     for d in obj.values():
         tracks = tuple(Track(tracknumber=t[0], title=t[1], artist=t[2], mark=t[3]) 
                        for t in d["tracks"])

@@ -241,9 +241,10 @@ E:\music\resource:.
 1. 云端备份。不会丢失个人的听歌标记。
 2. 跟踪听歌标记变更。
 
-这里是新手教程：[不通过命令行，使用 VScode + Git 管理元数据文件目录]()  
-
 ![](/docs/readme_images/git_track_mdf.png)
+
+> [!TIP]
+> 这里是新手教程：[不通过命令行，使用 VScode + Git 管理元数据文件目录]()  
 
 
 ### 3.2 获取主题元数据文件
@@ -254,8 +255,7 @@ E:\music\resource:.
 在仓库中搜索社区维护的主题元数据文件。 [orisu-metadata](https://github.com/honoka-ishikawa-9/orisu-metadata)  
 > 2. 使用 `workbench` 制作元数据文件
 > 3. 手工编辑
-> 4. 朋友分享
-> 5. ...
+> 4. ...
 
 |`workbench` 支持的元数据网站||
 |:-:|:-:|
@@ -275,18 +275,36 @@ E:\music\resource:.
 
 `Orisu` 项目对一些网站进行了备份。  [Database Dump Release](https://github.com/honoka-ishikawa-9/orisu/releases#release-database-dump-release)    
 
-强烈建议，按照 `workbench` 提示，允许 `workbench` 自动创建本地 `PostgreSQL` 数据库。将会大大提高制作元数据文件的速度。    
+强烈建议，在制作元数据文件时，按照 `workbench` 提示，允许 `workbench` 自动创建本地 `PostgreSQL` 数据库。将会大大提高制作元数据文件的速度。    
 
 
 ### 3.3 上架音频
 
 **A. 预处理**
 
-`Orisu` 项目仅接受 `.flac` 和 `.mp3` 音频格式。
+> [!IMPORTANT]
+> `Orisu` 项目仅接受 `.flac` 和 `.mp3` 音频格式。
+> `Orisu` 项目仅支持，不支持整轨音频 + `.cue` 。
+
+```sh
+..\[180328] Original Soundtrack ｢MärMäd Musik｣／rionos (flac)
+    01. わたしのための物語 ～My Uncompleted Story～ (TV Size).flac
+    02. イントロダクション.flac
+    03. Machen.flac
+    04. 葉月.flac
+    05. 落ち着かない心.flac
+    cover.jpg
+```
 
 **B. 批量上架**
 
 ### 3.4 导出喜欢的歌曲
+
+> [!TIP]
+> 一些推荐的软件
+> syncthing
+> poweramp
+
 
 ### 3.5 归档专辑文件夹
 

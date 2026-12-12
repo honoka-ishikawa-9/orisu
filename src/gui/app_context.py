@@ -133,7 +133,7 @@ class _AppContext(QObject):
         try:
             data: dict = json.loads(bytes(reply.readAll()).decode("utf-8"))
             # remove timezone info
-            self.mdf_repo_info = [(k, v["albums_num"], v["author"], v["time"], v["description"]) for k, v in data.items()]
+            self.mdf_repo_info = [(k, v["albums_num"], v["author"], v["time"][2:], v["description"]) for k, v in data.items()]
         except Exception:
             pass
 

@@ -195,7 +195,7 @@ class RepoTableView(QTableView):
 
         # horizontal header
         header = self.horizontalHeader()
-        column_size = [0, fh*3, fh*9, fh*9]
+        column_size = [0, fh*3, fh*9, fh*8]
         [self.setColumnWidth(i, w) for i, w in enumerate(column_size) if w]
         header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
         [header.setSectionResizeMode(i, QHeaderView.ResizeMode.Fixed) for i in (1,2,3)]

@@ -178,6 +178,8 @@ def health_check() -> tuple[bool, Kanban]:
 
 
 if __name__ == "__main__":
+    import time
+    st = time.time()
     set_logger("health_check", g_settings.log_level)
     set_g_i18n(g_settings.language)
 
@@ -189,7 +191,7 @@ if __name__ == "__main__":
 
     TMP_DIRECTORY.mkdir(exist_ok=True, parents=True)
     Path(TMP_DIRECTORY, "kanban").write_bytes(pickle.dumps(kanban))
+    print(time.time() - st)
     sys.exit(0)
-
 
 
