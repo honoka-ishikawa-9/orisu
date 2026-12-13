@@ -55,8 +55,9 @@ if __name__ == "__main__":
             console.rule(f"{titles[number]} Start")
             func = operations[number]
             func()
-            console.export_text(clear=True)
-            console.record = False
+            if console.record == True:
+                console.export_text(clear=True)
+                console.record = False
         except UserInputInterrupt:
             continue
         except Exception as e:
