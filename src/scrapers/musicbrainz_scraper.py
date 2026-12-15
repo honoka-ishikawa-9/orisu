@@ -51,7 +51,6 @@ class MusicBrainzScraper(_Scraper):
         给定 release-group mbid 获取 release mbid 集合。
         """
         release_group = self.lookup_entity(rg_id, "release-group", "releases")
-        print(release_group)
         r_ids = set(r["id"] for r in release_group["releases"])
         logger.info(f"Release-group has {len(r_ids)} releases. {rg_id}")
         logger.debug(r_ids)
