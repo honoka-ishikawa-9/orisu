@@ -69,6 +69,8 @@ def update() -> bool:
     latest_version, _ = _get_latest_version()
     if not latest_version or __version__ == latest_version:
         c_print(g_i18n.CLI_20261201205309.format(__version__))
+        c_print(g_i18n.CLI_20261201205305)
+        read_keyboard()
         return False
 
     c_print(g_i18n.CLI_20261201205300.format(__version__))

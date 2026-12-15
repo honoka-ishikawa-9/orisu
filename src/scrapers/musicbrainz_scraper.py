@@ -1,5 +1,7 @@
 import itertools
 
+import requests
+
 from src.core.basemodels import Album, Disc, Track
 from src.infra.logger import logger
 from src.scrapers._common import split_multi_disc_album
@@ -49,6 +51,7 @@ class MusicBrainzScraper(_Scraper):
         给定 release-group mbid 获取 release mbid 集合。
         """
         release_group = self.lookup_entity(rg_id, "release-group", "releases")
+        print(release_group)
         r_ids = set(r["id"] for r in release_group["releases"])
         logger.info(f"Release-group has {len(r_ids)} releases. {rg_id}")
         logger.debug(r_ids)
@@ -75,6 +78,14 @@ class MusicBrainzScraper(_Scraper):
 
         resp = self._scraper_get(url)
         return resp.json()
+
+    # ----------override ----------
+
+    def _scraper_get(self, url: str, **kwargs) -> requests.Response:
+        resp = super()._scraper_get(url, **kwargs)
+        if all(x in resp.text for x in ("error", "MusicBrainz web server", "busy")):
+            raise RuntimeError(resp.text)
+        return resp
 
     # ---------- helpers ----------
 
